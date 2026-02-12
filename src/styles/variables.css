@@ -1,0 +1,11 @@
+:root {
+  --body-font-family: sans-serif;
+  --global-bg-clr: #fbf9f9;
+  --global-text-clr: #010510;
+  --font-weight-regular: 400;
+  --default-line-height: 1.5;
+  --paragraph-size: 1.6rem;
+
+  /* Modal */
+  --modal-overlay: rgba(1, 5, 16, 0.25);
+}

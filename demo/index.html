@@ -4,8 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Document</title>
+    <link rel="stylesheet" href="../src/styles/reset.css" />
+    <link rel="stylesheet" href="../src/styles/variables.css" />
+    <link rel="stylesheet" href="../src/styles/base.css" />
+    <link rel="stylesheet" href="../src/components/modal/modal.css" />
   </head>
   <body>
+    <!-- Modal -->
     <button type="button" id="openModalBtn">Open modal</button>
     <div class="modal" id="exampleModal" aria-hidden="true">
       <div class="modal__overlay"></div>
@@ -13,8 +18,33 @@
         <button class="modal__close" aria-label="Close modal">×</button>
         <div class="modal__content">
           <!-- content -->
+          Hello there!
         </div>
       </div>
+    </div>
+
+    <!-- Dropdown -->
+    <div class="dropdown" id="exampleDropdown">
+      <button
+        class="dropdown__toggle"
+        aria-haspopup="true"
+        aria-expanded="false"
+        aria-controls="dropdownMenu"
+      >
+        Actions
+      </button>
+
+      <ul class="dropdown__menu" id="dropdownMenu" role="menu">
+        <li role="none">
+          <button class="dropdown__item" role="menuitem">Edit</button>
+        </li>
+        <li role="none">
+          <button class="dropdown__item" role="menuitem">Duplicate</button>
+        </li>
+        <li role="none">
+          <button class="dropdown__item" role="menuitem">Delete</button>
+        </li>
+      </ul>
     </div>
 
     <script type="module" src="./demo.js"></script>

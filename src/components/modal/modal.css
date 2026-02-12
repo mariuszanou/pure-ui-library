@@ -2,3 +2,62 @@ body.modal-open {
   position: fixed;
   width: 100%;
 }
+
+.modal {
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.35s ease-in-out;
+}
+
+.modal.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.modal .modal__overlay {
+  position: fixed;
+  overflow: hidden auto;
+  background-color: var(--modal-overlay);
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+  z-index: 20;
+}
+
+.modal .modal__dialog {
+  position: relative;
+  z-index: 25;
+  width: 85%;
+  max-width: 65rem;
+  border-radius: 0.6rem;
+  background-color: var(--global-bg-clr);
+  margin: 0 auto;
+}
+
+.modal__dialog .modal__close {
+  width: 2.5rem;
+  height: 2.5rem;
+  background-color: var(--global-text-clr);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--global-bg-clr);
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  position: absolute;
+  right: 2rem;
+  top: 2rem;
+  outline: 0.2rem solid transparent;
+  outline-offset: 0.2rem;
+}
+
+.modal__dialog .modal__close:focus,
+.modal__dialog .modal__close:hover {
+  outline-color: var(--global-text-clr);
+}
+
+.modal__dialog .modal__content {
+  padding: 6rem 2rem 2rem;
+}

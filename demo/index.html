@@ -9,12 +9,34 @@
     <link rel="stylesheet" href="../src/styles/base.css" />
     <link rel="stylesheet" href="../src/components/modal/modal.css" />
     <link rel="stylesheet" href="../src/components/dropdown/dropdown.css" />
+    <link rel="stylesheet" href="../src/components/tabs/tabs.css" />
+    <link rel="stylesheet" href="../src/components/accordion/accordion.css" />
+    <link rel="stylesheet" href="../src/components/toast/toast.css" />
+    <link rel="stylesheet" href="../src/components/tooltip/tooltip.css" />
 
-    <style></style>
+    <style>
+      .note {
+        color: #555;
+        font-size: 14px;
+        margin-top: 10px;
+      }
+
+      code {
+        background: #f6f6f6;
+        padding: 2px 6px;
+        border-radius: 4px;
+      }
+
+      .section-intro {
+        margin: 4rem 0;
+      }
+    </style>
   </head>
   <body>
     <div class="container">
       <!-- Modal -->
+      <h2 class="section-intro">Modal Component Demo</h2>
+
       <button type="button" id="openModalBtn" class="btn">Open modal</button>
       <div class="modal" id="exampleModal" aria-hidden="true">
         <div class="modal__overlay"></div>
@@ -28,6 +50,8 @@
       </div>
 
       <!-- Dropdown -->
+      <h2 class="section-intro">Dropdown Component Demo</h2>
+
       <div class="dropdown" id="demoDropdown">
         <button
           class="dropdown__toggle btn"
@@ -35,7 +59,7 @@
           aria-expanded="false"
           aria-controls="demoDropdownMenu"
         >
-          Actions
+          Dropdown Actions
         </button>
 
         <ul class="dropdown__menu" id="demoDropdownMenu" role="menu">
@@ -49,6 +73,145 @@
             <button class="dropdown__item" role="menuitem">Delete</button>
           </li>
         </ul>
+      </div>
+
+      <!-- Tabs -->
+
+      <h2 class="section-intro">Tabs Component Demo</h2>
+
+      <p class="note">
+        Keyboard: <code>ArrowLeft</code>/<code>ArrowRight</code> to move focus,
+        <code>Home</code>/<code>End</code> to jump, <code>Enter</code> or
+        <code>Space</code> to activate (manual mode).
+      </p>
+
+      <div class="tabs" id="profileTabs">
+        <div class="tabs__list" role="tablist" aria-label="Profile sections">
+          <button
+            class="tabs__tab"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-account"
+            id="tab-account"
+          >
+            Account
+          </button>
+          <button
+            class="tabs__tab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-security"
+            id="tab-security"
+            tabindex="-1"
+            disabled
+          >
+            Security
+          </button>
+          <button
+            class="tabs__tab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-billing"
+            id="tab-billing"
+            tabindex="-1"
+          >
+            Billing
+          </button>
+        </div>
+
+        <div
+          class="tabs__panel"
+          role="tabpanel"
+          id="panel-account"
+          aria-labelledby="tab-account"
+        >
+          Account content…
+        </div>
+        <div
+          class="tabs__panel"
+          role="tabpanel"
+          id="panel-security"
+          aria-labelledby="tab-security"
+          hidden
+        >
+          Security content…
+        </div>
+        <div
+          class="tabs__panel"
+          role="tabpanel"
+          id="panel-billing"
+          aria-labelledby="tab-billing"
+          hidden
+        >
+          Billing content…
+        </div>
+      </div>
+
+      <p class="note" style="margin-top: 4rem">
+        Keyboard: <code>ArrowLeft</code>/<code>ArrowRight</code> to move focus,
+        <code>Home</code>/<code>End</code> to jump and to activate (Auto mode).
+      </p>
+
+      <div class="tabs" id="accountTabs">
+        <div class="tabs__list" role="tablist" aria-label="Account sections">
+          <button
+            class="tabs__tab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-personal-info"
+            id="tab-personal"
+          >
+            Personal information
+          </button>
+          <button
+            class="tabs__tab"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-address"
+            id="tab-address"
+            tabindex="-1"
+            aria-disabled="true"
+          >
+            Address
+          </button>
+          <button
+            class="tabs__tab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-payment"
+            id="tab-payment"
+            tabindex="-1"
+          >
+            Payment
+          </button>
+        </div>
+
+        <div
+          class="tabs__panel"
+          role="tabpanel"
+          id="panel-personal-info"
+          aria-labelledby="tab-personal"
+        >
+          Personal information content…
+        </div>
+        <div
+          class="tabs__panel"
+          role="tabpanel"
+          id="panel-address"
+          aria-labelledby="tab-address"
+          hidden
+        >
+          Address content…
+        </div>
+        <div
+          class="tabs__panel"
+          role="tabpanel"
+          id="panel-payment"
+          aria-labelledby="tab-payment"
+          hidden
+        >
+          Payment content…
+        </div>
       </div>
     </div>
     <script type="module" src="./demo.js"></script>

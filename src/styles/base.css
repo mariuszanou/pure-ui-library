@@ -30,10 +30,10 @@ span {
 }
 
 .container {
-  margin: 0 auto;
+  margin: 4rem auto;
   width: 85%;
   max-width: 114rem;
-  padding-top: 2rem;
+  /* padding: 2rem 0; */
 }
 
 .btn {

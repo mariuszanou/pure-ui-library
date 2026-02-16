@@ -445,3 +445,192 @@ Potential enhancements include:
 - Optional `closeOnItemClick` configuration
 - Typeahead navigation
 - Submenu support with stacked focus management
+
+---
+
+## Tabs Component
+
+### Overview
+
+The Tabs component provides an accessible, framework-agnostic tab interface built with vanilla JavaScript. It enhances existing markup to manage selection state, roving tabindex, and keyboard navigation using the WAI-ARIA tabs pattern.
+
+---
+
+### Design Goals
+
+- Accessibility-first (keyboard and screen reader friendly)
+- Explicit state management (`activeIndex`)
+- Roving tabindex (only the active tab is tabbable)
+- Predictable behavior with clean lifecycle and event cleanup
+- Support for multiple Tabs instances on the same page
+
+---
+
+### HTML Structure
+
+The Tabs component expects markup following the WAI-ARIA tabs pattern:
+
+```html
+<div class="tabs" id="profileTabs">
+  <div class="tabs__list" role="tablist" aria-label="Profile sections">
+    <button
+      class="tabs__tab"
+      role="tab"
+      id="tab-account"
+      aria-selected="true"
+      aria-controls="panel-account"
+    >
+      Account
+    </button>
+
+    <button
+      class="tabs__tab"
+      role="tab"
+      id="tab-security"
+      aria-selected="false"
+      aria-controls="panel-security"
+      tabindex="-1"
+    >
+      Security
+    </button>
+  </div>
+
+  <div
+    class="tabs__panel"
+    role="tabpanel"
+    id="panel-account"
+    aria-labelledby="tab-account"
+  >
+    Account content…
+  </div>
+
+  <div
+    class="tabs__panel"
+    role="tabpanel"
+    id="panel-security"
+    aria-labelledby="tab-security"
+    hidden
+  >
+    Security content…
+  </div>
+</div>
+```
+
+#### Required Elements
+
+- Root container: `.tabs`
+- Tab list container: `[role="tablist"]`
+- Tab buttons: `[role="tab"]`
+- Tab panels: `[role="tabpanel"]`
+
+#### Required ARIA Relationships
+
+- Each tab must have `aria-controls="panel-id"`
+- Each panel must have `aria-labelledby="tab-id"`
+- The `aria-controls` value must match a panel `id`
+
+---
+
+### Usage
+
+```js
+import Tabs from "./components/tabs/Tabs.js";
+
+const tabs = new Tabs(document.querySelector("#profileTabs"));
+```
+
+---
+
+### Configuration Options
+
+Tabs supports an activation mode:
+
+```js
+new Tabs(element, {
+  activation: "manual", // "manual" | "auto"
+});
+```
+
+| Option       | Type       | Default  | Description |
+| ------------ | ---------- | -------- | ----------- | --------------------------------------------------------------------------------------------------------- |
+| `activation` | `"manual"` | `"auto"` | `"manual"`  | In `manual`, arrow keys move focus and Enter/Space activates. In `auto`, arrow keys activate immediately. |
+
+---
+
+### Public API
+
+#### `activate(index, { focus = true } = {})`
+
+Activates a tab by index and updates ARIA attributes and panel visibility.
+
+```js
+tabs.activate(0); // activate first tab
+tabs.activate(1, { focus: false }); // activate without moving focus
+```
+
+#### `destroy()`
+
+Removes all event listeners and leaves DOM markup intact.
+
+```js
+tabs.destroy();
+```
+
+---
+
+### Component Behavior
+
+When a tab is activated, the component:
+
+- Sets `aria-selected="true"` on the active tab and `"false"` on others
+- Applies roving tabindex:
+  - Active tab: `tabindex="0"`
+  - Inactive tabs: `tabindex="-1"`
+
+- Shows the corresponding panel and hides others using the `hidden` attribute
+
+---
+
+### Keyboard Behavior
+
+Tabs follows standard keyboard expectations.
+
+#### Focus on a tab (manual activation)
+
+| Key                    | Behavior                                |
+| ---------------------- | --------------------------------------- |
+| ArrowRight / ArrowDown | Move focus to next tab (wraps)          |
+| ArrowLeft / ArrowUp    | Move focus to previous tab (wraps)      |
+| Home                   | Move focus to first tab                 |
+| End                    | Move focus to last tab                  |
+| Enter / Space          | Activate focused tab (manual mode only) |
+
+#### Auto activation mode
+
+When `activation: "auto"` is enabled, arrow keys both move focus and activate the newly focused tab immediately.
+
+---
+
+### Roving Tabindex
+
+Roving tabindex ensures predictable keyboard navigation:
+
+- Only one tab is reachable via `Tab` at a time (the active tab)
+- Arrow keys move focus among tabs without requiring repeated tabbing
+
+---
+
+### Known Limitations
+
+- Nested tabs are not included by default (tab interfaces within panels should be separate instances)
+- Disabled tabs support is optional (if added, document your chosen disabled contract)
+
+---
+
+### Future Improvements
+
+Potential enhancements include:
+
+- Optional disabled tab support (`disabled` / `aria-disabled`)
+- Stronger ARIA validation with helpful warnings for mismatched `aria-controls`/panel IDs
+- Optional URL hash synchronization for deep-linking to a specific tab

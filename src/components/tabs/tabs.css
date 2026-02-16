@@ -1,0 +1,33 @@
+.tabs {
+  --tabs-panel-bg: #ffefd6;
+
+  display: block;
+  margin-top: 2rem;
+
+  & .tabs__list {
+    display: flex;
+  }
+
+  & .tabs__tab {
+    padding: 0.8rem;
+    background-color: transparent;
+    border: 0.2rem solid transparent;
+    cursor: pointer;
+    border-radius: 0.6rem 0.6rem 0 0;
+    transition: 0.35s ease-in-out;
+    transition-property: color, border-color;
+
+    &:hover,
+    &:focus,
+    &[aria-selected="true"] {
+      color: var(--darker-accent-clr);
+      border-color: var(--darker-accent-clr);
+    }
+  }
+
+  & .tabs__panel {
+    background-color: var(--tabs-panel-bg);
+    border-radius: 0 0 0.6rem 0.6rem;
+    padding: 2rem;
+  }
+}

@@ -1,9 +1,13 @@
 import BaseComponent from "../../core/BaseComponent.js";
-import EventManager from "../../core/EventManager.js";
 
 let openModalCount = 0;
 
 class Modal extends BaseComponent {
+  constructor(element, options = {}) {
+    super(element, options);
+    this.init();
+  }
+
   get defaultOptions() {
     return {
       closeOnEsc: true,
@@ -20,7 +24,6 @@ class Modal extends BaseComponent {
 
     if (!this.overlay) {
       console.warn("Modal: .modal__overlay not found", this.element);
-      return;
     }
 
     this.dialog = this.element.querySelector(".modal__dialog");
@@ -83,7 +86,6 @@ class Modal extends BaseComponent {
     openModalCount = Math.max(0, openModalCount - 1);
 
     if (openModalCount === 0) {
-      //   document.body.style.overflow = "";
       this.unlockBodyScroll();
     }
 
@@ -107,6 +109,8 @@ class Modal extends BaseComponent {
   }
 
   trapFocus() {
+    if (!this.dialog) return; // ✅ prevents crash if markup is invalid
+
     const focusableSelectors = `
       a[href],
       button:not([disabled]),

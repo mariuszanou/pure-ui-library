@@ -1,7 +1,14 @@
 :root {
+  --primary-clr: #083d77;
+  --secondary-clr: #f4d35e;
+  --accent-clr: #da4167;
+  --darker-accent-clr: #991e3d;
+  --dark-clr: #151e28;
+  --off-white-clr: #fffdfa;
+
   --body-font-family: sans-serif;
-  --global-bg-clr: #fbf9f9;
-  --global-text-clr: #010510;
+  --global-bg-clr: var(--off-white-clr);
+  --global-text-clr: var(--dark-clr);
   --font-weight-regular: 400;
   --default-line-height: 1.5;
   --paragraph-size: 1.6rem;

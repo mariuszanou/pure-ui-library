@@ -5,8 +5,6 @@ class Dropdown extends BaseComponent {
   constructor(element, options = {}) {
     super(element, options);
 
-    this.eventManager = new EventManager();
-
     this.isOpen = false;
     this.activeIndex = -1;
 
@@ -15,16 +13,26 @@ class Dropdown extends BaseComponent {
     this.items = [];
 
     this.handleDocumentClick = this.handleDocumentClick.bind(this);
+
+    this.init();
   }
 
   init() {
+    if (this.isInitialized) return;
+
     this.toggle = this.element.querySelector(".dropdown__toggle");
     this.menu = this.element.querySelector(".dropdown__menu");
+
+    if (!this.toggle || !this.menu) {
+      throw new Error("Dropdown: Missing required markup");
+    }
+
     this.items = Array.from(this.menu.querySelectorAll('[role="menuitem"]'));
 
     this.items.forEach((item) => item.setAttribute("tabindex", "-1"));
 
     this.bindEvents();
+    this.isInitialized = true;
   }
 
   bindEvents() {

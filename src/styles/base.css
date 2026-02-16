@@ -28,3 +28,28 @@ i,
 span {
   display: inline-block;
 }
+
+.container {
+  margin: 0 auto;
+  width: 85%;
+  max-width: 114rem;
+  padding-top: 2rem;
+}
+
+.btn {
+  padding: 1.2rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background-color: var(--accent-clr);
+  color: var(--global-bg-clr);
+  transition: all 0.35s ease-in-out;
+  outline: 0.2rem solid transparent;
+  outline-offset: 0.2rem;
+  cursor: pointer;
+}
+
+.btn:hover,
+.btn:focus {
+  background-color: var(--darker-accent-clr);
+  outline-color: var(--darker-accent-clr);
+}

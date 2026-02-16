@@ -24,6 +24,129 @@ A framework-agnostic, accessible, reusable UI components library using pure Java
 
 ---
 
+## Architecture Notes
+
+This library is intentionally built with a small, consistent architecture to ensure predictable behavior, clean lifecycle management, and safe event handling across components.
+
+---
+
+### BaseComponent Pattern
+
+All components extend a shared `BaseComponent` class.
+
+Responsibilities of `BaseComponent`:
+
+- Store the root `element`
+- Merge `options` with `defaultOptions`
+- Provide a shared `EventManager`
+- Track `isInitialized`
+- Provide a consistent `destroy()` lifecycle hook
+
+Child components are responsible for:
+
+- Calling `this.init()` inside their constructor
+- Caching required DOM references
+- Validating required markup
+- Binding events via `EventManager`
+- Managing internal state
+
+This keeps the base class minimal while allowing each component to remain explicit and readable.
+
+---
+
+### Event Management Strategy
+
+All event listeners are registered through a shared `EventManager`.
+
+`EventManager` supports:
+
+- `add(target, event, handler)`
+- `remove(target, event, handler)`
+- `removeAll()`
+
+This ensures:
+
+- No orphaned event listeners
+- Clean teardown via `destroy()`
+- Temporary listeners (e.g., document click, focus trap) can be added and removed safely
+
+Components never call `addEventListener` directly unless intentionally scoped and tracked.
+
+---
+
+### Explicit State Management
+
+Each component manages its own internal state:
+
+- Modal → `isOpen`
+- Dropdown → `isOpen`, `activeIndex`
+- Tabs → `activeIndex`
+
+DOM classes and ARIA attributes reflect state, but never define it.
+
+This prevents state drift and keeps behavior deterministic.
+
+---
+
+### Accessibility-First Design
+
+All interactive components follow WAI-ARIA patterns:
+
+- Modal → Focus trapping + Escape handling
+- Dropdown → Menu button pattern + roving tabindex
+- Tabs → Tablist pattern with manual/auto activation
+
+Keyboard behavior is implemented deliberately rather than relying on default browser behavior.
+
+---
+
+### Roving Tabindex Pattern
+
+Dropdown and Tabs both use roving tabindex:
+
+- Only one interactive item is tabbable (`tabindex="0"`)
+- All others use `tabindex="-1"`
+- Arrow keys control focus movement
+
+This ensures consistent keyboard navigation across components.
+
+---
+
+### Open-State Lifecycle Discipline
+
+Components that manage temporary open states (Modal, Dropdown):
+
+- Attach temporary global listeners only while open
+- Remove those listeners immediately when closed
+- Avoid global side effects
+
+This pattern prevents memory leaks and unpredictable cross-component interference.
+
+---
+
+### Validation Strategy
+
+Required markup → `throw new Error(...)`  
+Optional markup → `console.warn(...)`
+
+Failing fast for invalid structure prevents silent UI bugs and encourages correct usage.
+
+---
+
+### Design Philosophy
+
+This library favors:
+
+- Small, explicit components
+- Predictable lifecycle control
+- Clear separation of state and DOM
+- Minimal abstractions
+- Readable implementation over clever shortcuts
+
+The goal is not maximum abstraction, but consistent and maintainable architecture.
+
+---
+
 # Modal Component
 
 ## Overview

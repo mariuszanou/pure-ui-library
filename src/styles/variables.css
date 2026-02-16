@@ -5,6 +5,7 @@
   --darker-accent-clr: #991e3d;
   --dark-clr: #151e28;
   --off-white-clr: #fffdfa;
+  --disabled-clr: #1010104d;
 
   --body-font-family: sans-serif;
   --global-bg-clr: var(--off-white-clr);
@@ -12,7 +13,4 @@
   --font-weight-regular: 400;
   --default-line-height: 1.5;
   --paragraph-size: 1.6rem;
-
-  /* Modal */
-  --modal-overlay: rgba(1, 5, 16, 0.25);
 }

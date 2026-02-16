@@ -70,7 +70,7 @@ class Dropdown extends BaseComponent {
     this.updateTabindex();
     this.items[this.activeIndex].focus();
 
-    document.addEventListener("click", this.handleDocumentClick);
+    this.eventManager.add(document, "click", this.handleDocumentClick);
   }
 
   close(returnFocus = true) {
@@ -84,7 +84,7 @@ class Dropdown extends BaseComponent {
 
     this.items.forEach((item) => item.setAttribute("tabindex", "-1"));
 
-    document.removeEventListener("click", this.handleDocumentClick);
+    this.eventManager.remove(document, "click", this.handleDocumentClick);
 
     if (returnFocus) {
       this.toggle.focus();

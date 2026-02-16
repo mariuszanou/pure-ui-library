@@ -17,11 +17,17 @@
     transition: 0.35s ease-in-out;
     transition-property: color, border-color;
 
-    &:hover,
-    &:focus,
-    &[aria-selected="true"] {
+    &:hover:not([disabled], [aria-disabled="true"]),
+    &:focus:not([disabled], [aria-disabled="true"]),
+    &[aria-selected="true"]:not([disabled], [aria-disabled="true"]) {
       color: var(--darker-accent-clr);
       border-color: var(--darker-accent-clr);
+    }
+
+    &[disabled],
+    &[aria-disabled="true"] {
+      color: var(--disabled-clr);
+      cursor: not-allowed;
     }
   }
 

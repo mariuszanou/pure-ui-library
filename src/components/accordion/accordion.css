@@ -1,0 +1,33 @@
+.accordion {
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.accordion__item + .accordion__item {
+  border-top: 1px solid #e5e5e5;
+}
+
+.accordion__header {
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  background: #fff;
+  border: 0;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.accordion__header:focus {
+  outline: 2px solid #444;
+  outline-offset: -2px;
+}
+
+.accordion__panel {
+  padding: 12px 16px 16px;
+  background: #fafafa;
+}
+
+.accordion__item.is-open .accordion__header {
+  background: #f6f6f6;
+}

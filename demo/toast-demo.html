@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="../src/styles/reset.css" />
+    <link rel="stylesheet" href="../src/styles/variables.css" />
+    <link rel="stylesheet" href="../src/styles/base.css" />
+    <link rel="stylesheet" href="../src/components/toast/toast.css" />
+
+    <style>
+      .section-intro {
+        margin: 4rem 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container toast-component">
+      <!-- Toast -->
+      <h2 class="section-intro">Toast Component Demo</h2>
+
+      <div>
+        <button class="btn" id="btn-default">Default</button>
+        <button class="btn" id="btn-success">Success</button>
+        <button class="btn" id="btn-info">Info</button>
+        <button class="btn" id="btn-warning">Warning</button>
+        <button class="btn" id="btn-error">Error</button>
+        <button class="btn" id="btn-sticky">Sticky + Update</button>
+        <button class="btn" id="btn-clear">Clear All</button>
+      </div>
+    </div>
+    <script type="module" src="./demo.js"></script>
+  </body>
+</html>

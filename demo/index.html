@@ -1,24 +1,79 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-    <link rel="stylesheet" href="../src/styles/reset.css" />
-    <link rel="stylesheet" href="../src/styles/variables.css" />
-    <link rel="stylesheet" href="../src/styles/base.css" />
-    <link rel="stylesheet" href="../src/components/modal/modal.css" />
-    <link rel="stylesheet" href="../src/components/dropdown/dropdown.css" />
-    <link rel="stylesheet" href="../src/components/tabs/tabs.css" />
-    <link rel="stylesheet" href="../src/components/accordion/accordion.css" />
-    <link rel="stylesheet" href="../src/components/toast/toast.css" />
-    <link rel="stylesheet" href="../src/components/tooltip/tooltip.css" />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Component Demos</title>
 
     <style>
-      .note {
+      body {
+        font-family: Arial, sans-serif;
+        padding: 40px;
+        line-height: 1.45;
+        max-width: 980px;
+        margin: 0 auto;
+      }
+
+      h1 {
+        margin-bottom: 8px;
+      }
+
+      .subtitle {
         color: #555;
+        margin-top: 0;
+        margin-bottom: 22px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 14px;
+      }
+
+      .card {
+        border: 1px solid #e5e5e5;
+        border-radius: 10px;
+        padding: 16px;
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
+        background: #fff;
+      }
+
+      .card h2 {
+        margin: 0 0 8px;
+        font-size: 18px;
+      }
+
+      .card p {
+        margin: 0 0 10px;
+        color: #444;
         font-size: 14px;
-        margin-top: 10px;
+      }
+
+      .card ul {
+        margin: 0 0 12px;
+        padding-left: 18px;
+        color: #444;
+        font-size: 14px;
+      }
+
+      .actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+
+      a.btn {
+        display: inline-block;
+        padding: 8px 12px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        text-decoration: none;
+        color: #111;
+        background: #fafafa;
+      }
+
+      a.btn:hover {
+        background: #f0f0f0;
       }
 
       code {
@@ -27,223 +82,114 @@
         border-radius: 4px;
       }
 
-      .section-intro {
-        margin: 4rem 0;
+      .footer {
+        margin-top: 26px;
+        color: #666;
+        font-size: 13px;
       }
     </style>
   </head>
   <body>
-    <div class="container">
+    <h1>Component Demo Index</h1>
+    <p class="subtitle">
+      Quick demos for Project 1 components. Each demo is designed for mouse +
+      keyboard testing.
+    </p>
+
+    <div class="grid">
       <!-- Modal -->
-      <h2 class="section-intro">Modal Component Demo</h2>
-
-      <button type="button" id="openModalBtn" class="btn">Open modal</button>
-      <div class="modal" id="exampleModal" aria-hidden="true">
-        <div class="modal__overlay"></div>
-        <div class="modal__dialog" role="dialog" aria-modal="true">
-          <button class="modal__close" aria-label="Close modal">×</button>
-          <div class="modal__content">
-            <!-- content -->
-            Hello there!
-
-            <button class="btn">Another btn</button>
-          </div>
+      <section class="card">
+        <h2>Modal</h2>
+        <p>Dialog pattern with focus trap and focus restoration.</p>
+        <ul>
+          <li><code>Tab</code>/<code>Shift+Tab</code> loops within modal</li>
+          <li><code>Escape</code> closes</li>
+        </ul>
+        <div class="actions">
+          <a class="btn" href="./modal-demo.html">Open Demo</a>
         </div>
-      </div>
+      </section>
 
       <!-- Dropdown -->
-      <h2 class="section-intro">Dropdown Component Demo</h2>
-
-      <div class="dropdown" id="demoDropdown">
-        <button
-          class="dropdown__toggle btn"
-          aria-haspopup="true"
-          aria-expanded="false"
-          aria-controls="demoDropdownMenu"
-        >
-          Dropdown Actions
-        </button>
-
-        <ul class="dropdown__menu" id="demoDropdownMenu" role="menu">
-          <li role="none">
-            <button class="dropdown__item" role="menuitem">Edit</button>
-          </li>
-          <li role="none">
-            <button class="dropdown__item" role="menuitem">Duplicate</button>
-          </li>
-          <li role="none">
-            <button class="dropdown__item" role="menuitem">Delete</button>
-          </li>
+      <section class="card">
+        <h2>Dropdown</h2>
+        <p>Menu button with roving tabindex + outside click closing.</p>
+        <ul>
+          <li><code>ArrowUp/Down</code> navigates items</li>
+          <li><code>Escape</code> closes</li>
         </ul>
-      </div>
+        <div class="actions">
+          <a class="btn" href="./dropdown-demo.html">Open Demo</a>
+        </div>
+      </section>
 
       <!-- Tabs -->
-
-      <h2 class="section-intro">Tabs Component Demo</h2>
-
-      <p class="note">
-        Keyboard: <code>ArrowLeft</code>/<code>ArrowRight</code> to move focus,
-        <code>Home</code>/<code>End</code> to jump, <code>Enter</code> or
-        <code>Space</code> to activate (manual mode).
-      </p>
-
-      <div class="tabs" id="profileTabs">
-        <div class="tabs__list" role="tablist" aria-label="Profile sections">
-          <button
-            class="tabs__tab"
-            role="tab"
-            aria-selected="true"
-            aria-controls="panel-account"
-            id="tab-account"
-          >
-            Account
-          </button>
-          <button
-            class="tabs__tab"
-            role="tab"
-            aria-selected="false"
-            aria-controls="panel-security"
-            id="tab-security"
-            tabindex="-1"
-            disabled
-          >
-            Security
-          </button>
-          <button
-            class="tabs__tab"
-            role="tab"
-            aria-selected="false"
-            aria-controls="panel-billing"
-            id="tab-billing"
-            tabindex="-1"
-          >
-            Billing
-          </button>
+      <section class="card">
+        <h2>Tabs</h2>
+        <p>ARIA tablist with manual/auto activation.</p>
+        <ul>
+          <li><code>ArrowLeft/Right</code> moves focus</li>
+          <li><code>Enter/Space</code> activates (manual)</li>
+        </ul>
+        <div class="actions">
+          <a class="btn" href="./tabs-demo.html">Open Demo</a>
         </div>
-
-        <div
-          class="tabs__panel"
-          role="tabpanel"
-          id="panel-account"
-          aria-labelledby="tab-account"
-        >
-          Account content…
-        </div>
-        <div
-          class="tabs__panel"
-          role="tabpanel"
-          id="panel-security"
-          aria-labelledby="tab-security"
-          hidden
-        >
-          Security content…
-        </div>
-        <div
-          class="tabs__panel"
-          role="tabpanel"
-          id="panel-billing"
-          aria-labelledby="tab-billing"
-          hidden
-        >
-          Billing content…
-        </div>
-      </div>
-
-      <p class="note" style="margin-top: 4rem">
-        Keyboard: <code>ArrowLeft</code>/<code>ArrowRight</code> to move focus,
-        <code>Home</code>/<code>End</code> to jump and to activate (Auto mode).
-      </p>
-
-      <div class="tabs" id="accountTabs">
-        <div class="tabs__list" role="tablist" aria-label="Account sections">
-          <button
-            class="tabs__tab"
-            role="tab"
-            aria-selected="false"
-            aria-controls="panel-personal-info"
-            id="tab-personal"
-          >
-            Personal information
-          </button>
-          <button
-            class="tabs__tab"
-            role="tab"
-            aria-selected="true"
-            aria-controls="panel-address"
-            id="tab-address"
-            tabindex="-1"
-            aria-disabled="true"
-          >
-            Address
-          </button>
-          <button
-            class="tabs__tab"
-            role="tab"
-            aria-selected="false"
-            aria-controls="panel-payment"
-            id="tab-payment"
-            tabindex="-1"
-          >
-            Payment
-          </button>
-        </div>
-
-        <div
-          class="tabs__panel"
-          role="tabpanel"
-          id="panel-personal-info"
-          aria-labelledby="tab-personal"
-        >
-          Personal information content…
-        </div>
-        <div
-          class="tabs__panel"
-          role="tabpanel"
-          id="panel-address"
-          aria-labelledby="tab-address"
-          hidden
-        >
-          Address content…
-        </div>
-        <div
-          class="tabs__panel"
-          role="tabpanel"
-          id="panel-payment"
-          aria-labelledby="tab-payment"
-          hidden
-        >
-          Payment content…
-        </div>
-      </div>
+      </section>
 
       <!-- Tooltip -->
-      <h2 class="section-intro">Tooltip Component Demo</h2>
-
-      <div>
-        <button class="btn" data-tooltip="tip-save">Save</button>
-        <div id="tip-save" class="tooltip">Save changes to the document</div>
-      </div>
-
-      <div style="margin-top: 60vh">
-        <button class="btn" data-tooltip="tip-bottom">Near bottom</button>
-        <div id="tip-bottom" class="tooltip">
-          This tooltip may flip to stay visible
+      <section class="card">
+        <h2>Tooltip</h2>
+        <p>
+          Describedby tooltip that shows on hover/focus and hides on Escape.
+        </p>
+        <ul>
+          <li>Hover or <code>Tab</code> to trigger</li>
+          <li><code>Escape</code> hides</li>
+        </ul>
+        <div class="actions">
+          <a class="btn" href="./tooltip-demo.html">Open Demo</a>
         </div>
-      </div>
+      </section>
 
       <!-- Toast -->
-      <h2 class="section-intro">Toast Component Demo</h2>
+      <section class="card">
+        <h2>Toast</h2>
+        <p>
+          Manager-driven notifications with queueing and live-region
+          announcements.
+        </p>
+        <ul>
+          <li>Auto-dismiss with pause-on-hover</li>
+          <li>Close button is keyboard accessible</li>
+        </ul>
+        <div class="actions">
+          <a class="btn" href="./toast-demo.html">Open Demo</a>
+        </div>
+      </section>
 
-      <div>
-        <button class="btn" id="btn-default">Default</button>
-        <button class="btn" id="btn-success">Success</button>
-        <button class="btn" id="btn-info">Info</button>
-        <button class="btn" id="btn-warning">Warning</button>
-        <button class="btn" id="btn-error">Error</button>
-        <button class="btn" id="btn-sticky">Sticky + Update</button>
-        <button class="btn" id="btn-clear">Clear All</button>
-      </div>
+      <!-- Accordion -->
+      <section class="card">
+        <h2>Accordion</h2>
+        <p>
+          Disclosure pattern with multi-open support and full keyboard
+          navigation.
+        </p>
+        <ul>
+          <li><code>Enter</code>/<code>Space</code> toggles</li>
+          <li>
+            <code>ArrowUp/Down</code>, <code>Home</code>/<code>End</code> move
+            focus
+          </li>
+        </ul>
+        <div class="actions">
+          <a class="btn" href="./accordion-demo.html">Open Demo</a>
+        </div>
+      </section>
     </div>
-    <script type="module" src="./demo.js"></script>
+
+    <p class="footer">
+      Tip: Serve this folder through a local server (e.g., Prepros) so
+      <code>type="module"</code> imports work correctly.
+    </p>
   </body>
 </html>

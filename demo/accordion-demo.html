@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="../src/styles/reset.css" />
+    <link rel="stylesheet" href="../src/styles/variables.css" />
+    <link rel="stylesheet" href="../src/styles/base.css" />
+    <link rel="stylesheet" href="../src/components/accordion/accordion.css" />
+
+    <style>
+      .note {
+        color: #555;
+        font-size: 14px;
+        margin-top: 10px;
+      }
+
+      code {
+        background: #f6f6f6;
+        padding: 2px 6px;
+        border-radius: 4px;
+      }
+
+      .section-intro {
+        margin: 4rem 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Accordion -->
+      <h2 class="section-intro">Accordion Component Demo</h2>
+
+      <p class="note">
+        Keyboard: <code>Enter</code>/<code>Space</code> toggles,
+        <code>ArrowUp</code>/<code>ArrowDown</code> moves focus,
+        <code>Home</code>/<code>End</code> jumps.
+      </p>
+
+      <div class="accordion" id="faqAccordion">
+        <div class="accordion__item">
+          <button
+            class="accordion__header"
+            id="acc-h-1"
+            aria-expanded="false"
+            aria-controls="acc-p-1"
+          >
+            What is this project?
+          </button>
+          <div
+            class="accordion__panel"
+            id="acc-p-1"
+            role="region"
+            aria-labelledby="acc-h-1"
+            hidden
+          >
+            A small vanilla JS component system demonstrating accessible UI
+            patterns.
+          </div>
+        </div>
+
+        <div class="accordion__item">
+          <button
+            class="accordion__header"
+            id="acc-h-2"
+            aria-expanded="true"
+            aria-controls="acc-p-2"
+          >
+            Does it support multiple sections open?
+          </button>
+          <div
+            class="accordion__panel"
+            id="acc-p-2"
+            role="region"
+            aria-labelledby="acc-h-2"
+          >
+            Yes. Multi-open is the default configuration.
+          </div>
+        </div>
+
+        <div class="accordion__item">
+          <button
+            class="accordion__header"
+            id="acc-h-3"
+            aria-expanded="false"
+            aria-controls="acc-p-3"
+          >
+            Is it keyboard accessible?
+          </button>
+          <div
+            class="accordion__panel"
+            id="acc-p-3"
+            role="region"
+            aria-labelledby="acc-h-3"
+            hidden
+          >
+            Yes. It follows the WAI-ARIA disclosure/accordion pattern.
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="./demo.js"></script>
+  </body>
+</html>

@@ -26,13 +26,20 @@ A framework-agnostic, accessible, reusable UI components library using pure Java
 
 ## Component Matrix
 
-| Component    | Pattern                  | Keyboard Support                   | Accessibility Features                                 | State Management        | Notes                           |
-| ------------ | ------------------------ | ---------------------------------- | ------------------------------------------------------ | ----------------------- | ------------------------------- |
-| **Modal**    | Dialog (WAI-ARIA)        | Tab trap, Shift+Tab loop, Escape   | `role="dialog"`, `aria-modal`, focus restoration       | `isOpen`                | Focus trap + body scroll lock   |
-| **Dropdown** | Menu Button              | Arrow keys, Home/End, Escape       | `role="menu"`, `aria-expanded`, roving tabindex        | `isOpen`, `activeIndex` | Outside-click handling          |
-| **Tabs**     | Tablist                  | Arrow keys, Home/End, Enter/Space  | `role="tablist"`, `aria-selected`, `aria-controls`     | `activeIndex`           | Manual & auto activation modes  |
-| **Tooltip**  | Describedby Pattern      | Escape dismiss                     | `role="tooltip"`, `aria-describedby`, live positioning | `isOpen`                | Viewport-aware placement + flip |
-| **Toast**    | Live Region Notification | Close button (keyboard accessible) | `aria-live`, `role="status"` / `alert`                 | Manager-driven          | Stack + queue + pause-on-hover  |
+| Component     | Pattern                  | Keyboard Support                   | Accessibility Features                                               | State Management        | Notes                                            |
+| ------------- | ------------------------ | ---------------------------------- | -------------------------------------------------------------------- | ----------------------- | ------------------------------------------------ |
+| **Modal**     | Dialog (WAI-ARIA)        | Tab trap, Shift+Tab loop, Escape   | `role="dialog"`, `aria-modal`, focus restoration                     | `isOpen`                | Focus trap + body scroll lock                    |
+| **Dropdown**  | Menu Button              | Arrow keys, Home/End, Escape       | `role="menu"`, `aria-expanded`, roving tabindex                      | `isOpen`, `activeIndex` | Outside-click handling                           |
+| **Tabs**      | Tablist                  | Arrow keys, Home/End, Enter/Space  | `role="tablist"`, `aria-selected`, `aria-controls`                   | `activeIndex`           | Manual & auto activation modes                   |
+| **Tooltip**   | Describedby Pattern      | Escape dismiss                     | `role="tooltip"`, `aria-describedby`, live positioning               | `isOpen`                | Viewport-aware placement + flip                  |
+| **Toast**     | Live Region Notification | Close button (keyboard accessible) | `aria-live`, `role="status"` / `alert`                               | Manager-driven          | Stack + queue + pause-on-hover                   |
+| **Accordion** | Disclosure / Accordion   | Enter/Space, Arrow keys, Home/End  | `aria-expanded`, `aria-controls`, `aria-labelledby`, `role="region"` | Open index state        | Multi-open by default; optional single-open mode |
+
+---
+
+### Demos
+
+Open `demo/index.html` through a local server to browse component demos.
 
 ---
 
@@ -1232,3 +1239,127 @@ It intentionally avoids:
 - Cross-container synchronization
 
 The goal is a clean, foundational notification system suitable for real applications without unnecessary complexity.
+
+---
+
+## Accordion Component
+
+### Overview
+
+The Accordion component implements the WAI-ARIA disclosure/accordion pattern using vanilla JavaScript. It supports mouse and keyboard interaction and provides correct ARIA relationships between headers and panels.
+
+Multi-open behavior is enabled by default.
+
+---
+
+### Markup Contract
+
+```html
+<div class="accordion" id="faq">
+  <div class="accordion__item">
+    <button
+      class="accordion__header"
+      id="acc-h-1"
+      aria-expanded="false"
+      aria-controls="acc-p-1"
+    >
+      Section 1
+    </button>
+
+    <div
+      class="accordion__panel"
+      id="acc-p-1"
+      role="region"
+      aria-labelledby="acc-h-1"
+      hidden
+    >
+      Content…
+    </div>
+  </div>
+</div>
+```
+
+#### Required Elements
+
+- `.accordion` root element
+- `.accordion__item` wrapper
+- `.accordion__header` (must have `aria-controls`)
+- `.accordion__panel` (must have `id` matching header’s `aria-controls`)
+
+---
+
+### Usage
+
+```js
+import Accordion from "./components/accordion/Accordion.js";
+
+new Accordion(document.querySelector("#faq"), {
+  multiple: true,
+});
+```
+
+---
+
+### Options
+
+| Option             | Type      | Default | Description                                                                   |
+| ------------------ | --------- | ------- | ----------------------------------------------------------------------------- |
+| `multiple`         | `boolean` | `true`  | Allows multiple panels to remain open                                         |
+| `allowCollapseAll` | `boolean` | `true`  | When `multiple: false`, controls whether the last open panel can be collapsed |
+
+---
+
+### Public API
+
+#### `open(index)`
+
+Opens a panel by index.
+
+```js
+accordion.open(0);
+```
+
+#### `close(index)`
+
+Closes a panel by index.
+
+```js
+accordion.close(0);
+```
+
+#### `toggle(index)`
+
+Toggles a panel by index.
+
+```js
+accordion.toggle(0);
+```
+
+#### `destroy()`
+
+Removes event listeners and leaves DOM intact.
+
+```js
+accordion.destroy();
+```
+
+---
+
+### Keyboard Behavior
+
+| Key           | Behavior                      |
+| ------------- | ----------------------------- |
+| Enter / Space | Toggle the focused section    |
+| ArrowDown     | Focus next header (wraps)     |
+| ArrowUp       | Focus previous header (wraps) |
+| Home          | Focus first header            |
+| End           | Focus last header             |
+
+---
+
+### Accessibility Notes
+
+- Uses `aria-expanded` on headers
+- Uses `aria-controls` to map header → panel
+- Uses `role="region"` on panels (recommended) and `aria-labelledby` for panel → header mapping
+- Panels are shown/hidden using the `hidden` attribute

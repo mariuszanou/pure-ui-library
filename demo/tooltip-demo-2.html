@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="../src/styles/reset.css" />
+    <link rel="stylesheet" href="../src/styles/variables.css" />
+    <link rel="stylesheet" href="../src/styles/base.css" />
+    <link rel="stylesheet" href="../src/components/modal/modal.css" />
+    <link rel="stylesheet" href="../src/components/dropdown/dropdown.css" />
+    <link rel="stylesheet" href="../src/components/tabs/tabs.css" />
+    <link rel="stylesheet" href="../src/components/accordion/accordion.css" />
+    <link rel="stylesheet" href="../src/components/toast/toast.css" />
+    <link rel="stylesheet" href="../src/components/tooltip/tooltip.css" />
+
+    <style>
+      .section-intro {
+        margin: 4rem 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Tooltip -->
+      <h2 class="section-intro">Tooltip Component Demo</h2>
+
+      <div>
+        <button class="btn" data-tooltip="tip-save">Save</button>
+        <div id="tip-save" class="tooltip">Save changes to the document</div>
+      </div>
+
+      <div style="margin-top: 60vh">
+        <button class="btn" data-tooltip="tip-bottom">Near bottom</button>
+        <div id="tip-bottom" class="tooltip">
+          This tooltip may flip to stay visible
+        </div>
+      </div>
+    </div>
+    <script type="module" src="./demo.js"></script>
+  </body>
+</html>

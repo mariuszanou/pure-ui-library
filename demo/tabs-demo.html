@@ -3,171 +3,1941 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-    <link rel="stylesheet" href="../src/styles/reset.css" />
-    <link rel="stylesheet" href="../src/styles/variables.css" />
-    <link rel="stylesheet" href="../src/styles/base.css" />
-    <link rel="stylesheet" href="../src/components/tabs/tabs.css" />
+    <title>Tabs — PureUI Component Demo</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
     <style>
-      .note {
-        color: #555;
-        font-size: 14px;
-        margin-top: 10px;
+      /* ── Reset & Tokens ──────────────────────────────────────── */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
       }
 
-      code {
-        background: #f6f6f6;
-        padding: 2px 6px;
-        border-radius: 4px;
+      :root {
+        --bg: #0b0c0f;
+        --surface: #13151a;
+        --surface-2: #1c1f28;
+        --border: #272b36;
+        --border-2: #353a47;
+        --accent: #e2ff5a;
+        --accent-dim: rgba(226, 255, 90, 0.12);
+        --accent-glow: rgba(226, 255, 90, 0.25);
+        --text: #eef0f5;
+        --text-2: #878fa8;
+        --text-3: #4e5568;
+        --red: #ff5a5a;
+        --blue: #5aaeff;
+        --mono: "DM Mono", monospace;
+        --sans: "Syne", sans-serif;
+        --radius: 0.6rem;
+        --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
       }
 
-      .section-intro {
-        margin: 4rem 0;
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 1rem;
+        line-height: 1.6;
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* ── Layout ──────────────────────────────────────────────── */
+      .page {
+        max-width: 72rem;
+        margin: 0 auto;
+        padding: 0 2rem 8rem;
+      }
+
+      /* ── Header ──────────────────────────────────────────────── */
+      .site-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 2rem 0;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 5rem;
+      }
+      .logo {
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--text-2);
+      }
+      .logo span {
+        color: var(--accent);
+      }
+      .badge {
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        padding: 0.2rem 0.6rem;
+        border: 1px solid var(--border-2);
+        border-radius: 2rem;
+        color: var(--text-3);
+        letter-spacing: 0.06em;
+      }
+
+      /* ── Hero ────────────────────────────────────────────────── */
+      .hero {
+        margin-bottom: 6rem;
+      }
+      .hero__eyebrow {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        color: var(--accent);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin-bottom: 1.2rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .hero__eyebrow::before {
+        content: "";
+        display: block;
+        width: 2.2rem;
+        height: 1px;
+        background: var(--accent);
+      }
+      .hero__title {
+        font-size: clamp(3rem, 7vw, 6rem);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        margin-bottom: 1.8rem;
+      }
+      .hero__title em {
+        font-style: normal;
+        color: var(--accent);
+      }
+      .hero__desc {
+        font-size: 1.05rem;
+        color: var(--text-2);
+        max-width: 52ch;
+        line-height: 1.75;
+      }
+      .hero__meta {
+        margin-top: 2.4rem;
+        display: flex;
+        gap: 2rem;
+        flex-wrap: wrap;
+      }
+      .meta-pill {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        color: var(--text-3);
+      }
+      .meta-pill .dot {
+        width: 0.45rem;
+        height: 0.45rem;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+
+      /* ── Section ─────────────────────────────────────────────── */
+      .section {
+        margin-bottom: 5rem;
+      }
+      .section__header {
+        display: flex;
+        align-items: baseline;
+        gap: 1rem;
+        margin-bottom: 1.8rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .section__title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .section__num {
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        color: var(--text-3);
+      }
+
+      /* ── Demo Grid / Cards ───────────────────────────────────── */
+      .demo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+        gap: 1rem;
+      }
+
+      .demo-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.6rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        transition: border-color 0.2s;
+      }
+      .demo-card:hover {
+        border-color: var(--border-2);
+      }
+      .demo-card--full {
+        grid-column: 1 / -1;
+      }
+
+      .demo-card__label {
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        color: var(--text-3);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .demo-card__title {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--text);
+        line-height: 1.3;
+      }
+      .demo-card__desc {
+        font-size: 0.82rem;
+        color: var(--text-2);
+        line-height: 1.6;
+        flex: 1;
+      }
+
+      /* ── Buttons ─────────────────────────────────────────────── */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        font-family: var(--sans);
+        font-size: 0.82rem;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        padding: 0.55rem 1.1rem;
+        border-radius: var(--radius);
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition:
+          background 0.15s,
+          color 0.15s,
+          border-color 0.15s,
+          box-shadow 0.15s;
+        white-space: nowrap;
+      }
+      .btn:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+      .btn--primary {
+        background: var(--accent);
+        color: #0b0c0f;
+        border-color: var(--accent);
+      }
+      .btn--primary:hover {
+        background: #eeff7a;
+        box-shadow: 0 0 0 4px var(--accent-dim);
+      }
+      .btn--ghost {
+        background: transparent;
+        color: var(--text-2);
+        border-color: var(--border);
+      }
+      .btn--ghost:hover {
+        background: var(--surface-2);
+        color: var(--text);
+        border-color: var(--border-2);
+      }
+      .btn--danger {
+        background: rgba(255, 90, 90, 0.12);
+        color: var(--red);
+        border-color: rgba(255, 90, 90, 0.25);
+      }
+      .btn--danger:hover {
+        background: rgba(255, 90, 90, 0.2);
+      }
+      .btn-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+
+      /* ── Code block ──────────────────────────────────────────── */
+      pre {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.4rem 1.6rem;
+        overflow-x: auto;
+        font-family: var(--mono);
+        font-size: 0.76rem;
+        line-height: 1.8;
+        color: var(--text-2);
+      }
+      .token-kw {
+        color: #c792ea;
+      }
+      .token-fn {
+        color: #82aaff;
+      }
+      .token-str {
+        color: #c3e88d;
+      }
+      .token-cm {
+        color: var(--text-3);
+        font-style: italic;
+      }
+      .token-num {
+        color: #f78c6c;
+      }
+      .token-var {
+        color: var(--accent);
+      }
+
+      /* ── Info table ──────────────────────────────────────────── */
+      .info-table-wrap {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+      .info-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.8rem;
+      }
+      .info-table th,
+      .info-table td {
+        text-align: left;
+        padding: 0.7rem 1rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .info-table th {
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-3);
+        font-weight: 400;
+      }
+      .info-table tr:last-child td {
+        border-bottom: none;
+      }
+      .info-table td:first-child {
+        font-family: var(--mono);
+        color: var(--accent);
+        white-space: nowrap;
+      }
+      .info-table td code {
+        font-family: var(--mono);
+        color: var(--blue);
+        font-size: 0.76rem;
+      }
+
+      /* ── Keyboard shortcuts ──────────────────────────────────── */
+      .kbd-section-label {
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        color: var(--text-3);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 0.6rem;
+      }
+      .kbd-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+        gap: 0.5rem;
+      }
+      .kbd-row {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.7rem 1rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        font-size: 0.82rem;
+      }
+      .kbd-row__keys {
+        display: flex;
+        gap: 0.35rem;
+        flex-shrink: 0;
+        flex-wrap: wrap;
+      }
+      kbd {
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        padding: 0.2rem 0.45rem;
+        background: var(--surface-2);
+        border: 1px solid var(--border-2);
+        border-bottom-width: 2px;
+        border-radius: 0.3rem;
+        color: var(--text);
+        white-space: nowrap;
+      }
+      .kbd-row__desc {
+        color: var(--text-2);
+        flex: 1;
+      }
+
+      /* ── State bar ───────────────────────────────────────────── */
+      .state-bar {
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+        flex-wrap: wrap;
+        padding: 0.8rem 1.2rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        color: var(--text-2);
+      }
+      .state-bar__label {
+        color: var(--text-3);
+      }
+      .state-indicator {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+      .state-indicator .pip {
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background: var(--text-3);
+        transition: background 0.2s;
+      }
+      .state-indicator.is-active .pip {
+        background: var(--accent);
+        box-shadow: 0 0 6px var(--accent-glow);
+      }
+      .state-indicator.is-active .state-value {
+        color: var(--accent);
+      }
+      .control-strip {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin-top: 1rem;
+      }
+
+      /* ── Footer ──────────────────────────────────────────────── */
+      .site-footer {
+        border-top: 1px solid var(--border);
+        padding: 2rem 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .site-footer p {
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        color: var(--text-3);
+      }
+
+      /* ── Page reveal ─────────────────────────────────────────── */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(1.2rem);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .hero {
+        animation: fadeUp 0.6s var(--ease-out-expo) both;
+      }
+      .section {
+        animation: fadeUp 0.6s var(--ease-out-expo) both;
+      }
+      .section:nth-child(2) {
+        animation-delay: 0.05s;
+      }
+      .section:nth-child(3) {
+        animation-delay: 0.1s;
+      }
+      .section:nth-child(4) {
+        animation-delay: 0.15s;
+      }
+      .section:nth-child(5) {
+        animation-delay: 0.2s;
+      }
+      .section:nth-child(6) {
+        animation-delay: 0.25s;
+      }
+      .section:nth-child(7) {
+        animation-delay: 0.3s;
+      }
+      .section:nth-child(8) {
+        animation-delay: 0.35s;
+      }
+
+      /* ══════════════════════════════════════════════════════════
+         TABS STYLES
+      ══════════════════════════════════════════════════════════ */
+
+      .tabs {
+        display: block;
+      }
+
+      /* ── Tab list ────────────────────────────────────────────── */
+      .tabs__list {
+        display: flex;
+        gap: 0.2rem;
+        border-bottom: 1px solid var(--border);
+        padding-bottom: 0;
+        position: relative;
+      }
+
+      /* ── Tab button ──────────────────────────────────────────── */
+      .tabs__tab {
+        position: relative;
+        padding: 0.65rem 1.1rem;
+        font-family: var(--sans);
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--text-3);
+        background: transparent;
+        border: none;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -1px; /* sit on top of list border */
+        border-radius: 0.4rem 0.4rem 0 0;
+        cursor: pointer;
+        transition:
+          color 0.15s,
+          border-color 0.15s;
+        white-space: nowrap;
+        outline: none;
+      }
+
+      .tabs__tab:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: -2px;
+        border-radius: 0.4rem;
+      }
+
+      .tabs__tab:hover:not([disabled]):not([aria-disabled="true"]) {
+        color: var(--text-2);
+      }
+
+      .tabs__tab[aria-selected="true"] {
+        color: var(--accent);
+        border-bottom-color: var(--accent);
+      }
+
+      .tabs__tab[disabled],
+      .tabs__tab[aria-disabled="true"] {
+        color: var(--text-3);
+        cursor: not-allowed;
+        opacity: 0.45;
+      }
+
+      /* ── Panel ───────────────────────────────────────────────── */
+      .tabs__panel {
+        padding: 1.6rem;
+        border: 1px solid var(--border);
+        border-top: none;
+        border-radius: 0 0 var(--radius) var(--radius);
+        background: var(--surface);
+        font-size: 0.88rem;
+        color: var(--text-2);
+        line-height: 1.7;
+      }
+
+      .tabs__panel[hidden] {
+        display: none;
+      }
+
+      /* ── Panel content helpers ───────────────────────────────── */
+      .panel-content h3 {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--text);
+        margin-bottom: 0.6rem;
+      }
+      .panel-content p {
+        font-size: 0.84rem;
+        color: var(--text-2);
+        line-height: 1.7;
+        margin-bottom: 0.6rem;
+      }
+      .panel-content p:last-child {
+        margin-bottom: 0;
+      }
+
+      .panel-row {
+        display: flex;
+        gap: 0.6rem;
+        align-items: center;
+        padding: 0.6rem 0;
+        border-bottom: 1px solid var(--border);
+        font-size: 0.82rem;
+      }
+      .panel-row:last-child {
+        border-bottom: none;
+      }
+      .panel-row__label {
+        color: var(--text-3);
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        width: 9rem;
+        flex-shrink: 0;
+      }
+      .panel-row__value {
+        color: var(--text);
+      }
+
+      .panel-stat {
+        text-align: center;
+        padding: 1rem;
+      }
+      .panel-stat__num {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: var(--accent);
+        letter-spacing: -0.03em;
+      }
+      .panel-stat__label {
+        font-size: 0.72rem;
+        color: var(--text-3);
+        font-family: var(--mono);
+        margin-top: 0.2rem;
+      }
+
+      .panel-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 0.6rem;
+      }
+
+      /* ── Variant: pill tabs ──────────────────────────────────── */
+      .tabs--pills .tabs__list {
+        border-bottom: none;
+        gap: 0.35rem;
+        background: var(--surface-2);
+        padding: 0.35rem;
+        border-radius: var(--radius);
+        display: inline-flex;
+      }
+
+      .tabs--pills .tabs__tab {
+        border-bottom: none;
+        margin-bottom: 0;
+        border-radius: 0.4rem;
+        padding: 0.45rem 0.9rem;
+        font-size: 0.78rem;
+      }
+
+      .tabs--pills .tabs__tab[aria-selected="true"] {
+        background: var(--accent);
+        color: #0b0c0f;
+        border-bottom-color: transparent;
+      }
+
+      .tabs--pills
+        .tabs__tab:hover:not([disabled]):not([aria-disabled="true"]):not(
+          [aria-selected="true"]
+        ) {
+        background: var(--border);
+        color: var(--text);
+      }
+
+      .tabs--pills .tabs__panel {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        margin-top: 0.6rem;
+      }
+
+      /* ── Variant: boxed tabs ─────────────────────────────────── */
+      .tabs--boxed .tabs__list {
+        border-bottom: none;
+        gap: 0;
+      }
+
+      .tabs--boxed .tabs__tab {
+        border: 1px solid var(--border);
+        border-bottom: none;
+        margin-bottom: 0;
+        margin-right: -1px;
+        color: var(--text-3);
+        border-radius: 0.4rem 0.4rem 0 0;
+      }
+
+      .tabs--boxed .tabs__tab[aria-selected="true"] {
+        border-color: var(--border-2);
+        background: var(--surface-2);
+        color: var(--text);
+        border-bottom: 1px solid var(--surface-2);
+        z-index: 1;
+      }
+
+      .tabs--boxed .tabs__panel {
+        border: 1px solid var(--border-2);
+        border-radius: 0 var(--radius) var(--radius) var(--radius);
+        background: var(--surface-2);
+      }
+
+      /* ── Mode badge in demo cards ────────────────────────────── */
+      .mode-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.35rem;
+        font-family: var(--mono);
+        font-size: 0.65rem;
+        padding: 0.2rem 0.55rem;
+        border-radius: 2rem;
+        border: 1px solid var(--border-2);
+        color: var(--text-3);
+        letter-spacing: 0.06em;
+        margin-bottom: 0.4rem;
+      }
+      .mode-badge--manual {
+        border-color: rgba(90, 174, 255, 0.3);
+        color: var(--blue);
+      }
+      .mode-badge--auto {
+        border-color: rgba(226, 255, 90, 0.3);
+        color: var(--accent);
       }
     </style>
   </head>
   <body>
-    <div class="container">
-      <!-- Tabs -->
+    <div class="page">
+      <!-- ── HEADER ──────────────────────────────────────────── -->
+      <header class="site-header">
+        <p class="logo">Pure<span>UI</span></p>
+        <span class="badge">v1.0.0 · Vanilla JS</span>
+      </header>
 
-      <h2 class="section-intro">Tabs Component Demo</h2>
-
-      <p class="note">
-        Keyboard: <code>ArrowLeft</code>/<code>ArrowRight</code> to move focus,
-        <code>Home</code>/<code>End</code> to jump, <code>Enter</code> or
-        <code>Space</code> to activate (manual mode).
-      </p>
-
-      <div class="tabs" id="profileTabs">
-        <div class="tabs__list" role="tablist" aria-label="Profile sections">
-          <button
-            class="tabs__tab"
-            role="tab"
-            aria-selected="true"
-            aria-controls="panel-account"
-            id="tab-account"
+      <!-- ── HERO ────────────────────────────────────────────── -->
+      <section class="hero">
+        <p class="hero__eyebrow">Component · Tabs</p>
+        <h1 class="hero__title">Tablist<br /><em>Pattern</em></h1>
+        <p class="hero__desc">
+          A WAI-ARIA compliant tabs implementation with roving tabindex, two
+          activation modes, disabled tab support, and clean lifecycle teardown —
+          built in pure JavaScript.
+        </p>
+        <div class="hero__meta">
+          <span class="meta-pill"
+            ><span class="dot"></span>Roving tabindex</span
           >
-            Account
-          </button>
-          <button
-            class="tabs__tab"
-            role="tab"
-            aria-selected="false"
-            aria-controls="panel-security"
-            id="tab-security"
-            tabindex="-1"
-            disabled
+          <span class="meta-pill"
+            ><span class="dot"></span>Manual &amp; auto activation</span
           >
-            Security
-          </button>
-          <button
-            class="tabs__tab"
-            role="tab"
-            aria-selected="false"
-            aria-controls="panel-billing"
-            id="tab-billing"
-            tabindex="-1"
+          <span class="meta-pill"
+            ><span class="dot"></span>Disabled tab support</span
           >
-            Billing
-          </button>
+          <span class="meta-pill"><span class="dot"></span>ARIA validated</span>
+          <span class="meta-pill"
+            ><span class="dot"></span>Multiple instances</span
+          >
+        </div>
+      </section>
+
+      <!-- ── §1 — ACTIVATION MODES ─────────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">01</span>
+          <h2 class="section__title">Activation Modes</h2>
         </div>
 
-        <div
-          class="tabs__panel"
-          role="tabpanel"
-          id="panel-account"
-          aria-labelledby="tab-account"
-        >
-          Account content…
-        </div>
-        <div
-          class="tabs__panel"
-          role="tabpanel"
-          id="panel-security"
-          aria-labelledby="tab-security"
-          hidden
-        >
-          Security content…
-        </div>
-        <div
-          class="tabs__panel"
-          role="tabpanel"
-          id="panel-billing"
-          aria-labelledby="tab-billing"
-          hidden
-        >
-          Billing content…
-        </div>
-      </div>
+        <div class="demo-grid">
+          <!-- Manual mode -->
+          <div class="demo-card">
+            <span class="demo-card__label">Option · activation: "manual"</span>
+            <span class="mode-badge mode-badge--manual">manual</span>
+            <p class="demo-card__title">Manual Activation</p>
+            <p class="demo-card__desc">
+              Arrow keys move focus without switching panels. Press
+              <kbd>Enter</kbd> or <kbd>Space</kbd> on a focused tab to activate
+              it.
+            </p>
+            <div class="tabs" id="tabsManual">
+              <div
+                class="tabs__list"
+                role="tablist"
+                aria-label="Account sections"
+              >
+                <button
+                  class="tabs__tab"
+                  role="tab"
+                  id="manual-tab-1"
+                  aria-selected="true"
+                  aria-controls="manual-panel-1"
+                >
+                  Account
+                </button>
+                <button
+                  class="tabs__tab"
+                  role="tab"
+                  id="manual-tab-2"
+                  aria-selected="false"
+                  aria-controls="manual-panel-2"
+                  tabindex="-1"
+                >
+                  Security
+                </button>
+                <button
+                  class="tabs__tab"
+                  role="tab"
+                  id="manual-tab-3"
+                  aria-selected="false"
+                  aria-controls="manual-panel-3"
+                  tabindex="-1"
+                >
+                  Billing
+                </button>
+              </div>
+              <div
+                class="tabs__panel"
+                role="tabpanel"
+                id="manual-panel-1"
+                aria-labelledby="manual-tab-1"
+              >
+                <div class="panel-content">
+                  <h3>Account settings</h3>
+                  <p>
+                    Manage your username, email address, and profile picture
+                    here.
+                  </p>
+                </div>
+              </div>
+              <div
+                class="tabs__panel"
+                role="tabpanel"
+                id="manual-panel-2"
+                aria-labelledby="manual-tab-2"
+                hidden
+              >
+                <div class="panel-content">
+                  <h3>Security settings</h3>
+                  <p>
+                    Update your password and configure two-factor
+                    authentication.
+                  </p>
+                </div>
+              </div>
+              <div
+                class="tabs__panel"
+                role="tabpanel"
+                id="manual-panel-3"
+                aria-labelledby="manual-tab-3"
+                hidden
+              >
+                <div class="panel-content">
+                  <h3>Billing</h3>
+                  <p>
+                    View your plan, manage payment methods, and download
+                    invoices.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
 
-      <p class="note" style="margin-top: 4rem">
-        Keyboard: <code>ArrowLeft</code>/<code>ArrowRight</code> to move focus,
-        <code>Home</code>/<code>End</code> to jump and to activate (Auto mode).
-      </p>
+          <!-- Auto mode -->
+          <div class="demo-card">
+            <span class="demo-card__label">Option · activation: "auto"</span>
+            <span class="mode-badge mode-badge--auto">auto</span>
+            <p class="demo-card__title">Auto Activation</p>
+            <p class="demo-card__desc">
+              Arrow keys move focus <em>and</em> immediately activate the newly
+              focused tab — no Enter/Space required.
+            </p>
+            <div class="tabs" id="tabsAuto">
+              <div
+                class="tabs__list"
+                role="tablist"
+                aria-label="Dashboard sections"
+              >
+                <button
+                  class="tabs__tab"
+                  role="tab"
+                  id="auto-tab-1"
+                  aria-selected="true"
+                  aria-controls="auto-panel-1"
+                >
+                  Overview
+                </button>
+                <button
+                  class="tabs__tab"
+                  role="tab"
+                  id="auto-tab-2"
+                  aria-selected="false"
+                  aria-controls="auto-panel-2"
+                  tabindex="-1"
+                >
+                  Analytics
+                </button>
+                <button
+                  class="tabs__tab"
+                  role="tab"
+                  id="auto-tab-3"
+                  aria-selected="false"
+                  aria-controls="auto-panel-3"
+                  tabindex="-1"
+                >
+                  Reports
+                </button>
+              </div>
+              <div
+                class="tabs__panel"
+                role="tabpanel"
+                id="auto-panel-1"
+                aria-labelledby="auto-tab-1"
+              >
+                <div class="panel-content">
+                  <h3>Overview</h3>
+                  <p>A summary of your activity across the last 30 days.</p>
+                </div>
+              </div>
+              <div
+                class="tabs__panel"
+                role="tabpanel"
+                id="auto-panel-2"
+                aria-labelledby="auto-tab-2"
+                hidden
+              >
+                <div class="panel-content">
+                  <h3>Analytics</h3>
+                  <p>Detailed traffic, conversion, and retention metrics.</p>
+                </div>
+              </div>
+              <div
+                class="tabs__panel"
+                role="tabpanel"
+                id="auto-panel-3"
+                aria-labelledby="auto-tab-3"
+                hidden
+              >
+                <div class="panel-content">
+                  <h3>Reports</h3>
+                  <p>
+                    Exportable summaries and scheduled report configurations.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
-      <div class="tabs" id="accountTabs">
-        <div class="tabs__list" role="tablist" aria-label="Account sections">
-          <button
-            class="tabs__tab"
-            role="tab"
-            aria-selected="false"
-            aria-controls="panel-personal-info"
-            id="tab-personal"
-          >
-            Personal information
-          </button>
-          <button
-            class="tabs__tab"
-            role="tab"
-            aria-selected="true"
-            aria-controls="panel-address"
-            id="tab-address"
-            tabindex="-1"
-            aria-disabled="true"
-          >
-            Address
-          </button>
-          <button
-            class="tabs__tab"
-            role="tab"
-            aria-selected="false"
-            aria-controls="panel-payment"
-            id="tab-payment"
-            tabindex="-1"
-          >
-            Payment
-          </button>
+      <!-- ── §2 — DISABLED TABS ─────────────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">02</span>
+          <h2 class="section__title">Disabled Tabs</h2>
         </div>
 
-        <div
-          class="tabs__panel"
-          role="tabpanel"
-          id="panel-personal-info"
-          aria-labelledby="tab-personal"
-        >
-          Personal information content…
+        <div class="demo-grid">
+          <!-- HTML disabled attr -->
+          <div class="demo-card">
+            <span class="demo-card__label">disabled attribute</span>
+            <p class="demo-card__title">Native Disabled</p>
+            <p class="demo-card__desc">
+              The
+              <code
+                style="
+                  font-family: var(--mono);
+                  color: var(--accent);
+                  font-size: 0.8rem;
+                "
+                >disabled</code
+              >
+              HTML attribute. Tab is skipped by arrow key navigation and cannot
+              be activated by click or keyboard.
+            </p>
+            <div class="tabs" id="tabsDisabled1">
+              <div class="tabs__list" role="tablist" aria-label="Settings">
+                <button
+                  class="tabs__tab"
+                  role="tab"
+                  id="d1-tab-1"
+                  aria-selected="true"
+                  aria-controls="d1-panel-1"
+                >
+                  General
+                </button>
+                <button
+                  class="tabs__tab"
+                  role="tab"
+                  id="d1-tab-2"
+                  aria-selected="false"
+                  aria-controls="d1-panel-2"
+                  tabindex="-1"
+                  disabled
+                >
+                  Integrations
+                </button>
+                <button
+                  class="tabs__tab"
+                  role="tab"
+                  id="d1-tab-3"
+                  aria-selected="false"
+                  aria-controls="d1-panel-3"
+                  tabindex="-1"
+                >
+                  Advanced
+                </button>
+              </div>
+              <div
+                class="tabs__panel"
+                role="tabpanel"
+                id="d1-panel-1"
+                aria-labelledby="d1-tab-1"
+              >
+                <div class="panel-content">
+                  <p>
+                    General settings content. "Integrations" is natively
+                    <code
+                      style="
+                        font-family: var(--mono);
+                        color: var(--accent);
+                        font-size: 0.78rem;
+                      "
+                      >disabled</code
+                    >
+                    — arrow keys skip it.
+                  </p>
+                </div>
+              </div>
+              <div
+                class="tabs__panel"
+                role="tabpanel"
+                id="d1-panel-2"
+                aria-labelledby="d1-tab-2"
+                hidden
+              >
+                <div class="panel-content"><p>Integrations content.</p></div>
+              </div>
+              <div
+                class="tabs__panel"
+                role="tabpanel"
+                id="d1-panel-3"
+                aria-labelledby="d1-tab-3"
+                hidden
+              >
+                <div class="panel-content">
+                  <p>
+                    Advanced settings. Try navigating here with arrow keys —
+                    Integrations is skipped entirely.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- aria-disabled attr -->
+          <div class="demo-card">
+            <span class="demo-card__label">aria-disabled="true"</span>
+            <p class="demo-card__title">ARIA Disabled</p>
+            <p class="demo-card__desc">
+              <code
+                style="
+                  font-family: var(--mono);
+                  color: var(--accent);
+                  font-size: 0.8rem;
+                "
+                >aria-disabled="true"</code
+              >
+              communicates the disabled state to assistive tech while keeping
+              the element in the DOM tab order.
+            </p>
+            <div class="tabs" id="tabsDisabled2">
+              <div class="tabs__list" role="tablist" aria-label="Profile">
+                <button
+                  class="tabs__tab"
+                  role="tab"
+                  id="d2-tab-1"
+                  aria-selected="true"
+                  aria-controls="d2-panel-1"
+                >
+                  Profile
+                </button>
+                <button
+                  class="tabs__tab"
+                  role="tab"
+                  id="d2-tab-2"
+                  aria-selected="false"
+                  aria-controls="d2-panel-2"
+                  tabindex="-1"
+                  aria-disabled="true"
+                >
+                  Team
+                </button>
+                <button
+                  class="tabs__tab"
+                  role="tab"
+                  id="d2-tab-3"
+                  aria-selected="false"
+                  aria-controls="d2-panel-3"
+                  tabindex="-1"
+                >
+                  Notifications
+                </button>
+              </div>
+              <div
+                class="tabs__panel"
+                role="tabpanel"
+                id="d2-panel-1"
+                aria-labelledby="d2-tab-1"
+              >
+                <div class="panel-content">
+                  <p>
+                    Profile content. "Team" is
+                    <code
+                      style="
+                        font-family: var(--mono);
+                        color: var(--accent);
+                        font-size: 0.78rem;
+                      "
+                      >aria-disabled</code
+                    >
+                    — it is announced as disabled to screen readers and skipped
+                    by JS.
+                  </p>
+                </div>
+              </div>
+              <div
+                class="tabs__panel"
+                role="tabpanel"
+                id="d2-panel-2"
+                aria-labelledby="d2-tab-2"
+                hidden
+              >
+                <div class="panel-content"><p>Team content.</p></div>
+              </div>
+              <div
+                class="tabs__panel"
+                role="tabpanel"
+                id="d2-panel-3"
+                aria-labelledby="d2-tab-3"
+                hidden
+              >
+                <div class="panel-content"><p>Notifications content.</p></div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div
-          class="tabs__panel"
-          role="tabpanel"
-          id="panel-address"
-          aria-labelledby="tab-address"
-          hidden
-        >
-          Address content…
+      </section>
+
+      <!-- ── §3 — VISUAL VARIANTS ───────────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">03</span>
+          <h2 class="section__title">Visual Variants</h2>
         </div>
-        <div
-          class="tabs__panel"
-          role="tabpanel"
-          id="panel-payment"
-          aria-labelledby="tab-payment"
-          hidden
-        >
-          Payment content…
+
+        <div class="demo-grid">
+          <!-- Default underline -->
+          <div class="demo-card">
+            <span class="demo-card__label">Style · default</span>
+            <p class="demo-card__title">Underline</p>
+            <p class="demo-card__desc">
+              Active tab marked by an accent underline. Clean and unobtrusive
+              for content-dense UIs.
+            </p>
+            <div class="tabs" id="tabsUnderline">
+              <div
+                class="tabs__list"
+                role="tablist"
+                aria-label="Underline tabs"
+              >
+                <button
+                  class="tabs__tab"
+                  role="tab"
+                  id="ul-tab-1"
+                  aria-selected="true"
+                  aria-controls="ul-panel-1"
+                >
+                  Tab one
+                </button>
+                <button
+                  class="tabs__tab"
+                  role="tab"
+                  id="ul-tab-2"
+                  aria-selected="false"
+                  aria-controls="ul-panel-2"
+                  tabindex="-1"
+                >
+                  Tab two
+                </button>
+                <button
+                  class="tabs__tab"
+                  role="tab"
+                  id="ul-tab-3"
+                  aria-selected="false"
+                  aria-controls="ul-panel-3"
+                  tabindex="-1"
+                >
+                  Tab three
+                </button>
+              </div>
+              <div
+                class="tabs__panel"
+                role="tabpanel"
+                id="ul-panel-1"
+                aria-labelledby="ul-tab-1"
+              >
+                <p>Content for tab one.</p>
+              </div>
+              <div
+                class="tabs__panel"
+                role="tabpanel"
+                id="ul-panel-2"
+                aria-labelledby="ul-tab-2"
+                hidden
+              >
+                <p>Content for tab two.</p>
+              </div>
+              <div
+                class="tabs__panel"
+                role="tabpanel"
+                id="ul-panel-3"
+                aria-labelledby="ul-tab-3"
+                hidden
+              >
+                <p>Content for tab three.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pill variant -->
+          <div class="demo-card">
+            <span class="demo-card__label">Style · pill</span>
+            <p class="demo-card__title">Pill Tabs</p>
+            <p class="demo-card__desc">
+              Active tab uses a filled accent pill. Ideal for compact filter or
+              segmented control patterns.
+            </p>
+            <div class="tabs tabs--pills" id="tabsPills">
+              <div class="tabs__list" role="tablist" aria-label="Pill tabs">
+                <button
+                  class="tabs__tab"
+                  role="tab"
+                  id="pill-tab-1"
+                  aria-selected="true"
+                  aria-controls="pill-panel-1"
+                >
+                  All
+                </button>
+                <button
+                  class="tabs__tab"
+                  role="tab"
+                  id="pill-tab-2"
+                  aria-selected="false"
+                  aria-controls="pill-panel-2"
+                  tabindex="-1"
+                >
+                  Active
+                </button>
+                <button
+                  class="tabs__tab"
+                  role="tab"
+                  id="pill-tab-3"
+                  aria-selected="false"
+                  aria-controls="pill-panel-3"
+                  tabindex="-1"
+                >
+                  Archived
+                </button>
+              </div>
+              <div
+                class="tabs__panel"
+                role="tabpanel"
+                id="pill-panel-1"
+                aria-labelledby="pill-tab-1"
+              >
+                <p>All items shown here.</p>
+              </div>
+              <div
+                class="tabs__panel"
+                role="tabpanel"
+                id="pill-panel-2"
+                aria-labelledby="pill-tab-2"
+                hidden
+              >
+                <p>Active items only.</p>
+              </div>
+              <div
+                class="tabs__panel"
+                role="tabpanel"
+                id="pill-panel-3"
+                aria-labelledby="pill-tab-3"
+                hidden
+              >
+                <p>Archived items only.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Boxed variant -->
+          <div class="demo-card">
+            <span class="demo-card__label">Style · boxed</span>
+            <p class="demo-card__title">Boxed Tabs</p>
+            <p class="demo-card__desc">
+              Active tab appears connected to its panel with a border treatment.
+              Classic browser-chrome aesthetic.
+            </p>
+            <div class="tabs tabs--boxed" id="tabsBoxed">
+              <div class="tabs__list" role="tablist" aria-label="Boxed tabs">
+                <button
+                  class="tabs__tab"
+                  role="tab"
+                  id="box-tab-1"
+                  aria-selected="true"
+                  aria-controls="box-panel-1"
+                >
+                  HTML
+                </button>
+                <button
+                  class="tabs__tab"
+                  role="tab"
+                  id="box-tab-2"
+                  aria-selected="false"
+                  aria-controls="box-panel-2"
+                  tabindex="-1"
+                >
+                  CSS
+                </button>
+                <button
+                  class="tabs__tab"
+                  role="tab"
+                  id="box-tab-3"
+                  aria-selected="false"
+                  aria-controls="box-panel-3"
+                  tabindex="-1"
+                >
+                  JS
+                </button>
+              </div>
+              <div
+                class="tabs__panel"
+                role="tabpanel"
+                id="box-panel-1"
+                aria-labelledby="box-tab-1"
+              >
+                <p>HTML panel content.</p>
+              </div>
+              <div
+                class="tabs__panel"
+                role="tabpanel"
+                id="box-panel-2"
+                aria-labelledby="box-tab-2"
+                hidden
+              >
+                <p>CSS panel content.</p>
+              </div>
+              <div
+                class="tabs__panel"
+                role="tabpanel"
+                id="box-panel-3"
+                aria-labelledby="box-tab-3"
+                hidden
+              >
+                <p>JS panel content.</p>
+              </div>
+            </div>
+          </div>
         </div>
-      </div>
+      </section>
+
+      <!-- ── §4 — RICH CONTENT ──────────────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">04</span>
+          <h2 class="section__title">Rich Panel Content</h2>
+        </div>
+
+        <div class="demo-card demo-card--full">
+          <span class="demo-card__label">Real-world usage</span>
+          <p class="demo-card__title">Settings Panel</p>
+          <p class="demo-card__desc">
+            Tabs with structured panel content — data rows, stats, and grouped
+            fields.
+          </p>
+
+          <div class="tabs tabs--pills" id="tabsRich">
+            <div class="tabs__list" role="tablist" aria-label="Settings panel">
+              <button
+                class="tabs__tab"
+                role="tab"
+                id="rich-tab-1"
+                aria-selected="true"
+                aria-controls="rich-panel-1"
+              >
+                Profile
+              </button>
+              <button
+                class="tabs__tab"
+                role="tab"
+                id="rich-tab-2"
+                aria-selected="false"
+                aria-controls="rich-panel-2"
+                tabindex="-1"
+              >
+                Usage
+              </button>
+              <button
+                class="tabs__tab"
+                role="tab"
+                id="rich-tab-3"
+                aria-selected="false"
+                aria-controls="rich-panel-3"
+                tabindex="-1"
+              >
+                API Keys
+              </button>
+              <button
+                class="tabs__tab"
+                role="tab"
+                id="rich-tab-4"
+                aria-selected="false"
+                aria-controls="rich-panel-4"
+                tabindex="-1"
+                disabled
+              >
+                Team
+              </button>
+            </div>
+
+            <div
+              class="tabs__panel"
+              role="tabpanel"
+              id="rich-panel-1"
+              aria-labelledby="rich-tab-1"
+            >
+              <div class="panel-row">
+                <span class="panel-row__label">display_name</span
+                ><span class="panel-row__value">Taylor Chen</span>
+              </div>
+              <div class="panel-row">
+                <span class="panel-row__label">email</span
+                ><span class="panel-row__value">taylor@example.com</span>
+              </div>
+              <div class="panel-row">
+                <span class="panel-row__label">plan</span
+                ><span class="panel-row__value" style="color: var(--accent)"
+                  >Pro</span
+                >
+              </div>
+              <div class="panel-row">
+                <span class="panel-row__label">member_since</span
+                ><span class="panel-row__value">Jan 2023</span>
+              </div>
+            </div>
+
+            <div
+              class="tabs__panel"
+              role="tabpanel"
+              id="rich-panel-2"
+              aria-labelledby="rich-tab-2"
+              hidden
+            >
+              <div class="panel-grid">
+                <div class="panel-stat">
+                  <div class="panel-stat__num">4.2k</div>
+                  <div class="panel-stat__label">requests / day</div>
+                </div>
+                <div class="panel-stat">
+                  <div class="panel-stat__num">98.7%</div>
+                  <div class="panel-stat__label">uptime</div>
+                </div>
+                <div class="panel-stat">
+                  <div class="panel-stat__num">142ms</div>
+                  <div class="panel-stat__label">avg latency</div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="tabs__panel"
+              role="tabpanel"
+              id="rich-panel-3"
+              aria-labelledby="rich-tab-3"
+              hidden
+            >
+              <div class="panel-row">
+                <span class="panel-row__label">key_name</span
+                ><span
+                  class="panel-row__value"
+                  style="
+                    font-family: var(--mono);
+                    font-size: 0.76rem;
+                    color: var(--text-3);
+                  "
+                  >pk_live_••••••••4f2a</span
+                >
+              </div>
+              <div class="panel-row">
+                <span class="panel-row__label">created</span
+                ><span class="panel-row__value">Mar 12, 2024</span>
+              </div>
+              <div class="panel-row">
+                <span class="panel-row__label">last_used</span
+                ><span class="panel-row__value">2 hours ago</span>
+              </div>
+              <div class="panel-row">
+                <span class="panel-row__label">permissions</span
+                ><span class="panel-row__value" style="color: var(--accent)"
+                  >read, write</span
+                >
+              </div>
+            </div>
+
+            <div
+              class="tabs__panel"
+              role="tabpanel"
+              id="rich-panel-4"
+              aria-labelledby="rich-tab-4"
+              hidden
+            >
+              <div class="panel-content">
+                <p>Team management is not available on your current plan.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── §5 — PROGRAMMATIC API ─────────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">05</span>
+          <h2 class="section__title">Programmatic API</h2>
+        </div>
+
+        <p
+          style="
+            font-size: 0.88rem;
+            color: var(--text-2);
+            margin-bottom: 1.4rem;
+            max-width: 60ch;
+          "
+        >
+          Each instance exposes
+          <code
+            style="
+              font-family: var(--mono);
+              color: var(--accent);
+              font-size: 0.82rem;
+            "
+            >activate(index, { focus })</code
+          >
+          and
+          <code
+            style="
+              font-family: var(--mono);
+              color: var(--accent);
+              font-size: 0.82rem;
+            "
+            >destroy()</code
+          >. State lives in
+          <code
+            style="
+              font-family: var(--mono);
+              color: var(--accent);
+              font-size: 0.82rem;
+            "
+            >activeIndex</code
+          >.
+        </p>
+
+        <div class="state-bar" id="pgStateBar">
+          <span class="state-bar__label">tabs.activeIndex →</span>
+          <span class="state-indicator is-active" id="pgActiveIdx">
+            <span class="pip"></span>
+            <span class="state-value" id="pgActiveIdxVal">0</span>
+          </span>
+        </div>
+
+        <div class="control-strip">
+          <button class="btn btn--primary" id="pgActivate0">activate(0)</button>
+          <button class="btn btn--ghost" id="pgActivate1">activate(1)</button>
+          <button class="btn btn--ghost" id="pgActivate2">activate(2)</button>
+          <button class="btn btn--ghost" id="pgActivateNoFocus">
+            activate(1, { focus: false })
+          </button>
+          <button class="btn btn--danger" id="pgDestroy">destroy()</button>
+        </div>
+
+        <div style="margin-top: 1.4rem">
+          <div class="tabs" id="tabsPg">
+            <div class="tabs__list" role="tablist" aria-label="Controlled tabs">
+              <button
+                class="tabs__tab"
+                role="tab"
+                id="pg-tab-1"
+                aria-selected="true"
+                aria-controls="pg-panel-1"
+              >
+                Alpha
+              </button>
+              <button
+                class="tabs__tab"
+                role="tab"
+                id="pg-tab-2"
+                aria-selected="false"
+                aria-controls="pg-panel-2"
+                tabindex="-1"
+              >
+                Beta
+              </button>
+              <button
+                class="tabs__tab"
+                role="tab"
+                id="pg-tab-3"
+                aria-selected="false"
+                aria-controls="pg-panel-3"
+                tabindex="-1"
+              >
+                Gamma
+              </button>
+            </div>
+            <div
+              class="tabs__panel"
+              role="tabpanel"
+              id="pg-panel-1"
+              aria-labelledby="pg-tab-1"
+            >
+              <p style="font-size: 0.84rem; color: var(--text-2)">
+                Alpha panel — activated by
+                <code
+                  style="
+                    font-family: var(--mono);
+                    color: var(--accent);
+                    font-size: 0.78rem;
+                  "
+                  >activate(0)</code
+                >.
+              </p>
+            </div>
+            <div
+              class="tabs__panel"
+              role="tabpanel"
+              id="pg-panel-2"
+              aria-labelledby="pg-tab-2"
+              hidden
+            >
+              <p style="font-size: 0.84rem; color: var(--text-2)">
+                Beta panel — activated by
+                <code
+                  style="
+                    font-family: var(--mono);
+                    color: var(--accent);
+                    font-size: 0.78rem;
+                  "
+                  >activate(1)</code
+                >.
+              </p>
+            </div>
+            <div
+              class="tabs__panel"
+              role="tabpanel"
+              id="pg-panel-3"
+              aria-labelledby="pg-tab-3"
+              hidden
+            >
+              <p style="font-size: 0.84rem; color: var(--text-2)">
+                Gamma panel — activated by
+                <code
+                  style="
+                    font-family: var(--mono);
+                    color: var(--accent);
+                    font-size: 0.78rem;
+                  "
+                  >activate(2)</code
+                >.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <pre
+          style="margin-top: 1.4rem"
+        ><span class="token-cm">// Initialise</span>
+<span class="token-kw">const</span> <span class="token-var">tabs</span> = <span class="token-kw">new</span> <span class="token-fn">Tabs</span>(document.<span class="token-fn">querySelector</span>(<span class="token-str">"#myTabs"</span>), {
+  activation: <span class="token-str">"manual"</span>, <span class="token-cm">// "manual" | "auto"</span>
+});
+
+<span class="token-cm">// Activate tab by index (focuses the tab by default)</span>
+<span class="token-var">tabs</span>.<span class="token-fn">activate</span>(<span class="token-num">0</span>);                        <span class="token-cm">// → activeIndex: 0, focus moves</span>
+<span class="token-var">tabs</span>.<span class="token-fn">activate</span>(<span class="token-num">1</span>, { focus: <span class="token-num">false</span> });   <span class="token-cm">// → activeIndex: 1, focus stays</span>
+
+<span class="token-cm">// Teardown</span>
+<span class="token-var">tabs</span>.<span class="token-fn">destroy</span>();                        <span class="token-cm">// removes all listeners</span></pre>
+      </section>
+
+      <!-- ── §6 — KEYBOARD ──────────────────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">06</span>
+          <h2 class="section__title">Keyboard Behaviour</h2>
+        </div>
+
+        <p class="kbd-section-label" style="margin-bottom: 0.8rem">
+          Manual activation — arrow keys move focus only
+        </p>
+        <div class="kbd-grid" style="margin-bottom: 1.4rem">
+          <div class="kbd-row">
+            <div class="kbd-row__keys"><kbd>→</kbd><kbd>↓</kbd></div>
+            <span class="kbd-row__desc"
+              >Move focus to next enabled tab. Wraps from last to first.</span
+            >
+          </div>
+          <div class="kbd-row">
+            <div class="kbd-row__keys"><kbd>←</kbd><kbd>↑</kbd></div>
+            <span class="kbd-row__desc"
+              >Move focus to previous enabled tab. Wraps from first to
+              last.</span
+            >
+          </div>
+          <div class="kbd-row">
+            <div class="kbd-row__keys"><kbd>Home</kbd></div>
+            <span class="kbd-row__desc"
+              >Move focus to the first enabled tab.</span
+            >
+          </div>
+          <div class="kbd-row">
+            <div class="kbd-row__keys"><kbd>End</kbd></div>
+            <span class="kbd-row__desc"
+              >Move focus to the last enabled tab.</span
+            >
+          </div>
+          <div class="kbd-row">
+            <div class="kbd-row__keys"><kbd>Enter</kbd><kbd>Space</kbd></div>
+            <span class="kbd-row__desc"
+              >Activate the currently focused tab (manual mode only).</span
+            >
+          </div>
+        </div>
+
+        <p class="kbd-section-label" style="margin-bottom: 0.8rem">
+          Auto activation — arrow keys move focus and activate
+        </p>
+        <div class="kbd-grid">
+          <div class="kbd-row">
+            <div class="kbd-row__keys"><kbd>→</kbd><kbd>↓</kbd></div>
+            <span class="kbd-row__desc"
+              >Focus next tab <em>and</em> activate it immediately.</span
+            >
+          </div>
+          <div class="kbd-row">
+            <div class="kbd-row__keys"><kbd>←</kbd><kbd>↑</kbd></div>
+            <span class="kbd-row__desc"
+              >Focus previous tab <em>and</em> activate it immediately.</span
+            >
+          </div>
+          <div class="kbd-row">
+            <div class="kbd-row__keys"><kbd>Home</kbd></div>
+            <span class="kbd-row__desc"
+              >Focus and activate the first enabled tab.</span
+            >
+          </div>
+          <div class="kbd-row">
+            <div class="kbd-row__keys"><kbd>End</kbd></div>
+            <span class="kbd-row__desc"
+              >Focus and activate the last enabled tab.</span
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- ── §7 — MARKUP ────────────────────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">07</span>
+          <h2 class="section__title">Required Markup</h2>
+        </div>
+        <pre><span class="token-cm">&lt;!-- Root: passed to Tabs constructor --&gt;</span>
+&lt;<span class="token-fn">div</span> class=<span class="token-str">"tabs"</span> id=<span class="token-str">"myTabs"</span>&gt;
+
+  <span class="token-cm">&lt;!-- Tablist --&gt;</span>
+  &lt;<span class="token-fn">div</span> class=<span class="token-str">"tabs__list"</span> role=<span class="token-str">"tablist"</span> aria-label=<span class="token-str">"Section name"</span>&gt;
+    <span class="token-cm">&lt;!-- aria-selected and tabindex managed by JS --&gt;</span>
+    &lt;<span class="token-fn">button</span> class=<span class="token-str">"tabs__tab"</span> role=<span class="token-str">"tab"</span>
+            id=<span class="token-str">"tab-1"</span> aria-selected=<span class="token-str">"true"</span> aria-controls=<span class="token-str">"panel-1"</span>&gt;Tab one&lt;/<span class="token-fn">button</span>&gt;
+    &lt;<span class="token-fn">button</span> class=<span class="token-str">"tabs__tab"</span> role=<span class="token-str">"tab"</span>
+            id=<span class="token-str">"tab-2"</span> aria-selected=<span class="token-str">"false"</span> aria-controls=<span class="token-str">"panel-2"</span> tabindex=<span class="token-str">"-1"</span>&gt;Tab two&lt;/<span class="token-fn">button</span>&gt;
+  &lt;/<span class="token-fn">div</span>&gt;
+
+  <span class="token-cm">&lt;!-- Panels: hidden attr toggled by JS --&gt;</span>
+  &lt;<span class="token-fn">div</span> class=<span class="token-str">"tabs__panel"</span> role=<span class="token-str">"tabpanel"</span>
+       id=<span class="token-str">"panel-1"</span> aria-labelledby=<span class="token-str">"tab-1"</span>&gt;
+    Content one
+  &lt;/<span class="token-fn">div</span>&gt;
+  &lt;<span class="token-fn">div</span> class=<span class="token-str">"tabs__panel"</span> role=<span class="token-str">"tabpanel"</span>
+       id=<span class="token-str">"panel-2"</span> aria-labelledby=<span class="token-str">"tab-2"</span> hidden&gt;
+    Content two
+  &lt;/<span class="token-fn">div</span>&gt;
+&lt;/<span class="token-fn">div</span>&gt;</pre>
+      </section>
+
+      <!-- ── §8 — ACCESSIBILITY ─────────────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">08</span>
+          <h2 class="section__title">Accessibility Notes</h2>
+        </div>
+        <div class="info-table-wrap">
+          <table class="info-table">
+            <thead>
+              <tr>
+                <th>Concern</th>
+                <th>Implementation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>ARIA roles</td>
+                <td>
+                  Tablist container uses <code>role="tablist"</code>; each
+                  button uses <code>role="tab"</code>; each panel uses
+                  <code>role="tabpanel"</code>.
+                </td>
+              </tr>
+              <tr>
+                <td>ARIA wiring</td>
+                <td>
+                  Each tab carries <code>aria-controls="panel-id"</code>; each
+                  panel carries <code>aria-labelledby="tab-id"</code>. Validated
+                  at init — mismatches throw.
+                </td>
+              </tr>
+              <tr>
+                <td>aria-selected</td>
+                <td>
+                  Active tab is <code>aria-selected="true"</code>; all others
+                  are <code>"false"</code>. Managed by <code>activate()</code>.
+                </td>
+              </tr>
+              <tr>
+                <td>Roving tabindex</td>
+                <td>
+                  Only the active tab has <code>tabindex="0"</code>; all others
+                  use <code>tabindex="-1"</code>. Prevents repetitive tabbing
+                  across all tabs.
+                </td>
+              </tr>
+              <tr>
+                <td>Panel visibility</td>
+                <td>
+                  Active panel has the <code>hidden</code> attribute removed;
+                  all others keep it. Screen readers will not read hidden
+                  panels.
+                </td>
+              </tr>
+              <tr>
+                <td>Disabled tabs</td>
+                <td>
+                  Both <code>disabled</code> and
+                  <code>aria-disabled="true"</code> are supported. Disabled tabs
+                  are skipped by <code>findNextEnabledIndex()</code> during
+                  arrow navigation.
+                </td>
+              </tr>
+              <tr>
+                <td>Init fallback</td>
+                <td>
+                  If the initially selected tab is disabled, the component
+                  automatically finds and activates the first enabled tab.
+                </td>
+              </tr>
+              <tr>
+                <td>Focus option</td>
+                <td>
+                  <code>activate(index, { focus: false })</code> switches the
+                  panel without moving keyboard focus — safe for programmatic
+                  use.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ── FOOTER ───────────────────────────────────────────── -->
+      <footer class="site-footer">
+        <p>PureUI — Accessibility-first components in vanilla JS</p>
+        <p>Tabs component · WAI-ARIA Tabs Pattern</p>
+      </footer>
     </div>
-    <script type="module" src="./demo.js"></script>
+    <!-- /page -->
+
+    <script type="module">
+      import Tabs from "../src/components/tabs/Tabs.js";
+
+      /* ── §1 — activation mode demos ─────────────────────────── */
+      new Tabs(document.getElementById("tabsManual"), { activation: "manual" });
+      new Tabs(document.getElementById("tabsAuto"), { activation: "auto" });
+
+      /* ── §2 — disabled tabs demos ───────────────────────────── */
+      new Tabs(document.getElementById("tabsDisabled1"));
+      new Tabs(document.getElementById("tabsDisabled2"));
+
+      /* ── §3 — visual variants ───────────────────────────────── */
+      new Tabs(document.getElementById("tabsUnderline"));
+      new Tabs(document.getElementById("tabsPills"));
+      new Tabs(document.getElementById("tabsBoxed"));
+
+      /* ── §4 — rich content ──────────────────────────────────── */
+      new Tabs(document.getElementById("tabsRich"));
+
+      /* ── §5 — programmatic control ──────────────────────────── */
+      const pgTabs = new Tabs(document.getElementById("tabsPg"));
+
+      const pgActiveIdxEl = document.getElementById("pgActiveIdx");
+      const pgActiveIdxVal = document.getElementById("pgActiveIdxVal");
+
+      function updatePgState() {
+        pgActiveIdxVal.textContent = String(pgTabs.activeIndex);
+        pgActiveIdxEl.classList.toggle("is-active", pgTabs.activeIndex >= 0);
+      }
+
+      // Patch activate to keep state bar in sync
+      const origActivate = pgTabs.activate.bind(pgTabs);
+      pgTabs.activate = function (index, opts) {
+        origActivate(index, opts);
+        updatePgState();
+      };
+
+      document
+        .getElementById("pgActivate0")
+        .addEventListener("click", () => pgTabs.activate(0));
+      document
+        .getElementById("pgActivate1")
+        .addEventListener("click", () => pgTabs.activate(1));
+      document
+        .getElementById("pgActivate2")
+        .addEventListener("click", () => pgTabs.activate(2));
+      document
+        .getElementById("pgActivateNoFocus")
+        .addEventListener("click", () => pgTabs.activate(1, { focus: false }));
+      document.getElementById("pgDestroy").addEventListener("click", () => {
+        pgTabs.destroy();
+        pgActiveIdxVal.textContent = "destroyed";
+        pgActiveIdxEl.classList.remove("is-active");
+      });
+    </script>
   </body>
 </html>

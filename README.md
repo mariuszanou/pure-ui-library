@@ -22,6 +22,66 @@ Every component enhances existing markup rather than generating it, preserving d
 
 ---
 
+## Why Vanilla JavaScript?
+
+This project intentionally avoids frontend frameworks.
+
+The purpose is not to reject frameworks, but to demonstrate mastery of the fundamentals that frameworks abstract away.
+
+Modern UI frameworks provide powerful abstractions — but they also conceal:
+
+- Event lifecycle mechanics
+- Focus management complexity
+- Accessibility implementation details
+- State synchronization challenges
+
+PureUI is built with vanilla JavaScript to make those mechanics explicit.
+
+### What This Demonstrates
+
+Building these components without a framework proves:
+
+- Understanding of DOM APIs
+- Manual state management discipline
+- Correct implementation of WAI-ARIA patterns
+- Deterministic event binding and cleanup
+- Architectural layering without hidden side effects
+
+Every interaction — from focus trapping to roving tabindex — is implemented intentionally and transparently.
+
+### Framework Independence
+
+PureUI components:
+
+- Enhance existing markup
+- Do not generate structural HTML
+- Do not depend on virtual DOM systems
+- Do not require build tools beyond ES modules
+
+This makes the library adaptable to any environment, including:
+
+- Server-rendered applications
+- Static sites
+- Framework-based applications
+- Design systems requiring controlled DOM output
+
+### Engineering Philosophy
+
+Abstraction is valuable — but only after fundamentals are understood.
+
+This project demonstrates:
+
+- Control over interaction patterns
+- Correct accessibility semantics
+- Lifecycle safety
+- Clear architectural boundaries
+
+Frameworks are tools.
+
+Understanding the underlying system is engineering.
+
+---
+
 # Component Matrix
 
 | Component     | Pattern                  | Keyboard Support                   | Accessibility Features                                               | State Management        | Notes                                            |

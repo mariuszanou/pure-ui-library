@@ -1,0 +1,26 @@
+.tooltip {
+  --tooltip-bg: var(--global-text-clr);
+  --tooltip-clr: var(--global-bg-clr);
+
+  position: absolute;
+  z-index: 60;
+  background: var(--tooltip-bg, #111);
+  color: var(--tooltip-clr, #fff);
+  padding: 0.8rem 1rem;
+  border-radius: 0.6rem;
+  font-size: 1.3rem;
+  line-height: 1;
+  pointer-events: none; /* tooltip itself shouldn't capture pointer events */
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 160ms ease-in-out,
+    visibility 160ms ease-in-out;
+  max-width: 320px;
+  box-shadow: 0 0.6rem 1.8rem rgba(0, 0, 0, 0.12);
+}
+
+.tooltip.is-open {
+  opacity: 1;
+  visibility: visible;
+}

@@ -215,6 +215,27 @@
           Payment content…
         </div>
       </div>
+
+      <!-- Tooltip -->
+      <h2 class="section-intro">Tooltip Component Demo</h2>
+
+      <!-- <button class="btn" data-tooltip="tip-save">Save</button>
+
+      <div class="tooltip" id="tip-save" role="tooltip" aria-hidden="true">
+        Saves your changes.
+      </div> -->
+
+      <div>
+        <button class="btn" data-tooltip="tip-save">Save</button>
+        <div id="tip-save" class="tooltip">Save changes to the document</div>
+      </div>
+
+      <div style="margin-top: 60vh">
+        <button class="btn" data-tooltip="tip-bottom">Near bottom</button>
+        <div id="tip-bottom" class="tooltip">
+          This tooltip may flip to stay visible
+        </div>
+      </div>
     </div>
     <script type="module" src="./demo.js"></script>
   </body>

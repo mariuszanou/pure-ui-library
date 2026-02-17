@@ -757,3 +757,218 @@ Potential enhancements include:
 - Optional disabled tab support (`disabled` / `aria-disabled`)
 - Stronger ARIA validation with helpful warnings for mismatched `aria-controls`/panel IDs
 - Optional URL hash synchronization for deep-linking to a specific tab
+
+---
+
+## Tooltip Component
+
+### Overview
+
+The Tooltip component provides a lightweight, accessible tooltip implementation built with vanilla JavaScript. It enhances an existing trigger element and positions a corresponding tooltip element using simple viewport-aware placement logic.
+
+The component supports hover, focus, keyboard dismissal, configurable delays, and clean lifecycle management.
+
+---
+
+### Design Goals
+
+- Accessibility-first behavior
+- Minimal DOM assumptions
+- Clean event lifecycle via `EventManager`
+- Deterministic positioning with simple flip fallback
+- Multiple tooltip instances supported on the same page
+- No external dependencies
+
+---
+
+### Markup Contract
+
+The Tooltip component uses a simple ID-based contract between a trigger element and a tooltip element.
+
+#### Example Markup
+
+```html
+<button class="btn" data-tooltip="tip-save">Save</button>
+
+<div id="tip-save" class="tooltip" role="tooltip" aria-hidden="true">
+  Save changes to the document.
+</div>
+```
+
+---
+
+### Trigger Requirements
+
+The trigger element must include one of the following:
+
+- `data-tooltip="tooltip-id"`
+  OR
+- `aria-describedby="tooltip-id"`
+
+The value must match the `id` of a corresponding tooltip element in the DOM.
+
+---
+
+### Tooltip Element Requirements
+
+The tooltip element must:
+
+- Have a unique `id`
+- Include `role="tooltip"`
+- Start with `aria-hidden="true"`
+
+The component will automatically toggle:
+
+- `aria-hidden`
+- `.is-open` CSS class
+- Inline `top` and `left` positioning
+
+---
+
+### Accessibility Notes
+
+Tooltips follow established accessibility guidelines:
+
+- The tooltip is associated with its trigger using `aria-describedby`
+- It appears on:
+  - `mouseenter`
+  - `focusin`
+
+- It disappears on:
+  - `mouseleave`
+  - `focusout`
+  - `Escape` key
+
+- The tooltip itself is not focusable
+- `pointer-events: none` ensures it does not interfere with pointer interaction
+
+Tooltips should be used for **supplementary information only**, not critical instructions or required content.
+
+If important content must be interacted with, a Popover or Dialog pattern should be used instead.
+
+---
+
+### Usage
+
+```js
+import Tooltip from "./components/tooltip/Tooltip.js";
+
+const tooltip = new Tooltip(triggerElement, {
+  placement: "top",
+  offset: 8,
+  showDelay: 150,
+  hideDelay: 0,
+});
+```
+
+Initialization occurs automatically inside the constructor.
+
+---
+
+### Configuration Options
+
+| Option      | Type                                     | Default | Description                                                   |
+| ----------- | ---------------------------------------- | ------- | ------------------------------------------------------------- |
+| `placement` | `"top" \| "bottom" \| "left" \| "right"` | `"top"` | Preferred tooltip placement                                   |
+| `offset`    | `number`                                 | `8`     | Distance between trigger and tooltip                          |
+| `showDelay` | `number`                                 | `150`   | Delay before showing (ms)                                     |
+| `hideDelay` | `number`                                 | `0`     | Delay before hiding (ms)                                      |
+| `flip`      | `boolean`                                | `true`  | Allows placement fallback if preferred placement does not fit |
+
+---
+
+### Public API
+
+#### `show()`
+
+Programmatically shows the tooltip.
+
+```js
+tooltip.show();
+```
+
+---
+
+#### `hide()`
+
+Programmatically hides the tooltip.
+
+```js
+tooltip.hide();
+```
+
+---
+
+#### `toggle()`
+
+Toggles the tooltip open or closed.
+
+```js
+tooltip.toggle();
+```
+
+---
+
+#### `destroy()`
+
+Removes all event listeners and hides the tooltip.
+
+```js
+tooltip.destroy();
+```
+
+The DOM markup remains intact.
+
+---
+
+### Positioning Behavior
+
+Tooltip positioning:
+
+- Uses `getBoundingClientRect()` to compute placement
+- Applies inline `top` and `left` styles
+- Attempts preferred placement first
+- Falls back to the first placement that fits within the viewport
+
+This avoids layout thrashing and keeps the implementation lightweight.
+
+---
+
+### CSS Requirements
+
+Tooltip visibility is controlled using a class-based pattern:
+
+```css
+.tooltip {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.tooltip.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+```
+
+This approach mirrors other components (e.g., Modal) for architectural consistency.
+
+---
+
+### Known Limitations
+
+- Tooltips are non-interactive (pointer-events disabled)
+- Advanced collision detection is not implemented
+- Nested or dynamic tooltips are not automatically recalculated during animation
+
+---
+
+### Design Philosophy
+
+The Tooltip component prioritizes:
+
+- Predictable behavior
+- Clear lifecycle ownership
+- Accessible defaults
+- Small surface area over feature overload
+
+It is intended as a foundational building block rather than a full popover system.

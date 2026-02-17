@@ -24,6 +24,48 @@ A framework-agnostic, accessible, reusable UI components library using pure Java
 
 ---
 
+## Component Matrix
+
+| Component    | Pattern                  | Keyboard Support                   | Accessibility Features                                 | State Management        | Notes                           |
+| ------------ | ------------------------ | ---------------------------------- | ------------------------------------------------------ | ----------------------- | ------------------------------- |
+| **Modal**    | Dialog (WAI-ARIA)        | Tab trap, Shift+Tab loop, Escape   | `role="dialog"`, `aria-modal`, focus restoration       | `isOpen`                | Focus trap + body scroll lock   |
+| **Dropdown** | Menu Button              | Arrow keys, Home/End, Escape       | `role="menu"`, `aria-expanded`, roving tabindex        | `isOpen`, `activeIndex` | Outside-click handling          |
+| **Tabs**     | Tablist                  | Arrow keys, Home/End, Enter/Space  | `role="tablist"`, `aria-selected`, `aria-controls`     | `activeIndex`           | Manual & auto activation modes  |
+| **Tooltip**  | Describedby Pattern      | Escape dismiss                     | `role="tooltip"`, `aria-describedby`, live positioning | `isOpen`                | Viewport-aware placement + flip |
+| **Toast**    | Live Region Notification | Close button (keyboard accessible) | `aria-live`, `role="status"` / `alert`                 | Manager-driven          | Stack + queue + pause-on-hover  |
+
+---
+
+### Architectural Consistency
+
+All components share:
+
+- A common `BaseComponent`
+- Centralized `EventManager`
+- Class-based state toggling (`.is-open`)
+- Explicit initialization pattern
+- Deterministic teardown via `destroy()`
+
+Toast is manager-driven, while other components are element-driven.
+
+---
+
+### Accessibility Coverage Summary
+
+This project implements the following accessibility patterns:
+
+- Dialog focus trapping
+- Roving tabindex
+- ARIA tablist navigation
+- Describedby tooltip association
+- Live region announcements
+- Keyboard dismissal patterns
+- Focus restoration
+
+Each component is intentionally built to demonstrate practical, real-world accessibility implementation using vanilla JavaScript.
+
+---
+
 ## Architecture Notes
 
 This library is intentionally built with a small, consistent architecture to ensure predictable behavior, clean lifecycle management, and safe event handling across components.
@@ -972,3 +1014,221 @@ The Tooltip component prioritizes:
 - Small surface area over feature overload
 
 It is intended as a foundational building block rather than a full popover system.
+
+---
+
+## Toast Component
+
+### Overview
+
+The Toast component provides a lightweight, stack-based notification system for non-blocking status messages.
+
+It is designed to:
+
+- Announce status updates without interrupting workflow
+- Support stacking and queueing
+- Auto-dismiss with pause-on-hover behavior
+- Provide accessible live-region announcements
+- Maintain predictable lifecycle control
+
+The system is powered by a `ToastManager` and exposed via a singleton `toast` API.
+
+---
+
+## Architecture
+
+Unlike other components (Modal, Dropdown, Tabs, Tooltip), Toast is **manager-driven** rather than element-driven.
+
+- A single `ToastManager` instance manages stacks and queues.
+- Toast containers are created dynamically.
+- Toast elements are mounted and unmounted programmatically.
+- All listeners are tracked through `EventManager`.
+
+This introduces a **global UI pattern** while preserving controlled teardown and predictable state.
+
+---
+
+## Usage
+
+```js
+import toast from "./components/toast/toast.js";
+
+toast.show("Saved");
+toast.success("Profile updated");
+toast.error("Upload failed");
+```
+
+---
+
+## Basic Examples
+
+### Default Toast
+
+```js
+toast.show("Saved successfully.");
+```
+
+---
+
+### With Title and Variant
+
+```js
+toast.success("Saved", {
+  title: "Success",
+  duration: 5000,
+});
+```
+
+---
+
+### Sticky Toast (Manual Dismiss Only)
+
+```js
+const id = toast.show("Uploading…", {
+  title: "Upload",
+  duration: 0,
+});
+```
+
+---
+
+### Update an Existing Toast
+
+```js
+const id = toast.show("Uploading…", { duration: 0 });
+
+setTimeout(() => {
+  toast.update(id, {
+    message: "Upload complete",
+    variant: "success",
+    duration: 2500,
+  });
+}, 1500);
+```
+
+---
+
+### Dismiss Programmatically
+
+```js
+toast.dismiss(id);
+```
+
+---
+
+### Clear All Toasts
+
+```js
+toast.clear();
+```
+
+Optionally clear a specific placement:
+
+```js
+toast.clear("top-right");
+```
+
+---
+
+## Configuration Options
+
+| Option        | Type                                                           | Default          | Description                       |
+| ------------- | -------------------------------------------------------------- | ---------------- | --------------------------------- |
+| `title`       | `string`                                                       | `""`             | Optional bold title               |
+| `message`     | `string`                                                       | `""`             | Main toast content                |
+| `variant`     | `"default" \| "success" \| "info" \| "warning" \| "error"`     | `"default"`      | Styling variant                   |
+| `duration`    | `number`                                                       | `4000`           | Auto-dismiss in ms (`0` = sticky) |
+| `dismissible` | `boolean`                                                      | `true`           | Whether to show close button      |
+| `placement`   | `"top-right" \| "top-left" \| "bottom-right" \| "bottom-left"` | `"top-right"`    | Stack location                    |
+| `maxVisible`  | `number`                                                       | `3`              | Maximum visible toasts per stack  |
+| `announce`    | `"polite" \| "assertive"`                                      | Based on variant | Screen reader urgency             |
+
+---
+
+## Accessibility Notes
+
+Toasts use ARIA live regions to announce updates:
+
+- Container uses `aria-live`
+- Default politeness: `"polite"`
+- Errors may use `"assertive"` and `role="alert"`
+- Other variants use `role="status"`
+
+Toasts:
+
+- Do not steal focus
+- Do not block interaction
+- Include a keyboard-accessible close button
+- Pause auto-dismiss while hovered
+
+Toasts should be used for **temporary, non-critical status updates**.
+Critical interaction flows should use Modal or Dialog patterns instead.
+
+---
+
+## Behavior Details
+
+### Stacking
+
+- Toasts stack vertically.
+- Maximum visible count defaults to `3`.
+- Additional toasts are queued.
+- When one dismisses, the next in queue appears.
+
+---
+
+### Auto-dismiss
+
+- Default duration: `4000ms`
+- Hover pauses timer
+- Mouse leave resumes timer
+- `duration: 0` disables auto-dismiss
+
+---
+
+### Animation Hooks
+
+Toasts use class-based transitions:
+
+- `.is-open` when entering
+- `.is-leaving` when exiting
+
+Example CSS:
+
+```css
+.toast {
+  opacity: 0;
+  transform: translateY(-6px);
+  transition:
+    opacity 160ms ease,
+    transform 160ms ease;
+}
+
+.toast.is-open {
+  opacity: 1;
+  transform: translateY(0);
+}
+```
+
+This matches the visibility strategy used across other components.
+
+---
+
+## Design Philosophy
+
+The Toast system prioritizes:
+
+- Small API surface
+- Clear stack management
+- Deterministic lifecycle
+- Accessible announcements
+- Minimal DOM assumptions
+
+It intentionally avoids:
+
+- Swipe gestures
+- Progress bars
+- Complex positioning engines
+- Cross-container synchronization
+
+The goal is a clean, foundational notification system suitable for real applications without unnecessary complexity.

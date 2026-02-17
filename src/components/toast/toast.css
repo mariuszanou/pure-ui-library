@@ -3,9 +3,9 @@
   z-index: 80;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  max-width: 360px;
-  padding: 12px;
+  gap: 1rem;
+  max-width: 36rem;
+  padding: 1.2rem;
   pointer-events: none; /* stack doesn’t block clicks; toasts re-enable */
 }
 
@@ -27,23 +27,29 @@
 }
 
 .toast {
+  --toast-default-bg: var(--global-text-clr);
+  --toast-success-bg: #1bb626;
+  --toast-info-bg: #a1c7f8;
+  --toast-warning-bg: var(--secondary-clr);
+  --toast-error-bg: var(--accent-clr);
+
   pointer-events: auto;
   display: grid;
   grid-template-columns: 1fr auto;
   align-items: start;
-  gap: 12px;
+  gap: 1.2rem;
 
-  background: #111;
-  color: #fff;
-  border-radius: 10px;
-  padding: 12px 12px;
-  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+  background: var(--toast-default-bg);
+  color: var(--global-bg-clr);
+  border-radius: 1rem;
+  padding: 1.2rem;
+  box-shadow: 0 1rem 2.6rem rgba(0, 0, 0, 0.18);
 
   opacity: 0;
-  transform: translateY(-6px);
+  transform: translateY(-0.6rem);
   transition:
-    opacity 160ms ease,
-    transform 160ms ease;
+    opacity 0.35s ease-in-out,
+    transform 0.35s ease-in-out;
 }
 
 .toast.is-open {
@@ -53,16 +59,16 @@
 
 .toast.is-leaving {
   opacity: 0;
-  transform: translateY(-6px);
+  transform: translateY(-0.6rem);
 }
 
 .toast__title {
   font-weight: 700;
-  margin-bottom: 4px;
+  margin-bottom: 0.4rem;
 }
 
 .toast__message {
-  font-size: 14px;
+  font-size: 1.4rem;
   line-height: 1.35;
   opacity: 0.92;
 }
@@ -70,29 +76,33 @@
 .toast__close {
   border: none;
   background: transparent;
-  color: #fff;
+  color: var(--global-bg-clr);
   cursor: pointer;
-  font-size: 18px;
+  font-size: 1.8rem;
   line-height: 1;
-  padding: 6px 8px;
-  border-radius: 8px;
+  padding: 0.6rem;
+  border-radius: 0.6rem;
+  position: absolute;
+  top: 0;
+  right: 0;
 }
 
 .toast__close:focus {
-  outline: 2px solid #fff;
-  outline-offset: 2px;
+  outline: 0.2rem solid var(--global-bg-clr);
+  outline-offset: 0.2rem;
 }
 
 /* Variant accents (keep subtle) */
 .toast--success {
-  background: #0f2a18;
+  background: var(--toast-success-bg);
 }
 .toast--info {
-  background: #0d1f2e;
+  background: var(--toast-info-bg);
 }
 .toast--warning {
-  background: #2a220f;
+  background: var(--toast-warning-bg);
+  color: var(--global-text-clr);
 }
 .toast--error {
-  background: #2a0f0f;
+  background: var(--toast-error-bg);
 }

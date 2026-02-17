@@ -1,4 +1,5 @@
 import BaseComponent from "../../core/BaseComponent.js";
+import { getFocusableElements } from "../../core/focusableUtils.js";
 
 let openModalCount = 0;
 
@@ -11,6 +12,8 @@ class Modal extends BaseComponent {
 
     // stable handler reference for focus trap
     this.handleTrapKeydown = this.handleTrapKeydown.bind(this);
+
+    this.handleFocusIn = this.handleFocusIn.bind(this);
 
     this.init();
   }
@@ -76,7 +79,7 @@ class Modal extends BaseComponent {
     this.isOpen = true;
 
     if (this.options.trapFocus) {
-      this.trapFocus();
+      requestAnimationFrame(() => this.trapFocus());
     }
   }
 
@@ -92,9 +95,9 @@ class Modal extends BaseComponent {
     }
 
     // Remove focus trap listener only (instead of removeAll + rebind)
-    if (this.dialog) {
-      this.eventManager.remove(this.dialog, "keydown", this.handleTrapKeydown);
-    }
+
+    this.eventManager.remove(document, "keydown", this.handleTrapKeydown, true);
+    this.eventManager.remove(document, "focusin", this.handleFocusIn, true);
 
     this.firstFocusable = null;
     this.lastFocusable = null;
@@ -118,16 +121,7 @@ class Modal extends BaseComponent {
   trapFocus() {
     if (!this.dialog) return;
 
-    const focusableSelectors = `
-    a[href],
-    button:not([disabled]),
-    textarea,
-    input,
-    select,
-    [tabindex]:not([tabindex="-1"])
-  `;
-
-    const focusableElements = this.dialog.querySelectorAll(focusableSelectors);
+    const focusableElements = getFocusableElements(this.dialog);
     if (!focusableElements.length) return;
 
     this.firstFocusable = focusableElements[0];
@@ -135,14 +129,46 @@ class Modal extends BaseComponent {
 
     this.firstFocusable.focus();
 
-    // Add trap listener only while open
-    this.eventManager.add(this.dialog, "keydown", this.handleTrapKeydown);
+    // Use CAPTURE so we intercept Tab reliably
+    this.eventManager.add(document, "keydown", this.handleTrapKeydown, true);
+
+    // Safety net: if focus escapes, pull it back in
+    this.eventManager.add(document, "focusin", this.handleFocusIn, true);
+  }
+
+  handleFocusIn(e) {
+    if (!this.isOpen) return;
+    if (!this.dialog) return;
+
+    // If focus moves outside the dialog while modal is open, bring it back
+    if (!this.dialog.contains(e.target)) {
+      // Recompute focusables in case the DOM changed
+      const focusableElements = getFocusableElements(this.dialog);
+      if (!focusableElements.length) return;
+
+      this.firstFocusable = focusableElements[0];
+      this.lastFocusable = focusableElements[focusableElements.length - 1];
+
+      this.firstFocusable.focus();
+    }
   }
 
   handleTrapKeydown(e) {
+    if (!this.isOpen) return;
     if (e.key !== "Tab") return;
+
     if (!this.firstFocusable || !this.lastFocusable) return;
 
+    const focusInsideDialog = this.dialog.contains(document.activeElement);
+
+    // If focus somehow escapes the dialog, pull it back in
+    if (!focusInsideDialog) {
+      e.preventDefault();
+      this.firstFocusable.focus();
+      return;
+    }
+
+    // Loop focus
     if (e.shiftKey && document.activeElement === this.firstFocusable) {
       e.preventDefault();
       this.lastFocusable.focus();

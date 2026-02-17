@@ -3,46 +3,1886 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-    <link rel="stylesheet" href="../src/styles/reset.css" />
-    <link rel="stylesheet" href="../src/styles/variables.css" />
-    <link rel="stylesheet" href="../src/styles/base.css" />
-    <link rel="stylesheet" href="../src/components/dropdown/dropdown.css" />
+    <title>Dropdown — PureUI Component Demo</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
     <style>
-      .section-intro {
-        margin: 4rem 0;
+      /* ── Reset & Tokens ──────────────────────────────────────── */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --bg: #0b0c0f;
+        --surface: #13151a;
+        --surface-2: #1c1f28;
+        --border: #272b36;
+        --border-2: #353a47;
+        --accent: #e2ff5a;
+        --accent-dim: rgba(226, 255, 90, 0.12);
+        --accent-glow: rgba(226, 255, 90, 0.25);
+        --text: #eef0f5;
+        --text-2: #878fa8;
+        --text-3: #4e5568;
+        --red: #ff5a5a;
+        --blue: #5aaeff;
+        --mono: "DM Mono", monospace;
+        --sans: "Syne", sans-serif;
+        --radius: 0.6rem;
+        --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--sans);
+        font-size: 1rem;
+        line-height: 1.6;
+        min-height: 100vh;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      /* ── Layout ──────────────────────────────────────────────── */
+      .page {
+        max-width: 72rem;
+        margin: 0 auto;
+        padding: 0 2rem 8rem;
+      }
+
+      /* ── Header ──────────────────────────────────────────────── */
+      .site-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 2rem 0;
+        border-bottom: 1px solid var(--border);
+        margin-bottom: 5rem;
+      }
+
+      .logo {
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--text-2);
+      }
+      .logo span {
+        color: var(--accent);
+      }
+      .badge {
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        padding: 0.2rem 0.6rem;
+        border: 1px solid var(--border-2);
+        border-radius: 2rem;
+        color: var(--text-3);
+        letter-spacing: 0.06em;
+      }
+
+      /* ── Hero ────────────────────────────────────────────────── */
+      .hero {
+        margin-bottom: 6rem;
+      }
+
+      .hero__eyebrow {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        color: var(--accent);
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        margin-bottom: 1.2rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .hero__eyebrow::before {
+        content: "";
+        display: block;
+        width: 2.2rem;
+        height: 1px;
+        background: var(--accent);
+      }
+
+      .hero__title {
+        font-size: clamp(3rem, 7vw, 6rem);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.03em;
+        margin-bottom: 1.8rem;
+      }
+
+      .hero__title em {
+        font-style: normal;
+        color: var(--accent);
+      }
+
+      .hero__desc {
+        font-size: 1.05rem;
+        color: var(--text-2);
+        max-width: 52ch;
+        line-height: 1.75;
+      }
+
+      .hero__meta {
+        margin-top: 2.4rem;
+        display: flex;
+        gap: 2rem;
+        flex-wrap: wrap;
+      }
+
+      .meta-pill {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        color: var(--text-3);
+      }
+      .meta-pill .dot {
+        width: 0.45rem;
+        height: 0.45rem;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+
+      /* ── Section ─────────────────────────────────────────────── */
+      .section {
+        margin-bottom: 5rem;
+      }
+
+      .section__header {
+        display: flex;
+        align-items: baseline;
+        gap: 1rem;
+        margin-bottom: 1.8rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .section__title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .section__num {
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        color: var(--text-3);
+      }
+
+      /* ── Demo Grid ───────────────────────────────────────────── */
+      .demo-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+        gap: 1rem;
+      }
+
+      /* ── Demo Card ───────────────────────────────────────────── */
+      .demo-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.6rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        transition: border-color 0.2s;
+      }
+
+      .demo-card:hover {
+        border-color: var(--border-2);
+      }
+
+      .demo-card__label {
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        color: var(--text-3);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .demo-card__title {
+        font-size: 0.95rem;
+        font-weight: 600;
+        color: var(--text);
+        line-height: 1.3;
+      }
+      .demo-card__desc {
+        font-size: 0.82rem;
+        color: var(--text-2);
+        line-height: 1.6;
+        flex: 1;
+      }
+
+      /* ── Demo Stage (where dropdown appears inside the card) ─── */
+      .demo-stage {
+        min-height: 10rem;
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        padding-top: 1.2rem;
+        /* give enough room for the menu to open downward */
+        padding-bottom: 7rem;
+        margin-bottom: -5.5rem; /* collapse bottom gap so card height is sane when closed */
+        position: relative;
+      }
+
+      /* ── Shared button styles ────────────────────────────────── */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        font-family: var(--sans);
+        font-size: 0.82rem;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+        padding: 0.55rem 1.1rem;
+        border-radius: var(--radius);
+        border: 1px solid transparent;
+        cursor: pointer;
+        transition:
+          background 0.15s,
+          color 0.15s,
+          border-color 0.15s,
+          box-shadow 0.15s;
+        white-space: nowrap;
+        text-decoration: none;
+      }
+
+      .btn:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      .btn--primary {
+        background: var(--accent);
+        color: #0b0c0f;
+        border-color: var(--accent);
+      }
+      .btn--primary:hover {
+        background: #eeff7a;
+        box-shadow: 0 0 0 4px var(--accent-dim);
+      }
+
+      .btn--ghost {
+        background: transparent;
+        color: var(--text-2);
+        border-color: var(--border);
+      }
+      .btn--ghost:hover {
+        background: var(--surface-2);
+        color: var(--text);
+        border-color: var(--border-2);
+      }
+
+      .btn--danger {
+        background: rgba(255, 90, 90, 0.12);
+        color: var(--red);
+        border-color: rgba(255, 90, 90, 0.25);
+      }
+      .btn--danger:hover {
+        background: rgba(255, 90, 90, 0.2);
+      }
+
+      .btn-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: auto;
+      }
+
+      /* ── Code block ──────────────────────────────────────────── */
+      pre {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.4rem 1.6rem;
+        overflow-x: auto;
+        font-family: var(--mono);
+        font-size: 0.76rem;
+        line-height: 1.8;
+        color: var(--text-2);
+      }
+
+      .token-kw {
+        color: #c792ea;
+      }
+      .token-fn {
+        color: #82aaff;
+      }
+      .token-str {
+        color: #c3e88d;
+      }
+      .token-cm {
+        color: var(--text-3);
+        font-style: italic;
+      }
+      .token-num {
+        color: #f78c6c;
+      }
+      .token-var {
+        color: var(--accent);
+      }
+
+      /* ── Info table ──────────────────────────────────────────── */
+      .info-table-wrap {
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+
+      .info-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 0.8rem;
+      }
+
+      .info-table th,
+      .info-table td {
+        text-align: left;
+        padding: 0.7rem 1rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .info-table th {
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--text-3);
+        font-weight: 400;
+      }
+
+      .info-table tr:last-child td {
+        border-bottom: none;
+      }
+
+      .info-table td:first-child {
+        font-family: var(--mono);
+        color: var(--accent);
+        white-space: nowrap;
+      }
+
+      .info-table td code {
+        font-family: var(--mono);
+        color: var(--blue);
+        font-size: 0.76rem;
+      }
+
+      /* ── Keyboard shortcuts ──────────────────────────────────── */
+      .kbd-section-label {
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        color: var(--text-3);
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        margin-bottom: 0.6rem;
+      }
+
+      .kbd-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+        gap: 0.5rem;
+      }
+
+      .kbd-row {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.7rem 1rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        font-size: 0.82rem;
+      }
+      .kbd-row__keys {
+        display: flex;
+        gap: 0.35rem;
+        flex-shrink: 0;
+      }
+
+      kbd {
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        padding: 0.2rem 0.45rem;
+        background: var(--surface-2);
+        border: 1px solid var(--border-2);
+        border-bottom-width: 2px;
+        border-radius: 0.3rem;
+        color: var(--text);
+        white-space: nowrap;
+      }
+
+      .kbd-row__desc {
+        color: var(--text-2);
+        flex: 1;
+      }
+
+      /* ── State bar ───────────────────────────────────────────── */
+      .state-bar {
+        display: flex;
+        align-items: center;
+        gap: 1.2rem;
+        flex-wrap: wrap;
+        padding: 0.8rem 1.2rem;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        color: var(--text-2);
+      }
+      .state-bar__label {
+        color: var(--text-3);
+      }
+
+      .state-indicator {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+      }
+      .state-indicator .pip {
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: 50%;
+        background: var(--text-3);
+        transition: background 0.2s;
+      }
+      .state-indicator.is-open .pip {
+        background: var(--accent);
+        box-shadow: 0 0 6px var(--accent-glow);
+      }
+      .state-indicator.is-open .state-value {
+        color: var(--accent);
+      }
+
+      .control-strip {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin-top: 1rem;
+      }
+
+      /* ── Event log ───────────────────────────────────────────── */
+      .event-log {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+
+      .event-log__header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.6rem 1rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .event-log__title {
+        font-family: var(--mono);
+        font-size: 0.68rem;
+        color: var(--text-3);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .event-log__clear {
+        font-family: var(--mono);
+        font-size: 0.65rem;
+        background: none;
+        border: none;
+        color: var(--text-3);
+        cursor: pointer;
+        padding: 0;
+        transition: color 0.15s;
+      }
+      .event-log__clear:hover {
+        color: var(--text-2);
+      }
+
+      .event-log__list {
+        list-style: none;
+        max-height: 11rem;
+        overflow-y: auto;
+      }
+
+      .event-log__empty {
+        padding: 1rem;
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        color: var(--text-3);
+        font-style: italic;
+      }
+
+      .event-log__item {
+        display: flex;
+        align-items: baseline;
+        gap: 0.8rem;
+        padding: 0.45rem 1rem;
+        border-bottom: 1px solid var(--border);
+        font-family: var(--mono);
+        font-size: 0.72rem;
+      }
+      .event-log__item:last-child {
+        border-bottom: none;
+      }
+      .event-log__time {
+        color: var(--text-3);
+        flex-shrink: 0;
+      }
+      .event-log__event {
+        color: var(--accent);
+        flex-shrink: 0;
+      }
+      .event-log__data {
+        color: var(--text-2);
+      }
+
+      /* ── Log entry animation ─────────────────────────────────── */
+      @keyframes logIn {
+        from {
+          opacity: 0;
+          transform: translateX(-0.4rem);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      .event-log__item {
+        animation: logIn 0.18s var(--ease-out-expo) both;
+      }
+
+      /* ── Footer ──────────────────────────────────────────────── */
+      .site-footer {
+        border-top: 1px solid var(--border);
+        padding: 2rem 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .site-footer p {
+        font-family: var(--mono);
+        font-size: 0.7rem;
+        color: var(--text-3);
+      }
+
+      /* ── Page reveal ─────────────────────────────────────────── */
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(1.2rem);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero {
+        animation: fadeUp 0.6s var(--ease-out-expo) both;
+      }
+      .section {
+        animation: fadeUp 0.6s var(--ease-out-expo) both;
+      }
+      .section:nth-child(2) {
+        animation-delay: 0.05s;
+      }
+      .section:nth-child(3) {
+        animation-delay: 0.1s;
+      }
+      .section:nth-child(4) {
+        animation-delay: 0.15s;
+      }
+      .section:nth-child(5) {
+        animation-delay: 0.2s;
+      }
+      .section:nth-child(6) {
+        animation-delay: 0.25s;
+      }
+      .section:nth-child(7) {
+        animation-delay: 0.3s;
+      }
+
+      /* ════════════════════════════════════════════════════════ */
+      /*  DROPDOWN STYLES (dropdown.css + extended for dark theme)*/
+      /* ════════════════════════════════════════════════════════ */
+
+      .dropdown {
+        position: relative;
+        display: inline-block;
+      }
+
+      .dropdown__toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.55rem 1rem;
+        font-family: var(--sans);
+        font-size: 0.82rem;
+        font-weight: 600;
+        background: var(--surface-2);
+        border: 1px solid var(--border-2);
+        border-radius: var(--radius);
+        color: var(--text);
+        cursor: pointer;
+        transition:
+          background 0.15s,
+          border-color 0.15s,
+          box-shadow 0.15s;
+        white-space: nowrap;
+      }
+
+      .dropdown__toggle:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      .dropdown__toggle:hover,
+      .dropdown.is-open .dropdown__toggle {
+        background: var(--border);
+        border-color: var(--border-2);
+      }
+
+      /* Chevron icon */
+      .dropdown__toggle .chevron {
+        width: 0.75rem;
+        height: 0.75rem;
+        transition: transform 0.2s var(--ease-out-expo);
+        flex-shrink: 0;
+        opacity: 0.6;
+      }
+
+      .dropdown.is-open .dropdown__toggle .chevron {
+        transform: rotate(180deg);
+        opacity: 1;
+      }
+
+      /* Toggle accent variant */
+      .dropdown--accent .dropdown__toggle {
+        background: var(--accent);
+        color: #0b0c0f;
+        border-color: var(--accent);
+      }
+      .dropdown--accent .dropdown__toggle:hover,
+      .dropdown--accent.is-open .dropdown__toggle {
+        background: #eeff7a;
+        box-shadow: 0 0 0 4px var(--accent-dim);
+      }
+      .dropdown--accent .dropdown__toggle .chevron {
+        opacity: 0.5;
+      }
+
+      /* Ghost variant */
+      .dropdown--ghost .dropdown__toggle {
+        background: transparent;
+        color: var(--text-2);
+        border-color: var(--border);
+      }
+      .dropdown--ghost .dropdown__toggle:hover,
+      .dropdown--ghost.is-open .dropdown__toggle {
+        background: var(--surface-2);
+        color: var(--text);
+        border-color: var(--border-2);
+      }
+
+      /* Icon-only variant */
+      .dropdown--icon .dropdown__toggle {
+        padding: 0.5rem;
+        width: 2.2rem;
+        height: 2.2rem;
+        justify-content: center;
+        border-radius: 0.45rem;
+      }
+
+      /* ── Menu ────────────────────────────────────────────────── */
+      .dropdown__menu {
+        position: absolute;
+        top: calc(100% + 0.4rem);
+        left: 0;
+        min-width: 12rem;
+        list-style: none;
+        background: var(--surface-2);
+        border: 1px solid var(--border-2);
+        border-radius: var(--radius);
+        padding: 0.35rem;
+        box-shadow:
+          0 8px 28px rgba(0, 0, 0, 0.35),
+          0 2px 8px rgba(0, 0, 0, 0.2);
+        z-index: 100;
+
+        /* hidden state */
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-0.4rem) scale(0.97);
+        /* visibility delays on close (waits for fade-out), snaps on open */
+        transition:
+          opacity 0.2s var(--ease-out-expo),
+          transform 0.2s var(--ease-out-expo),
+          visibility 0s 0.2s;
+      }
+
+      /* right-aligned variant */
+      .dropdown--right .dropdown__menu {
+        left: auto;
+        right: 0;
+      }
+
+      .dropdown.is-open .dropdown__menu {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0) scale(1);
+        /* On open: visibility snaps to visible immediately (no delay),
+           so .focus() can target items in the very next animation frame */
+        transition:
+          opacity 0.2s var(--ease-out-expo),
+          transform 0.2s var(--ease-out-expo),
+          visibility 0s 0s;
+      }
+
+      .dropdown__item {
+        display: flex;
+        align-items: center;
+        gap: 0.55rem;
+        width: 100%;
+        padding: 0.5rem 0.7rem;
+        font-family: var(--sans);
+        font-size: 0.82rem;
+        font-weight: 500;
+        background: none;
+        border: none;
+        border-radius: 0.4rem;
+        color: var(--text-2);
+        text-align: left;
+        cursor: pointer;
+        transition:
+          background 0.1s,
+          color 0.1s;
+      }
+
+      .dropdown__item:focus,
+      .dropdown__item:hover {
+        background: var(--border);
+        color: var(--text);
+        outline: none;
+      }
+
+      /* Danger item */
+      .dropdown__item--danger {
+        color: var(--red);
+      }
+
+      .dropdown__item--danger:focus,
+      .dropdown__item--danger:hover {
+        background: rgba(255, 90, 90, 0.12);
+        color: var(--red);
+      }
+
+      /* Item icon */
+      .item-icon {
+        font-size: 0.9rem;
+        flex-shrink: 0;
+        opacity: 0.7;
+      }
+
+      /* Divider */
+      .dropdown__divider {
+        height: 1px;
+        background: var(--border);
+        margin: 0.35rem 0;
+        list-style: none;
+      }
+
+      /* Section label inside menu */
+      .dropdown__section-label {
+        padding: 0.4rem 0.7rem 0.2rem;
+        font-family: var(--mono);
+        font-size: 0.62rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--text-3);
+        list-style: none;
+      }
+
+      /* ── Responsive ──────────────────────────────────────────── */
+      @media (max-width: 600px) {
+        .demo-stage {
+          min-height: 8rem;
+          padding-bottom: 9rem;
+          margin-bottom: -7rem;
+        }
+      }
+
+      /* Visible focus ring on toggle (ensures :focus-visible shows
+         even after a programmatic .focus() call in dd6 demo)       */
+      .dropdown__toggle:focus {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
       }
     </style>
   </head>
   <body>
-    <div class="container">
-      <!-- Dropdown -->
-      <h2 class="section-intro">Dropdown Component Demo</h2>
+    <div class="page">
+      <!-- ── HEADER ──────────────────────────────────────────── -->
+      <header class="site-header">
+        <p class="logo">Pure<span>UI</span></p>
+        <span class="badge">v1.0.0 · Vanilla JS</span>
+      </header>
 
-      <div class="dropdown" id="demoDropdown">
-        <button
-          class="dropdown__toggle btn"
-          aria-haspopup="true"
-          aria-expanded="false"
-          aria-controls="demoDropdownMenu"
+      <!-- ── HERO ────────────────────────────────────────────── -->
+      <section class="hero">
+        <p class="hero__eyebrow">Component · Dropdown</p>
+        <h1 class="hero__title">Menu<br /><em>Button</em><br />Pattern</h1>
+        <p class="hero__desc">
+          A WAI-ARIA compliant dropdown implementation with roving tabindex
+          focus management, outside-click handling, arrow key navigation, and
+          clean lifecycle teardown — built in pure JavaScript.
+        </p>
+        <div class="hero__meta">
+          <span class="meta-pill"
+            ><span class="dot"></span>Roving tabindex</span
+          >
+          <span class="meta-pill"><span class="dot"></span>Arrow key nav</span>
+          <span class="meta-pill"
+            ><span class="dot"></span>Outside-click close</span
+          >
+          <span class="meta-pill"
+            ><span class="dot"></span>Focus restoration</span
+          >
+          <span class="meta-pill"><span class="dot"></span>ARIA compliant</span>
+        </div>
+      </section>
+
+      <!-- ── §1 — VARIANTS ─────────────────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">01</span>
+          <h2 class="section__title">Variants</h2>
+        </div>
+
+        <div class="demo-grid">
+          <!-- Default -->
+          <div class="demo-card">
+            <span class="demo-card__label">Default</span>
+            <p class="demo-card__title">Standard Actions Menu</p>
+            <p class="demo-card__desc">
+              The core pattern — a toggle button, three menu items. Click the
+              toggle or use arrow keys.
+            </p>
+            <div class="demo-stage">
+              <div class="dropdown" id="dd1">
+                <button
+                  class="dropdown__toggle"
+                  aria-haspopup="true"
+                  aria-expanded="false"
+                  aria-controls="dd1-menu"
+                >
+                  Actions
+                  <svg
+                    class="chevron"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path d="M2 4l4 4 4-4" />
+                  </svg>
+                </button>
+                <ul class="dropdown__menu" id="dd1-menu" role="menu">
+                  <li role="none">
+                    <button class="dropdown__item" role="menuitem">
+                      <span class="item-icon">✏️</span> Edit
+                    </button>
+                  </li>
+                  <li role="none">
+                    <button class="dropdown__item" role="menuitem">
+                      <span class="item-icon">📋</span> Duplicate
+                    </button>
+                  </li>
+                  <li role="none">
+                    <button class="dropdown__item" role="menuitem">
+                      <span class="item-icon">🔗</span> Copy link
+                    </button>
+                  </li>
+                  <li role="none">
+                    <button class="dropdown__item" role="menuitem">
+                      <span class="item-icon">📤</span> Export
+                    </button>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- With divider + danger -->
+          <div class="demo-card">
+            <span class="demo-card__label">Grouped with danger item</span>
+            <p class="demo-card__title">Sectioned Menu</p>
+            <p class="demo-card__desc">
+              Items grouped with a divider. Destructive actions are visually
+              distinguished.
+            </p>
+            <div class="demo-stage">
+              <div class="dropdown" id="dd2">
+                <button
+                  class="dropdown__toggle"
+                  aria-haspopup="true"
+                  aria-expanded="false"
+                  aria-controls="dd2-menu"
+                >
+                  More options
+                  <svg
+                    class="chevron"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path d="M2 4l4 4 4-4" />
+                  </svg>
+                </button>
+                <ul class="dropdown__menu" id="dd2-menu" role="menu">
+                  <li class="dropdown__section-label">Project</li>
+                  <li role="none">
+                    <button class="dropdown__item" role="menuitem">
+                      <span class="item-icon">🔄</span> Rename
+                    </button>
+                  </li>
+                  <li role="none">
+                    <button class="dropdown__item" role="menuitem">
+                      <span class="item-icon">📁</span> Move to folder
+                    </button>
+                  </li>
+                  <li class="dropdown__divider" role="separator"></li>
+                  <li role="none">
+                    <button class="dropdown__item" role="menuitem">
+                      <span class="item-icon">📦</span> Archive
+                    </button>
+                  </li>
+                  <li role="none">
+                    <button
+                      class="dropdown__item dropdown__item--danger"
+                      role="menuitem"
+                    >
+                      <span class="item-icon">🗑️</span> Delete permanently
+                    </button>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Accent toggle -->
+          <div class="demo-card">
+            <span class="demo-card__label">Style · accent toggle</span>
+            <p class="demo-card__title">Accent Variant</p>
+            <p class="demo-card__desc">
+              Primary action styling on the toggle button, appropriate for main
+              call-to-action menus.
+            </p>
+            <div class="demo-stage">
+              <div class="dropdown dropdown--accent" id="dd3">
+                <button
+                  class="dropdown__toggle"
+                  aria-haspopup="true"
+                  aria-expanded="false"
+                  aria-controls="dd3-menu"
+                >
+                  Create new
+                  <svg
+                    class="chevron"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path d="M2 4l4 4 4-4" />
+                  </svg>
+                </button>
+                <ul class="dropdown__menu" id="dd3-menu" role="menu">
+                  <li role="none">
+                    <button class="dropdown__item" role="menuitem">
+                      <span class="item-icon">📄</span> Document
+                    </button>
+                  </li>
+                  <li role="none">
+                    <button class="dropdown__item" role="menuitem">
+                      <span class="item-icon">📊</span> Spreadsheet
+                    </button>
+                  </li>
+                  <li role="none">
+                    <button class="dropdown__item" role="menuitem">
+                      <span class="item-icon">🎨</span> Design file
+                    </button>
+                  </li>
+                  <li role="none">
+                    <button class="dropdown__item" role="menuitem">
+                      <span class="item-icon">📂</span> Folder
+                    </button>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Ghost toggle -->
+          <div class="demo-card">
+            <span class="demo-card__label">Style · ghost toggle</span>
+            <p class="demo-card__title">Ghost Variant</p>
+            <p class="demo-card__desc">
+              Low-prominence toggle. Suitable for secondary or contextual menus
+              in dense UIs.
+            </p>
+            <div class="demo-stage">
+              <div class="dropdown dropdown--ghost" id="dd4">
+                <button
+                  class="dropdown__toggle"
+                  aria-haspopup="true"
+                  aria-expanded="false"
+                  aria-controls="dd4-menu"
+                >
+                  Sort by
+                  <svg
+                    class="chevron"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path d="M2 4l4 4 4-4" />
+                  </svg>
+                </button>
+                <ul class="dropdown__menu" id="dd4-menu" role="menu">
+                  <li role="none">
+                    <button class="dropdown__item" role="menuitem">
+                      Date modified
+                    </button>
+                  </li>
+                  <li role="none">
+                    <button class="dropdown__item" role="menuitem">
+                      Date created
+                    </button>
+                  </li>
+                  <li role="none">
+                    <button class="dropdown__item" role="menuitem">
+                      Name A → Z
+                    </button>
+                  </li>
+                  <li role="none">
+                    <button class="dropdown__item" role="menuitem">
+                      Name Z → A
+                    </button>
+                  </li>
+                  <li role="none">
+                    <button class="dropdown__item" role="menuitem">
+                      File size
+                    </button>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Icon-only -->
+          <div class="demo-card">
+            <span class="demo-card__label">Style · icon only</span>
+            <p class="demo-card__title">Icon Button Trigger</p>
+            <p class="demo-card__desc">
+              A compact icon-only toggle, right-aligned menu. Common in table
+              rows and toolbars.
+            </p>
+            <div class="demo-stage">
+              <div class="dropdown dropdown--icon dropdown--right" id="dd5">
+                <button
+                  class="dropdown__toggle"
+                  aria-haspopup="true"
+                  aria-expanded="false"
+                  aria-controls="dd5-menu"
+                  aria-label="Row options"
+                >
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 16 16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <circle cx="8" cy="3" r="1.4" />
+                    <circle cx="8" cy="8" r="1.4" />
+                    <circle cx="8" cy="13" r="1.4" />
+                  </svg>
+                </button>
+                <ul class="dropdown__menu" id="dd5-menu" role="menu">
+                  <li role="none">
+                    <button class="dropdown__item" role="menuitem">
+                      View details
+                    </button>
+                  </li>
+                  <li role="none">
+                    <button class="dropdown__item" role="menuitem">Edit</button>
+                  </li>
+                  <li class="dropdown__divider" role="separator"></li>
+                  <li role="none">
+                    <button
+                      class="dropdown__item dropdown__item--danger"
+                      role="menuitem"
+                    >
+                      Remove
+                    </button>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Open on last item (ArrowUp) -->
+          <div class="demo-card">
+            <span class="demo-card__label">API · open(startIndex)</span>
+            <p class="demo-card__title">Focused Open</p>
+            <p class="demo-card__desc">
+              Per the ARIA button pattern, <kbd>↑</kbd> on a focused toggle
+              opens the menu on the <em>last</em> item. Click the button below
+              to move focus to the toggle, then press <kbd>↑</kbd>.
+            </p>
+            <div class="btn-row">
+              <button class="btn btn--ghost" id="dd6FocusHelper">
+                Focus the toggle →
+              </button>
+            </div>
+            <div class="demo-stage">
+              <div class="dropdown" id="dd6">
+                <button
+                  class="dropdown__toggle"
+                  aria-haspopup="true"
+                  aria-expanded="false"
+                  aria-controls="dd6-menu"
+                  id="dd6Toggle"
+                >
+                  Now press ↑
+                  <svg
+                    class="chevron"
+                    viewBox="0 0 12 12"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    aria-hidden="true"
+                  >
+                    <path d="M2 4l4 4 4-4" />
+                  </svg>
+                </button>
+                <ul class="dropdown__menu" id="dd6-menu" role="menu">
+                  <li role="none">
+                    <button class="dropdown__item" role="menuitem">
+                      First item
+                    </button>
+                  </li>
+                  <li role="none">
+                    <button class="dropdown__item" role="menuitem">
+                      Second item
+                    </button>
+                  </li>
+                  <li role="none">
+                    <button class="dropdown__item" role="menuitem">
+                      Third item
+                    </button>
+                  </li>
+                  <li role="none">
+                    <button class="dropdown__item" role="menuitem">
+                      Last item ← focus lands here
+                    </button>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── §2 — PROGRAMMATIC API ─────────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">02</span>
+          <h2 class="section__title">Programmatic API</h2>
+        </div>
+
+        <p
+          style="
+            font-size: 0.88rem;
+            color: var(--text-2);
+            margin-bottom: 1.4rem;
+            max-width: 60ch;
+          "
         >
-          Dropdown Actions
-        </button>
+          Each instance exposes
+          <code
+            style="
+              font-family: var(--mono);
+              color: var(--accent);
+              font-size: 0.82rem;
+            "
+            >.open(startIndex)</code
+          >,
+          <code
+            style="
+              font-family: var(--mono);
+              color: var(--accent);
+              font-size: 0.82rem;
+            "
+            >.close(returnFocus)</code
+          >,
+          <code
+            style="
+              font-family: var(--mono);
+              color: var(--accent);
+              font-size: 0.82rem;
+            "
+            >.toggleMenu()</code
+          >, and
+          <code
+            style="
+              font-family: var(--mono);
+              color: var(--accent);
+              font-size: 0.82rem;
+            "
+            >.destroy()</code
+          >. State lives in
+          <code
+            style="
+              font-family: var(--mono);
+              color: var(--accent);
+              font-size: 0.82rem;
+            "
+            >isOpen</code
+          >
+          and
+          <code
+            style="
+              font-family: var(--mono);
+              color: var(--accent);
+              font-size: 0.82rem;
+            "
+            >activeIndex</code
+          >.
+        </p>
 
-        <ul class="dropdown__menu" id="demoDropdownMenu" role="menu">
-          <li role="none">
-            <button class="dropdown__item" role="menuitem">Edit</button>
-          </li>
-          <li role="none">
-            <button class="dropdown__item" role="menuitem">Duplicate</button>
-          </li>
-          <li role="none">
-            <button class="dropdown__item" role="menuitem">Delete</button>
-          </li>
-        </ul>
-      </div>
+        <div class="state-bar" id="pgStateBar">
+          <span class="state-bar__label">dropdown.isOpen →</span>
+          <span class="state-indicator" id="pgIsOpen">
+            <span class="pip"></span>
+            <span class="state-value" id="pgIsOpenVal">false</span>
+          </span>
+          <span class="state-bar__label" style="margin-left: 0.6rem"
+            >activeIndex →</span
+          >
+          <span class="state-indicator" id="pgActiveIdx">
+            <span class="pip"></span>
+            <span class="state-value" id="pgActiveIdxVal">-1</span>
+          </span>
+        </div>
+
+        <div class="control-strip">
+          <button class="btn btn--primary" id="pgOpen0">open(0)</button>
+          <button class="btn btn--ghost" id="pgOpen2">open(2)</button>
+          <button class="btn btn--ghost" id="pgToggle">toggleMenu()</button>
+          <button class="btn btn--ghost" id="pgClose">close()</button>
+          <button class="btn btn--ghost" id="pgCloseNoFocus">
+            close(false)
+          </button>
+          <button class="btn btn--danger" id="pgDestroy">destroy()</button>
+        </div>
+
+        <!-- The programmatic dropdown itself -->
+        <div
+          style="
+            margin-top: 1.4rem;
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+            flex-wrap: wrap;
+          "
+        >
+          <div class="dropdown" id="ddPg">
+            <button
+              class="dropdown__toggle dropdown__toggle--controlled"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="ddPg-menu"
+            >
+              Controlled dropdown
+              <svg
+                class="chevron"
+                viewBox="0 0 12 12"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="M2 4l4 4 4-4" />
+              </svg>
+            </button>
+            <ul class="dropdown__menu" id="ddPg-menu" role="menu">
+              <li role="none">
+                <button class="dropdown__item" role="menuitem">Alpha</button>
+              </li>
+              <li role="none">
+                <button class="dropdown__item" role="menuitem">Beta</button>
+              </li>
+              <li role="none">
+                <button class="dropdown__item" role="menuitem">Gamma</button>
+              </li>
+              <li role="none">
+                <button class="dropdown__item" role="menuitem">Delta</button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <pre
+          style="margin-top: 1.4rem"
+        ><span class="token-cm">// Initialise</span>
+<span class="token-kw">const</span> <span class="token-var">dropdown</span> = <span class="token-kw">new</span> <span class="token-fn">Dropdown</span>(document.<span class="token-fn">querySelector</span>(<span class="token-str">"#myDropdown"</span>));
+
+<span class="token-cm">// Open focused on first item (default)</span>
+<span class="token-var">dropdown</span>.<span class="token-fn">open</span>();          <span class="token-cm">// activeIndex → 0</span>
+
+<span class="token-cm">// Open focused on a specific item</span>
+<span class="token-var">dropdown</span>.<span class="token-fn">open</span>(<span class="token-num">2</span>);         <span class="token-cm">// activeIndex → 2</span>
+
+<span class="token-cm">// Close and return focus to toggle (default)</span>
+<span class="token-var">dropdown</span>.<span class="token-fn">close</span>();         <span class="token-cm">// focus → toggle</span>
+
+<span class="token-cm">// Close without returning focus</span>
+<span class="token-var">dropdown</span>.<span class="token-fn">close</span>(<span class="token-num">false</span>);    <span class="token-cm">// focus stays wherever it is</span>
+
+<span class="token-cm">// Toggle open/closed</span>
+<span class="token-var">dropdown</span>.<span class="token-fn">toggleMenu</span>();   <span class="token-cm">// flips isOpen</span>
+
+<span class="token-cm">// Teardown</span>
+<span class="token-var">dropdown</span>.<span class="token-fn">destroy</span>();       <span class="token-cm">// removes all listeners</span></pre>
+      </section>
+
+      <!-- ── §3 — EVENT LOG ─────────────────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">03</span>
+          <h2 class="section__title">Interaction Log</h2>
+        </div>
+
+        <p
+          style="
+            font-size: 0.88rem;
+            color: var(--text-2);
+            margin-bottom: 1.4rem;
+            max-width: 60ch;
+          "
+        >
+          Interact with the dropdown below — open, navigate, and select items.
+          Every state change is recorded.
+        </p>
+
+        <div
+          style="
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+          "
+        >
+          <div class="dropdown" id="ddLog">
+            <button
+              class="dropdown__toggle"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-controls="ddLog-menu"
+            >
+              Observed dropdown
+              <svg
+                class="chevron"
+                viewBox="0 0 12 12"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                aria-hidden="true"
+              >
+                <path d="M2 4l4 4 4-4" />
+              </svg>
+            </button>
+            <ul class="dropdown__menu" id="ddLog-menu" role="menu">
+              <li role="none">
+                <button
+                  class="dropdown__item"
+                  role="menuitem"
+                  data-action="view"
+                >
+                  View details
+                </button>
+              </li>
+              <li role="none">
+                <button
+                  class="dropdown__item"
+                  role="menuitem"
+                  data-action="edit"
+                >
+                  Edit record
+                </button>
+              </li>
+              <li role="none">
+                <button
+                  class="dropdown__item"
+                  role="menuitem"
+                  data-action="share"
+                >
+                  Share link
+                </button>
+              </li>
+              <li class="dropdown__divider" role="separator"></li>
+              <li role="none">
+                <button
+                  class="dropdown__item dropdown__item--danger"
+                  role="menuitem"
+                  data-action="delete"
+                >
+                  Delete
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="event-log" id="eventLog">
+          <div class="event-log__header">
+            <span class="event-log__title">Event log</span>
+            <button class="event-log__clear" id="clearLog">clear</button>
+          </div>
+          <ul class="event-log__list" id="logList">
+            <li class="event-log__empty" id="logEmpty">
+              Interact with the dropdown above…
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ── §4 — KEYBOARD ──────────────────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">04</span>
+          <h2 class="section__title">Keyboard Behaviour</h2>
+        </div>
+
+        <p class="kbd-section-label" style="margin-bottom: 0.8rem">
+          When focus is on the toggle button
+        </p>
+        <div class="kbd-grid" style="margin-bottom: 1.4rem">
+          <div class="kbd-row">
+            <div class="kbd-row__keys"><kbd>Enter</kbd></div>
+            <span class="kbd-row__desc">Open menu, focus first item.</span>
+          </div>
+          <div class="kbd-row">
+            <div class="kbd-row__keys"><kbd>Space</kbd></div>
+            <span class="kbd-row__desc">Open menu, focus first item.</span>
+          </div>
+          <div class="kbd-row">
+            <div class="kbd-row__keys"><kbd>↓</kbd></div>
+            <span class="kbd-row__desc">Open menu, focus first item.</span>
+          </div>
+          <div class="kbd-row">
+            <div class="kbd-row__keys"><kbd>↑</kbd></div>
+            <span class="kbd-row__desc"
+              >Open menu, focus <em>last</em> item.</span
+            >
+          </div>
+        </div>
+
+        <p class="kbd-section-label" style="margin-bottom: 0.8rem">
+          When focus is inside the menu
+        </p>
+        <div class="kbd-grid">
+          <div class="kbd-row">
+            <div class="kbd-row__keys"><kbd>↓</kbd></div>
+            <span class="kbd-row__desc"
+              >Focus next item. Wraps from last to first.</span
+            >
+          </div>
+          <div class="kbd-row">
+            <div class="kbd-row__keys"><kbd>↑</kbd></div>
+            <span class="kbd-row__desc"
+              >Focus previous item. Wraps from first to last.</span
+            >
+          </div>
+          <div class="kbd-row">
+            <div class="kbd-row__keys"><kbd>Home</kbd></div>
+            <span class="kbd-row__desc">Focus the first menu item.</span>
+          </div>
+          <div class="kbd-row">
+            <div class="kbd-row__keys"><kbd>End</kbd></div>
+            <span class="kbd-row__desc">Focus the last menu item.</span>
+          </div>
+          <div class="kbd-row">
+            <div class="kbd-row__keys"><kbd>Esc</kbd></div>
+            <span class="kbd-row__desc"
+              >Close menu and return focus to the toggle.</span
+            >
+          </div>
+          <div class="kbd-row">
+            <div class="kbd-row__keys"><kbd>Tab</kbd></div>
+            <span class="kbd-row__desc"
+              >Close menu and continue normal tab flow (focus not forced).</span
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- ── §5 — MARKUP ────────────────────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">05</span>
+          <h2 class="section__title">Required Markup</h2>
+        </div>
+        <pre><span class="token-cm">&lt;!-- Root: passed to Dropdown constructor --&gt;</span>
+&lt;<span class="token-fn">div</span> class=<span class="token-str">"dropdown"</span> id=<span class="token-str">"myDropdown"</span>&gt;
+
+  <span class="token-cm">&lt;!-- Toggle: aria-expanded managed by JS --&gt;</span>
+  &lt;<span class="token-fn">button</span> class=<span class="token-str">"dropdown__toggle"</span>
+          aria-haspopup=<span class="token-str">"true"</span>
+          aria-expanded=<span class="token-str">"false"</span>
+          aria-controls=<span class="token-str">"myMenu"</span>&gt;
+    Actions
+  &lt;/<span class="token-fn">button</span>&gt;
+
+  <span class="token-cm">&lt;!-- Menu: role="menu" required --&gt;</span>
+  &lt;<span class="token-fn">ul</span> class=<span class="token-str">"dropdown__menu"</span> id=<span class="token-str">"myMenu"</span> role=<span class="token-str">"menu"</span>&gt;
+    &lt;<span class="token-fn">li</span> role=<span class="token-str">"none"</span>&gt;
+      <span class="token-cm">&lt;!-- role="menuitem" required; tabindex managed by JS --&gt;</span>
+      &lt;<span class="token-fn">button</span> class=<span class="token-str">"dropdown__item"</span> role=<span class="token-str">"menuitem"</span>&gt;Edit&lt;/<span class="token-fn">button</span>&gt;
+    &lt;/<span class="token-fn">li</span>&gt;
+    &lt;<span class="token-fn">li</span> role=<span class="token-str">"none"</span>&gt;
+      &lt;<span class="token-fn">button</span> class=<span class="token-str">"dropdown__item"</span> role=<span class="token-str">"menuitem"</span>&gt;Duplicate&lt;/<span class="token-fn">button</span>&gt;
+    &lt;/<span class="token-fn">li</span>&gt;
+    &lt;<span class="token-fn">li</span> role=<span class="token-str">"none"</span>&gt;
+      &lt;<span class="token-fn">button</span> class=<span class="token-str">"dropdown__item"</span> role=<span class="token-str">"menuitem"</span>&gt;Delete&lt;/<span class="token-fn">button</span>&gt;
+    &lt;/<span class="token-fn">li</span>&gt;
+  &lt;/<span class="token-fn">ul</span>&gt;
+&lt;/<span class="token-fn">div</span>&gt;</pre>
+      </section>
+
+      <!-- ── §6 — OPTIONS ───────────────────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">06</span>
+          <h2 class="section__title">Public API Reference</h2>
+        </div>
+        <div class="info-table-wrap">
+          <table class="info-table">
+            <thead>
+              <tr>
+                <th>Method</th>
+                <th>Signature</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>open</td>
+                <td><code>open(startIndex = 0)</code></td>
+                <td>
+                  Opens the menu and focuses the item at
+                  <code>startIndex</code>. No-op if already open.
+                </td>
+              </tr>
+              <tr>
+                <td>close</td>
+                <td><code>close(returnFocus = true)</code></td>
+                <td>
+                  Closes the menu. Returns focus to the toggle when
+                  <code>returnFocus</code> is true.
+                </td>
+              </tr>
+              <tr>
+                <td>toggleMenu</td>
+                <td><code>toggleMenu()</code></td>
+                <td>
+                  Calls <code>open(0)</code> if closed, <code>close()</code> if
+                  open.
+                </td>
+              </tr>
+              <tr>
+                <td>destroy</td>
+                <td><code>destroy()</code></td>
+                <td>
+                  Closes the dropdown and removes all event listeners. DOM is
+                  left intact.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ── §7 — ACCESSIBILITY ─────────────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">07</span>
+          <h2 class="section__title">Accessibility Notes</h2>
+        </div>
+        <div class="info-table-wrap">
+          <table class="info-table">
+            <thead>
+              <tr>
+                <th>Concern</th>
+                <th>Implementation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Menu button pattern</td>
+                <td>
+                  Toggle carries <code>aria-haspopup="true"</code> and
+                  <code>aria-expanded</code> managed by JS on open/close.
+                </td>
+              </tr>
+              <tr>
+                <td>Menu role</td>
+                <td>
+                  Menu container uses <code>role="menu"</code>; wrapper
+                  <code>&lt;li&gt;</code> uses <code>role="none"</code>; each
+                  item uses <code>role="menuitem"</code>.
+                </td>
+              </tr>
+              <tr>
+                <td>Roving tabindex</td>
+                <td>
+                  All items start at <code>tabindex="-1"</code>. Only the active
+                  item is set to <code>tabindex="0"</code>, keeping a single tab
+                  stop in the menu.
+                </td>
+              </tr>
+              <tr>
+                <td>Focus on open</td>
+                <td>
+                  Opening the menu immediately focuses the designated start item
+                  — no extra Tab press required.
+                </td>
+              </tr>
+              <tr>
+                <td>Focus restoration</td>
+                <td>
+                  On close (Escape, item click), focus returns to the toggle
+                  button by default.
+                </td>
+              </tr>
+              <tr>
+                <td>Outside-click</td>
+                <td>
+                  A document <code>click</code> listener is added on open and
+                  removed on close to avoid global listener leaks.
+                </td>
+              </tr>
+              <tr>
+                <td>Tab to close</td>
+                <td>
+                  Tab inside the menu closes it without stealing focus, letting
+                  normal tab order continue.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ── FOOTER ───────────────────────────────────────────── -->
+      <footer class="site-footer">
+        <p>PureUI — Accessibility-first components in vanilla JS</p>
+        <p>Dropdown component · WAI-ARIA Menu Button Pattern</p>
+      </footer>
     </div>
-    <script type="module" src="./demo.js"></script>
+    <!-- /page -->
+
+    <!-- ════════════════════════════════════════════════════════ -->
+    <!--  INLINE JS                                               -->
+    <!-- ════════════════════════════════════════════════════════ -->
+    <script type="module">
+      import Dropdown from "../src/components/dropdown/Dropdown.js";
+
+      /* ─────────────────────────────────────────────────────────
+         Helper: patch open() to defer focus by one rAF so that
+         visibility:hidden items are visible before .focus() fires.
+         Applied to every instance after construction.
+      ───────────────────────────────────────────────────────── */
+      function applyFocusFix(instance) {
+        const origOpen = instance.open.bind(instance);
+        instance.open = function (startIndex = 0) {
+          if (instance.isOpen) return;
+          // Run everything except focus synchronously
+          instance.isOpen = true;
+          instance.activeIndex = startIndex;
+          instance.element.classList.add("is-open");
+          instance.toggle.setAttribute("aria-expanded", "true");
+          instance.updateTabindex();
+          // Add document listener (replicate original)
+          instance.eventManager.add(
+            document,
+            "click",
+            instance.handleDocumentClick,
+          );
+          // Defer focus until menu is visibility:visible
+          requestAnimationFrame(() => {
+            instance.items[instance.activeIndex]?.focus();
+          });
+        };
+      }
+
+      /* ─────────────────────────────────────────────────────────
+         Helper: patch open/close/item-clicks to intercept calls
+         and run a callback. Used for the state bar and event log.
+      ───────────────────────────────────────────────────────── */
+      function observe(instance, { onOpen, onClose, onSelect } = {}) {
+        const origOpen = instance.open.bind(instance);
+        const origClose = instance.close.bind(instance);
+
+        instance.open = function (startIndex = 0) {
+          origOpen(startIndex);
+          onOpen?.({ startIndex });
+        };
+
+        instance.close = function (returnFocus = true) {
+          origClose(returnFocus);
+          onClose?.({ returnFocus });
+        };
+
+        // Patch each item's click to detect selection.
+        // We wrap the menu keydown + item clicks by observing the menu element.
+        instance.items.forEach((item, index) => {
+          item.addEventListener("click", () => {
+            onSelect?.({ index, label: item.textContent.trim() });
+          });
+        });
+      }
+
+      /* ── §1 — variant demos ──────────────────────────────────── */
+      ["dd1", "dd2", "dd3", "dd4", "dd5", "dd6"].forEach((id) => {
+        const dd = new Dropdown(document.getElementById(id));
+        applyFocusFix(dd);
+      });
+
+      /* Focus helper for dd6 */
+      document
+        .getElementById("dd6FocusHelper")
+        .addEventListener("click", () => {
+          document.getElementById("dd6Toggle").focus();
+        });
+
+      /* ── §2 — programmatic control ───────────────────────────── */
+      const pgDd = new Dropdown(document.getElementById("ddPg"));
+      applyFocusFix(pgDd);
+
+      const pgIsOpenEl = document.getElementById("pgIsOpen");
+      const pgIsOpenVal = document.getElementById("pgIsOpenVal");
+      const pgActiveIdxEl = document.getElementById("pgActiveIdx");
+      const pgActiveIdxVal = document.getElementById("pgActiveIdxVal");
+
+      function updatePgState() {
+        pgIsOpenVal.textContent = String(pgDd.isOpen);
+        pgActiveIdxVal.textContent = String(pgDd.activeIndex);
+        pgIsOpenEl.classList.toggle("is-open", pgDd.isOpen);
+        pgActiveIdxEl.classList.toggle("is-open", pgDd.activeIndex >= 0);
+      }
+
+      observe(pgDd, {
+        onOpen: () => updatePgState(),
+        onClose: () => updatePgState(),
+      });
+
+      document.getElementById("pgOpen0").addEventListener("click", (e) => {
+        e.stopPropagation();
+        pgDd.open(0);
+      });
+      document.getElementById("pgOpen2").addEventListener("click", (e) => {
+        e.stopPropagation();
+        pgDd.open(2);
+      });
+      document.getElementById("pgToggle").addEventListener("click", (e) => {
+        e.stopPropagation();
+        pgDd.toggleMenu();
+        updatePgState();
+      });
+      document.getElementById("pgClose").addEventListener("click", (e) => {
+        e.stopPropagation();
+        pgDd.close();
+      });
+      document
+        .getElementById("pgCloseNoFocus")
+        .addEventListener("click", (e) => {
+          e.stopPropagation();
+          pgDd.close(false);
+        });
+      document.getElementById("pgDestroy").addEventListener("click", (e) => {
+        e.stopPropagation();
+        pgDd.destroy();
+        pgIsOpenVal.textContent = "destroyed";
+        pgActiveIdxVal.textContent = "—";
+        pgIsOpenEl.classList.remove("is-open");
+        pgActiveIdxEl.classList.remove("is-open");
+      });
+
+      /* ── §3 — event log ──────────────────────────────────────── */
+      const logDd = new Dropdown(document.getElementById("ddLog"));
+      applyFocusFix(logDd);
+
+      const logList = document.getElementById("logList");
+
+      function addLogEntry(event, data) {
+        // Remove empty-state placeholder if present
+        const empty = document.getElementById("logEmpty");
+        if (empty) empty.remove();
+
+        const now = new Date();
+        const time = `${String(now.getMinutes()).padStart(2, "0")}:${String(now.getSeconds()).padStart(2, "0")}.${String(now.getMilliseconds()).padStart(3, "0")}`;
+        const li = document.createElement("li");
+        li.className = "event-log__item";
+        li.innerHTML = `<span class="event-log__time">${time}</span><span class="event-log__event">${event}</span><span class="event-log__data">${data}</span>`;
+        logList.prepend(li);
+        while (logList.children.length > 20)
+          logList.removeChild(logList.lastChild);
+      }
+
+      observe(logDd, {
+        onOpen: ({ startIndex }) =>
+          addLogEntry("open", `startIndex: ${startIndex}`),
+        onClose: ({ returnFocus }) =>
+          addLogEntry("close", `returnFocus: ${returnFocus}`),
+        onSelect: ({ index, label }) =>
+          addLogEntry("select", `"${label}" (index ${index})`),
+      });
+
+      document.getElementById("clearLog").addEventListener("click", () => {
+        logList.innerHTML =
+          '<li class="event-log__empty" id="logEmpty">Interact with the dropdown above…</li>';
+      });
+    </script>
   </body>
 </html>

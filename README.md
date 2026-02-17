@@ -1,198 +1,262 @@
 # PureUI
 
-A framework-agnostic, accessible, reusable UI components library using pure JavaScript, HTML, and CSS.
+A framework-agnostic, accessibility-focused UI component library built with pure JavaScript, semantic HTML, and modern CSS.
+
+PureUI demonstrates how to implement production-grade interactive components without frameworks while maintaining predictable architecture, explicit state management, and WAI-ARIA compliance.
 
 ---
 
-## 📚 Table of Contents
+# Overview
 
-- Overview
+PureUI is a small, deliberate component system designed to showcase:
 
-- Design Philosophy
+- Accessibility-first interaction patterns
+- Explicit state management
+- Clean lifecycle control
+- Deterministic event handling
+- Reusable, framework-independent components
 
-- Installation
+The goal of this project is not abstraction for its own sake, but architectural clarity and correctness.
 
-- Usage Examples
-
-- Architecture Overview
-
-- Accessibility Approach
-
-- Tradeoffs
-
-- Future Improvements
+Every component enhances existing markup rather than generating it, preserving developer control over structure and styling.
 
 ---
 
-## Component Matrix
+# Component Matrix
 
 | Component     | Pattern                  | Keyboard Support                   | Accessibility Features                                               | State Management        | Notes                                            |
 | ------------- | ------------------------ | ---------------------------------- | -------------------------------------------------------------------- | ----------------------- | ------------------------------------------------ |
 | **Modal**     | Dialog (WAI-ARIA)        | Tab trap, Shift+Tab loop, Escape   | `role="dialog"`, `aria-modal`, focus restoration                     | `isOpen`                | Focus trap + body scroll lock                    |
 | **Dropdown**  | Menu Button              | Arrow keys, Home/End, Escape       | `role="menu"`, `aria-expanded`, roving tabindex                      | `isOpen`, `activeIndex` | Outside-click handling                           |
 | **Tabs**      | Tablist                  | Arrow keys, Home/End, Enter/Space  | `role="tablist"`, `aria-selected`, `aria-controls`                   | `activeIndex`           | Manual & auto activation modes                   |
-| **Tooltip**   | Describedby Pattern      | Escape dismiss                     | `role="tooltip"`, `aria-describedby`, live positioning               | `isOpen`                | Viewport-aware placement + flip                  |
+| **Tooltip**   | Describedby Pattern      | Escape dismiss                     | `role="tooltip"`, `aria-describedby`, viewport-aware positioning     | `isOpen`                | Flip fallback support                            |
 | **Toast**     | Live Region Notification | Close button (keyboard accessible) | `aria-live`, `role="status"` / `alert`                               | Manager-driven          | Stack + queue + pause-on-hover                   |
 | **Accordion** | Disclosure / Accordion   | Enter/Space, Arrow keys, Home/End  | `aria-expanded`, `aria-controls`, `aria-labelledby`, `role="region"` | Open index state        | Multi-open by default; optional single-open mode |
 
 ---
 
-### Demos
+# Demos
 
-Open `demo/index.html` through a local server to browse component demos.
+Open `demo/index.html` using a local development server to explore all components.
 
----
+Each demo includes:
 
-### Architectural Consistency
-
-All components share:
-
-- A common `BaseComponent`
-- Centralized `EventManager`
-- Class-based state toggling (`.is-open`)
-- Explicit initialization pattern
-- Deterministic teardown via `destroy()`
-
-Toast is manager-driven, while other components are element-driven.
+- Mouse interaction
+- Full keyboard support
+- Real ARIA wiring
+- Lifecycle-safe teardown
 
 ---
 
-### Accessibility Coverage Summary
+# Installation
 
-This project implements the following accessibility patterns:
+This project uses ES modules.
+
+```bash
+git clone <repository-url>
+cd pureui
+```
+
+Serve the project using any local server:
+
+- Prepros
+- Live Server (VSCode)
+- `npx serve`
+- `python -m http.server`
+
+Because components use `type="module"`, file:// protocol will not work.
+
+---
+
+# Design Philosophy
+
+PureUI favors:
+
+- Small, explicit components
+- Clear separation of state and DOM
+- Deterministic behavior
+- Predictable teardown
+- Minimal abstraction
+- Readable implementation over clever shortcuts
+
+It intentionally avoids:
+
+- Framework-specific patterns
+- Implicit state mutations
+- Hidden global side effects
+- Over-engineered abstractions
+
+This project demonstrates architectural discipline rather than feature breadth.
+
+---
+
+# Architecture Overview
+
+PureUI follows a consistent internal architecture across components.
+
+---
+
+## BaseComponent Pattern
+
+All components extend a shared `BaseComponent`.
+
+Responsibilities:
+
+- Store the root element
+- Merge `options` with `defaultOptions`
+- Provide shared `EventManager`
+- Track `isInitialized`
+- Provide a consistent `destroy()` lifecycle hook
+
+Child components are responsible for:
+
+- Validating required markup
+- Caching DOM references
+- Managing internal state
+- Binding events via `EventManager`
+- Reflecting state via ARIA + classes
+
+The base class remains intentionally minimal.
+
+---
+
+## Event Management Strategy
+
+All event listeners are registered through `EventManager`.
+
+Supported methods:
+
+- `add(target, event, handler)`
+- `remove(target, event, handler)`
+- `removeAll()`
+
+Benefits:
+
+- No orphaned listeners
+- Clean teardown
+- Temporary listeners safely scoped
+- Predictable lifecycle
+
+Components never call `addEventListener` directly unless intentionally tracked.
+
+---
+
+## Explicit State Management
+
+State lives in JavaScript — not in the DOM.
+
+Examples:
+
+- Modal → `isOpen`
+- Dropdown → `isOpen`, `activeIndex`
+- Tabs → `activeIndex`
+- Accordion → open state per header
+- Tooltip → `isOpen`
+- Toast → internal manager registry
+
+ARIA attributes and classes reflect state, but do not define it.
+
+This prevents state drift and unpredictable UI behavior.
+
+---
+
+## Accessibility-First Approach
+
+Each component implements established WAI-ARIA patterns.
+
+Implemented patterns include:
 
 - Dialog focus trapping
 - Roving tabindex
 - ARIA tablist navigation
 - Describedby tooltip association
 - Live region announcements
-- Keyboard dismissal patterns
+- Disclosure/accordion semantics
 - Focus restoration
 
-Each component is intentionally built to demonstrate practical, real-world accessibility implementation using vanilla JavaScript.
+Keyboard behavior is implemented intentionally rather than relying on default browser heuristics.
 
 ---
 
-## Architecture Notes
+## Roving Tabindex Pattern
 
-This library is intentionally built with a small, consistent architecture to ensure predictable behavior, clean lifecycle management, and safe event handling across components.
+Dropdown and Tabs implement roving tabindex:
 
----
+- One interactive element uses `tabindex="0"`
+- Others use `tabindex="-1"`
+- Arrow keys manage focus
 
-### BaseComponent Pattern
-
-All components extend a shared `BaseComponent` class.
-
-Responsibilities of `BaseComponent`:
-
-- Store the root `element`
-- Merge `options` with `defaultOptions`
-- Provide a shared `EventManager`
-- Track `isInitialized`
-- Provide a consistent `destroy()` lifecycle hook
-
-Child components are responsible for:
-
-- Calling `this.init()` inside their constructor
-- Caching required DOM references
-- Validating required markup
-- Binding events via `EventManager`
-- Managing internal state
-
-This keeps the base class minimal while allowing each component to remain explicit and readable.
+This ensures efficient, predictable keyboard navigation.
 
 ---
 
-### Event Management Strategy
+## Open-State Lifecycle Discipline
 
-All event listeners are registered through a shared `EventManager`.
+Components that open temporary UI:
 
-`EventManager` supports:
-
-- `add(target, event, handler)`
-- `remove(target, event, handler)`
-- `removeAll()`
-
-This ensures:
-
-- No orphaned event listeners
-- Clean teardown via `destroy()`
-- Temporary listeners (e.g., document click, focus trap) can be added and removed safely
-
-Components never call `addEventListener` directly unless intentionally scoped and tracked.
-
----
-
-### Explicit State Management
-
-Each component manages its own internal state:
-
-- Modal → `isOpen`
-- Dropdown → `isOpen`, `activeIndex`
-- Tabs → `activeIndex`
-
-DOM classes and ARIA attributes reflect state, but never define it.
-
-This prevents state drift and keeps behavior deterministic.
-
----
-
-### Accessibility-First Design
-
-All interactive components follow WAI-ARIA patterns:
-
-- Modal → Focus trapping + Escape handling
-- Dropdown → Menu button pattern + roving tabindex
-- Tabs → Tablist pattern with manual/auto activation
-
-Keyboard behavior is implemented deliberately rather than relying on default browser behavior.
-
----
-
-### Roving Tabindex Pattern
-
-Dropdown and Tabs both use roving tabindex:
-
-- Only one interactive item is tabbable (`tabindex="0"`)
-- All others use `tabindex="-1"`
-- Arrow keys control focus movement
-
-This ensures consistent keyboard navigation across components.
-
----
-
-### Open-State Lifecycle Discipline
-
-Components that manage temporary open states (Modal, Dropdown):
-
-- Attach temporary global listeners only while open
-- Remove those listeners immediately when closed
+- Attach global listeners only while open
+- Remove them immediately on close
 - Avoid global side effects
 
-This pattern prevents memory leaks and unpredictable cross-component interference.
+This prevents memory leaks and cross-component interference.
 
 ---
 
-### Validation Strategy
+## Validation Strategy
 
-Required markup → `throw new Error(...)`  
-Optional markup → `console.warn(...)`
+Required structure → `throw new Error(...)`
+Optional structure → `console.warn(...)`
 
-Failing fast for invalid structure prevents silent UI bugs and encourages correct usage.
+Fail-fast validation prevents silent UI corruption.
 
 ---
 
-### Design Philosophy
+# Accessibility Coverage Summary
 
-This library favors:
+PureUI demonstrates implementation of:
 
-- Small, explicit components
-- Predictable lifecycle control
-- Clear separation of state and DOM
-- Minimal abstractions
-- Readable implementation over clever shortcuts
+- Modal focus trapping
+- Escape dismissal patterns
+- Keyboard navigation loops
+- ARIA role mapping
+- Screen reader live regions
+- Focus restoration
+- Structured ARIA relationships
 
-The goal is not maximum abstraction, but consistent and maintainable architecture.
+This is not cosmetic accessibility — it is behavior-level accessibility.
+
+---
+
+# Tradeoffs
+
+Intentional constraints:
+
+- No animation engines
+- No virtual DOM
+- No dynamic portal systems
+- No stacking manager for nested modals
+- No advanced collision engine beyond basic flipping
+
+The goal is architectural clarity, not feature maximalism.
+
+---
+
+# Future Improvements
+
+Potential enhancements:
+
+- Modal stacking support
+- Typeahead navigation for Dropdown
+- Disabled Tabs and Accordion refinements
+- URL hash synchronization for Tabs
+- Shared scroll-lock utility
+- Optional motion reduction support
+
+---
+
+# Component Documentation
+
+Below are detailed implementation and usage sections for each component.
 
 ---
 
@@ -1363,3 +1427,19 @@ accordion.destroy();
 - Uses `aria-controls` to map header → panel
 - Uses `role="region"` on panels (recommended) and `aria-labelledby` for panel → header mapping
 - Panels are shown/hidden using the `hidden` attribute
+
+---
+
+# Final Summary
+
+PureUI is a focused demonstration of:
+
+- Vanilla JavaScript component design
+- Accessibility-aware interaction systems
+- Clean architectural layering
+- Lifecycle discipline
+- Reusable UI logic without framework dependencies
+
+This project emphasizes correctness, clarity, and maintainability.
+
+It is intentionally small in surface area and strong in internal consistency.

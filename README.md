@@ -113,7 +113,7 @@ Each demo includes:
 This project uses ES modules.
 
 ```bash
-git clone [<repository-url>](https://github.com/mariuszanou/pure-ui-library.git)
+git clone https://github.com/mariuszanou/pure-ui-library.git
 cd pureui
 ```
 

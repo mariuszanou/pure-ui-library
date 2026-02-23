@@ -1,26 +1,220 @@
-.tooltip {
-  --tooltip-bg: var(--global-text-clr);
-  --tooltip-clr: var(--global-bg-clr);
+/* ══════════════════════════════════════════════════════════
+         TOOLTIP STYLES
+      ══════════════════════════════════════════════════════════ */
 
+/* Tooltip elements must be position:absolute — Tooltip.js adds
+         window.scrollX/Y to the computed coords, which is correct for
+         absolute positioning on <body>. Using fixed would double-count
+         the scroll offset and push the tooltip far off screen.       */
+.tooltip {
   position: absolute;
-  z-index: 60;
-  background: var(--tooltip-bg, #111);
-  color: var(--tooltip-clr, #fff);
-  padding: 0.8rem 1rem;
-  border-radius: 0.6rem;
-  font-size: 1.3rem;
-  line-height: 1;
-  pointer-events: none; /* tooltip itself shouldn't capture pointer events */
+  z-index: 9000;
+  background: var(--text);
+  color: var(--bg);
+  padding: 0.45rem 0.75rem;
+  border-radius: 0.4rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  pointer-events: none;
+  max-width: 22rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  white-space: nowrap;
+
+  /* hidden state — visibility snaps on show so positioning
+           runs before the fade begins                            */
   opacity: 0;
   visibility: hidden;
   transition:
     opacity 160ms ease-in-out,
-    visibility 160ms ease-in-out;
-  max-width: 320px;
-  box-shadow: 0 0.6rem 1.8rem rgba(0, 0, 0, 0.12);
+    visibility 0s 160ms;
 }
 
 .tooltip.is-open {
   opacity: 1;
   visibility: visible;
+  transition:
+    opacity 160ms ease-in-out,
+    visibility 0s 0s;
+}
+
+/* Placement arrow via ::after pseudo-element */
+.tooltip::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 0;
+  border: 5px solid transparent;
+}
+
+.tooltip[data-placement="top"]::after {
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-top-color: var(--text);
+}
+
+.tooltip[data-placement="bottom"]::after {
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border-bottom-color: var(--text);
+}
+
+.tooltip[data-placement="left"]::after {
+  left: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border-left-color: var(--text);
+}
+
+.tooltip[data-placement="right"]::after {
+  right: 100%;
+  top: 50%;
+  transform: translateY(-50%);
+  border-right-color: var(--text);
+}
+
+/* ── Demo stage for placement demos ─────────────────────── */
+/* A constrained box that acts as a visual canvas */
+.placement-stage {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: auto auto auto;
+  gap: 0.8rem;
+  align-items: center;
+  justify-items: center;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 2rem 1rem;
+}
+
+.placement-stage .spacer {
+  visibility: hidden;
+  pointer-events: none;
+  height: 2.5rem;
+}
+
+/* ── Delay slider row ────────────────────────────────────── */
+.delay-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.delay-row label {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--text-3);
+  min-width: 8rem;
+}
+
+.delay-row input[type="range"] {
+  flex: 1;
+  min-width: 8rem;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.delay-row .delay-val {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  min-width: 3.5rem;
+  text-align: right;
+}
+
+/* ── Inline tooltip trigger strip ───────────────────────── */
+.trigger-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  padding: 1.2rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.trigger-strip p {
+  font-size: 0.82rem;
+  color: var(--text-2);
+  line-height: 1.7;
+}
+
+/* Inline icon trigger */
+.icon-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  background: var(--surface-2);
+  border: 1px solid var(--border-2);
+  color: var(--text-3);
+  cursor: default;
+  font-size: 0.8rem;
+  transition:
+    border-color 0.15s,
+    color 0.15s;
+  flex-shrink: 0;
+}
+
+.icon-trigger:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.icon-trigger:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── Toolbar row for §4 ──────────────────────────────────── */
+.fake-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.5rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  flex-wrap: wrap;
+}
+
+.toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 0.35rem;
+  background: none;
+  border: 1px solid transparent;
+  color: var(--text-2);
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition:
+    background 0.12s,
+    border-color 0.12s,
+    color 0.12s;
+}
+
+.toolbar-btn:hover {
+  background: var(--border);
+  color: var(--text);
+}
+.toolbar-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 1.4rem;
+  background: var(--border-2);
+  margin: 0 0.2rem;
 }

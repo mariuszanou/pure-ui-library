@@ -1,12 +1,17 @@
+/* ══════════════════════════════════════════════════════════
+         TOAST STYLES
+      ══════════════════════════════════════════════════════════ */
+
+/* ── Stack container (created dynamically by ToastManager) ─ */
 .toast-stack {
   position: fixed;
-  z-index: 80;
+  z-index: 9000;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  max-width: 36rem;
-  padding: 1.2rem;
-  pointer-events: none; /* stack doesn’t block clicks; toasts re-enable */
+  gap: 0.8rem;
+  max-width: 28rem;
+  padding: 1rem;
+  pointer-events: none; /* stack container doesn't block interaction */
 }
 
 .toast-stack--top-right {
@@ -26,30 +31,26 @@
   left: 0;
 }
 
+/* ── Toast card ────────────────────────────────────────── */
 .toast {
-  --toast-default-bg: var(--global-text-clr);
-  --toast-success-bg: #1bb626;
-  --toast-info-bg: #a1c7f8;
-  --toast-warning-bg: var(--secondary-clr);
-  --toast-error-bg: var(--accent-clr);
+  pointer-events: auto; /* toasts capture interaction */
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background: var(--text);
+  color: var(--bg);
+  border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+  min-width: 18rem;
 
-  pointer-events: auto;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  align-items: start;
-  gap: 1.2rem;
-
-  background: var(--toast-default-bg);
-  color: var(--global-bg-clr);
-  border-radius: 1rem;
-  padding: 1.2rem;
-  box-shadow: 0 1rem 2.6rem rgba(0, 0, 0, 0.18);
-
+  /* hidden state */
   opacity: 0;
-  transform: translateY(-0.6rem);
+  transform: translateY(-0.8rem);
   transition:
-    opacity 0.35s ease-in-out,
-    transform 0.35s ease-in-out;
+    opacity 220ms var(--ease-out-expo),
+    transform 220ms var(--ease-out-expo);
 }
 
 .toast.is-open {
@@ -59,50 +60,194 @@
 
 .toast.is-leaving {
   opacity: 0;
-  transform: translateY(-0.6rem);
+  transform: translateY(-0.8rem);
+  transition:
+    opacity 180ms ease-in,
+    transform 180ms ease-in;
+}
+
+.toast__body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
 }
 
 .toast__title {
+  font-size: 0.88rem;
   font-weight: 700;
-  margin-bottom: 0.4rem;
+  line-height: 1.3;
+  color: var(--bg);
 }
 
 .toast__message {
-  font-size: 1.4rem;
-  line-height: 1.35;
-  opacity: 0.92;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: rgba(11, 12, 15, 0.85);
 }
 
 .toast__close {
+  flex-shrink: 0;
+  width: 1.6rem;
+  height: 1.6rem;
   border: none;
   background: transparent;
-  color: var(--global-bg-clr);
+  color: var(--bg);
   cursor: pointer;
-  font-size: 1.8rem;
+  font-size: 1.1rem;
   line-height: 1;
-  padding: 0.6rem;
-  border-radius: 0.6rem;
-  position: absolute;
-  top: 0;
-  right: 0;
+  border-radius: 0.3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.6;
+  transition:
+    opacity 0.15s,
+    background 0.15s;
+  padding: 0;
 }
 
-.toast__close:focus {
-  outline: 0.2rem solid var(--global-bg-clr);
-  outline-offset: 0.2rem;
+.toast__close:hover {
+  opacity: 1;
+  background: rgba(11, 12, 15, 0.08);
+}
+.toast__close:focus-visible {
+  outline: 2px solid var(--bg);
+  outline-offset: 2px;
 }
 
-/* Variant accents (keep subtle) */
+/* ── Variant styles ──────────────────────────────────────── */
+.toast--default {
+  background: var(--text);
+  color: var(--bg);
+}
+
 .toast--success {
-  background: var(--toast-success-bg);
+  background: var(--green);
+  color: #fff;
 }
+.toast--success .toast__title {
+  color: #fff;
+}
+.toast--success .toast__message {
+  color: rgba(255, 255, 255, 0.9);
+}
+.toast--success .toast__close {
+  color: #fff;
+}
+.toast--success .toast__close:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
 .toast--info {
-  background: var(--toast-info-bg);
+  background: var(--blue);
+  color: #fff;
 }
+.toast--info .toast__title {
+  color: #fff;
+}
+.toast--info .toast__message {
+  color: rgba(255, 255, 255, 0.9);
+}
+.toast--info .toast__close {
+  color: #fff;
+}
+.toast--info .toast__close:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
 .toast--warning {
-  background: var(--toast-warning-bg);
-  color: var(--global-text-clr);
+  background: var(--orange);
+  color: #fff;
 }
+.toast--warning .toast__title {
+  color: #fff;
+}
+.toast--warning .toast__message {
+  color: rgba(255, 255, 255, 0.9);
+}
+.toast--warning .toast__close {
+  color: #fff;
+}
+.toast--warning .toast__close:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
 .toast--error {
-  background: var(--toast-error-bg);
+  background: var(--red);
+  color: #fff;
+}
+.toast--error .toast__title {
+  color: #fff;
+}
+.toast--error .toast__message {
+  color: rgba(255, 255, 255, 0.9);
+}
+.toast--error .toast__close {
+  color: #fff;
+}
+.toast--error .toast__close:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ── Placement picker ────────────────────────────────────── */
+.placement-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  max-width: 24rem;
+}
+
+.placement-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  padding: 0.6rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  color: var(--text-2);
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.placement-btn:hover {
+  background: var(--border);
+  color: var(--text);
+}
+.placement-btn.is-active {
+  background: var(--accent-dim);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* ── Scenario control strip ──────────────────────────────── */
+.scenario-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1.2rem;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+}
+
+.scenario-strip__title {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--text-3);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.scenario-strip__desc {
+  font-size: 0.82rem;
+  color: var(--text-2);
+  line-height: 1.6;
 }

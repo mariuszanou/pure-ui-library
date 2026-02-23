@@ -3,103 +3,748 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-    <link rel="stylesheet" href="../src/styles/reset.css" />
-    <link rel="stylesheet" href="../src/styles/variables.css" />
-    <link rel="stylesheet" href="../src/styles/base.css" />
-    <link rel="stylesheet" href="../src/components/accordion/accordion.css" />
+    <title>Accordion — PureUI Component Demo</title>
 
-    <style>
-      .note {
-        color: #555;
-        font-size: 14px;
-        margin-top: 10px;
-      }
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
 
-      code {
-        background: #f6f6f6;
-        padding: 2px 6px;
-        border-radius: 4px;
-      }
-
-      .section-intro {
-        margin: 4rem 0;
-      }
-    </style>
+    <link rel="stylesheet" href="./css/main.css" />
+    <!-- Component stylesheet -->
+    <link rel="stylesheet" href="./../src/components/accordion/accordion.css" />
   </head>
   <body>
-    <div class="container">
-      <!-- Accordion -->
-      <h2 class="section-intro">Accordion Component Demo</h2>
+    <div class="page">
+      <!-- ── HEADER ──────────────────────────────────────────── -->
+      <header class="site-header">
+        <p class="logo">Pure<span>UI</span></p>
+        <span class="badge">v1.0.0 · Vanilla JS</span>
+      </header>
 
-      <p class="note">
-        Keyboard: <code>Enter</code>/<code>Space</code> toggles,
-        <code>ArrowUp</code>/<code>ArrowDown</code> moves focus,
-        <code>Home</code>/<code>End</code> jumps.
-      </p>
-
-      <div class="accordion" id="faqAccordion">
-        <div class="accordion__item">
-          <button
-            class="accordion__header"
-            id="acc-h-1"
-            aria-expanded="false"
-            aria-controls="acc-p-1"
+      <!-- ── HERO ────────────────────────────────────────────── -->
+      <section class="hero">
+        <p class="hero__eyebrow">Component · Accordion</p>
+        <h1 class="hero__title">Disclosure<br /><em>Pattern</em></h1>
+        <p class="hero__desc">
+          A WAI-ARIA compliant accordion/disclosure implementation with keyboard
+          navigation, multi-open support, ARIA validation, and clean lifecycle —
+          built in pure JavaScript.
+        </p>
+        <div class="hero__meta">
+          <span class="meta-pill"
+            ><span class="dot"></span>Multi-open mode</span
           >
-            What is this project?
+          <span class="meta-pill"
+            ><span class="dot"></span>Single-open mode</span
+          >
+          <span class="meta-pill"
+            ><span class="dot"></span>Keyboard navigation</span
+          >
+          <span class="meta-pill"><span class="dot"></span>ARIA validated</span>
+          <span class="meta-pill"
+            ><span class="dot"></span>Programmatic API</span
+          >
+        </div>
+      </section>
+
+      <!-- ── §1 — MODES ──────────────────────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">01</span>
+          <h2 class="section__title">Open Modes</h2>
+        </div>
+
+        <p
+          style="
+            font-size: 0.88rem;
+            color: var(--text-2);
+            margin-bottom: 1.4rem;
+            max-width: 60ch;
+          "
+        >
+          The
+          <code
+            style="
+              font-family: var(--mono);
+              color: var(--accent);
+              font-size: 0.8rem;
+            "
+            >multiple</code
+          >
+          option controls whether multiple panels can be open simultaneously.
+        </p>
+
+        <div class="demo-grid">
+          <!-- Multi-open -->
+          <div class="demo-card demo-card--full">
+            <span class="demo-card__label">multiple: true (default)</span>
+            <p class="demo-card__title">Multi-open Mode</p>
+            <p class="demo-card__desc">
+              Multiple panels can be open at once. Opening a new panel doesn't
+              close others. This is the default behavior — ideal for FAQs and
+              content-dense interfaces.
+            </p>
+
+            <div class="accordion" id="accMulti">
+              <div class="accordion__item">
+                <button
+                  class="accordion__header"
+                  id="multi-h-1"
+                  aria-expanded="false"
+                  aria-controls="multi-p-1"
+                >
+                  What is multi-open mode?
+                </button>
+                <div
+                  class="accordion__panel"
+                  id="multi-p-1"
+                  role="region"
+                  aria-labelledby="multi-h-1"
+                  hidden
+                >
+                  <div class="panel-content">
+                    <p>
+                      Multi-open mode allows multiple accordion panels to remain
+                      expanded simultaneously. This is the default behavior and
+                      works well for FAQs, where users might want to compare
+                      answers side-by-side.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion__item">
+                <button
+                  class="accordion__header"
+                  id="multi-h-2"
+                  aria-expanded="true"
+                  aria-controls="multi-p-2"
+                >
+                  When should I use it?
+                </button>
+                <div
+                  class="accordion__panel"
+                  id="multi-p-2"
+                  role="region"
+                  aria-labelledby="multi-h-2"
+                >
+                  <div class="panel-content">
+                    <p>Use multi-open when:</p>
+                    <ul>
+                      <li>
+                        Users might want to reference multiple sections at once
+                      </li>
+                      <li>Content is informational rather than navigational</li>
+                      <li>There's no clear "one active state" paradigm</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion__item">
+                <button
+                  class="accordion__header"
+                  id="multi-h-3"
+                  aria-expanded="false"
+                  aria-controls="multi-p-3"
+                >
+                  How does keyboard navigation work?
+                </button>
+                <div
+                  class="accordion__panel"
+                  id="multi-p-3"
+                  role="region"
+                  aria-labelledby="multi-h-3"
+                  hidden
+                >
+                  <div class="panel-content">
+                    <p>
+                      Use <code>↑</code> / <code>↓</code> to move focus between
+                      headers. Press <code>Enter</code> or <code>Space</code> to
+                      toggle the focused panel. <code>Home</code> and
+                      <code>End</code> jump to first/last headers.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Single-open -->
+          <div class="demo-card demo-card--full">
+            <span class="demo-card__label">multiple: false</span>
+            <p class="demo-card__title">Single-open Mode</p>
+            <p class="demo-card__desc">
+              Only one panel can be open at a time. Opening a new panel
+              automatically closes the previously open one — ideal for stepped
+              processes or mutually exclusive content.
+            </p>
+
+            <div class="accordion" id="accSingle">
+              <div class="accordion__item">
+                <button
+                  class="accordion__header"
+                  id="single-h-1"
+                  aria-expanded="true"
+                  aria-controls="single-p-1"
+                >
+                  Step 1: Choose your plan
+                </button>
+                <div
+                  class="accordion__panel"
+                  id="single-p-1"
+                  role="region"
+                  aria-labelledby="single-h-1"
+                >
+                  <div class="panel-content">
+                    <p>
+                      Select from Basic, Pro, or Enterprise plans. Each plan
+                      includes different feature sets and usage limits.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion__item">
+                <button
+                  class="accordion__header"
+                  id="single-h-2"
+                  aria-expanded="false"
+                  aria-controls="single-p-2"
+                >
+                  Step 2: Configure settings
+                </button>
+                <div
+                  class="accordion__panel"
+                  id="single-p-2"
+                  role="region"
+                  aria-labelledby="single-h-2"
+                  hidden
+                >
+                  <div class="panel-content">
+                    <p>
+                      Customize your workspace name, timezone, and notification
+                      preferences. These can be changed later in account
+                      settings.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion__item">
+                <button
+                  class="accordion__header"
+                  id="single-h-3"
+                  aria-expanded="false"
+                  aria-controls="single-p-3"
+                >
+                  Step 3: Invite team members
+                </button>
+                <div
+                  class="accordion__panel"
+                  id="single-p-3"
+                  role="region"
+                  aria-labelledby="single-h-3"
+                  hidden
+                >
+                  <div class="panel-content">
+                    <p>
+                      Add collaborators by email. They'll receive an invitation
+                      with onboarding instructions and access to your shared
+                      workspace.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── §2 — COLLAPSE ALL ──────────────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">02</span>
+          <h2 class="section__title">Collapse All Behavior</h2>
+        </div>
+
+        <p
+          style="
+            font-size: 0.88rem;
+            color: var(--text-2);
+            margin-bottom: 1.4rem;
+            max-width: 60ch;
+          "
+        >
+          The
+          <code
+            style="
+              font-family: var(--mono);
+              color: var(--accent);
+              font-size: 0.8rem;
+            "
+            >allowCollapseAll</code
+          >
+          option (only relevant for single-open mode) controls whether the last
+          open panel can be collapsed, leaving all panels closed.
+        </p>
+
+        <div class="demo-grid">
+          <div class="demo-card">
+            <span class="demo-card__label"
+              >multiple: false · allowCollapseAll: false</span
+            >
+            <p class="demo-card__title">Always One Open</p>
+            <p class="demo-card__desc">
+              At least one panel must remain open. Clicking the active panel
+              does nothing — use for navigation or states where "none selected"
+              is invalid.
+            </p>
+
+            <div class="accordion" id="accNoCollapse">
+              <div class="accordion__item">
+                <button
+                  class="accordion__header"
+                  id="nocol-h-1"
+                  aria-expanded="true"
+                  aria-controls="nocol-p-1"
+                >
+                  Option A
+                </button>
+                <div
+                  class="accordion__panel"
+                  id="nocol-p-1"
+                  role="region"
+                  aria-labelledby="nocol-h-1"
+                >
+                  <div class="panel-content">
+                    <p>
+                      Try clicking "Option A" again — it won't close because at
+                      least one panel must stay open.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion__item">
+                <button
+                  class="accordion__header"
+                  id="nocol-h-2"
+                  aria-expanded="false"
+                  aria-controls="nocol-p-2"
+                >
+                  Option B
+                </button>
+                <div
+                  class="accordion__panel"
+                  id="nocol-p-2"
+                  role="region"
+                  aria-labelledby="nocol-h-2"
+                  hidden
+                >
+                  <div class="panel-content">
+                    <p>
+                      Opening this will close Option A, but you can't collapse
+                      both.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-card">
+            <span class="demo-card__label"
+              >multiple: false · allowCollapseAll: true</span
+            >
+            <p class="demo-card__title">Optional Selection</p>
+            <p class="demo-card__desc">
+              All panels can be closed. Clicking the active panel collapses it —
+              use when "none selected" is a valid state.
+            </p>
+
+            <div class="accordion" id="accYesCollapse">
+              <div class="accordion__item">
+                <button
+                  class="accordion__header"
+                  id="yescol-h-1"
+                  aria-expanded="false"
+                  aria-controls="yescol-p-1"
+                >
+                  Filter by category
+                </button>
+                <div
+                  class="accordion__panel"
+                  id="yescol-p-1"
+                  role="region"
+                  aria-labelledby="yescol-h-1"
+                  hidden
+                >
+                  <div class="panel-content">
+                    <p>
+                      Expand to see category filters. You can collapse this
+                      again to clear the filter.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="accordion__item">
+                <button
+                  class="accordion__header"
+                  id="yescol-h-2"
+                  aria-expanded="false"
+                  aria-controls="yescol-p-2"
+                >
+                  Filter by date range
+                </button>
+                <div
+                  class="accordion__panel"
+                  id="yescol-p-2"
+                  role="region"
+                  aria-labelledby="yescol-h-2"
+                  hidden
+                >
+                  <div class="panel-content">
+                    <p>
+                      Choose a date range to filter results. Collapsing clears
+                      the date filter.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── §3 — PROGRAMMATIC API ─────────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">03</span>
+          <h2 class="section__title">Programmatic Control</h2>
+        </div>
+
+        <p
+          style="
+            font-size: 0.88rem;
+            color: var(--text-2);
+            margin-bottom: 1.4rem;
+            max-width: 60ch;
+          "
+        >
+          Each instance exposes
+          <code
+            style="
+              font-family: var(--mono);
+              color: var(--accent);
+              font-size: 0.82rem;
+            "
+            >open(index)</code
+          >,
+          <code
+            style="
+              font-family: var(--mono);
+              color: var(--accent);
+              font-size: 0.82rem;
+            "
+            >close(index)</code
+          >,
+          <code
+            style="
+              font-family: var(--mono);
+              color: var(--accent);
+              font-size: 0.82rem;
+            "
+            >toggle(index)</code
+          >, and
+          <code
+            style="
+              font-family: var(--mono);
+              color: var(--accent);
+              font-size: 0.82rem;
+            "
+            >destroy()</code
+          >.
+        </p>
+
+        <div class="state-bar" style="margin-bottom: 1rem">
+          <span class="state-bar__label">Open panels →</span>
+          <span class="state-val" id="pgOpenState">[0]</span>
+        </div>
+
+        <div
+          style="
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-bottom: 1.4rem;
+          "
+        >
+          <button class="btn btn--primary" onclick="pgOpen(0)">open(0)</button>
+          <button class="btn btn--ghost" onclick="pgOpen(1)">open(1)</button>
+          <button class="btn btn--ghost" onclick="pgOpen(2)">open(2)</button>
+          <button class="btn btn--ghost" onclick="pgClose(0)">close(0)</button>
+          <button class="btn btn--ghost" onclick="pgToggle(1)">
+            toggle(1)
           </button>
-          <div
-            class="accordion__panel"
-            id="acc-p-1"
-            role="region"
-            aria-labelledby="acc-h-1"
-            hidden
-          >
-            A small vanilla JS component system demonstrating accessible UI
-            patterns.
+          <button class="btn btn--danger" onclick="pgDestroy()">
+            destroy()
+          </button>
+        </div>
+
+        <div class="accordion" id="accPg">
+          <div class="accordion__item">
+            <button
+              class="accordion__header"
+              id="pg-h-1"
+              aria-expanded="true"
+              aria-controls="pg-p-1"
+            >
+              Panel 0 (index 0)
+            </button>
+            <div
+              class="accordion__panel"
+              id="pg-p-1"
+              role="region"
+              aria-labelledby="pg-h-1"
+            >
+              <div class="panel-content">
+                <p>
+                  Controlled by <code>open(0)</code> and <code>close(0)</code>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion__item">
+            <button
+              class="accordion__header"
+              id="pg-h-2"
+              aria-expanded="false"
+              aria-controls="pg-p-2"
+            >
+              Panel 1 (index 1)
+            </button>
+            <div
+              class="accordion__panel"
+              id="pg-p-2"
+              role="region"
+              aria-labelledby="pg-h-2"
+              hidden
+            >
+              <div class="panel-content">
+                <p>
+                  Controlled by <code>open(1)</code> and <code>toggle(1)</code>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion__item">
+            <button
+              class="accordion__header"
+              id="pg-h-3"
+              aria-expanded="false"
+              aria-controls="pg-p-3"
+            >
+              Panel 2 (index 2)
+            </button>
+            <div
+              class="accordion__panel"
+              id="pg-p-3"
+              role="region"
+              aria-labelledby="pg-h-3"
+              hidden
+            >
+              <div class="panel-content">
+                <p>Controlled by <code>open(2)</code>.</p>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div class="accordion__item">
-          <button
-            class="accordion__header"
-            id="acc-h-2"
-            aria-expanded="true"
-            aria-controls="acc-p-2"
-          >
-            Does it support multiple sections open?
-          </button>
-          <div
-            class="accordion__panel"
-            id="acc-p-2"
-            role="region"
-            aria-labelledby="acc-h-2"
-          >
-            Yes. Multi-open is the default configuration.
-          </div>
-        </div>
+        <pre
+          style="margin-top: 1.4rem"
+        ><span class="token-cm">// Initialise</span>
+<span class="token-kw">const</span> <span class="token-var">acc</span> = <span class="token-kw">new</span> <span class="token-fn">Accordion</span>(document.<span class="token-fn">querySelector</span>(<span class="token-str">"#myAccordion"</span>), {
+  multiple: <span class="token-kw">true</span>,          <span class="token-cm">// allow multiple panels open</span>
+  allowCollapseAll: <span class="token-kw">true</span>, <span class="token-cm">// relevant for single-open mode</span>
+});
 
-        <div class="accordion__item">
-          <button
-            class="accordion__header"
-            id="acc-h-3"
-            aria-expanded="false"
-            aria-controls="acc-p-3"
-          >
-            Is it keyboard accessible?
-          </button>
-          <div
-            class="accordion__panel"
-            id="acc-p-3"
-            role="region"
-            aria-labelledby="acc-h-3"
-            hidden
-          >
-            Yes. It follows the WAI-ARIA disclosure/accordion pattern.
+<span class="token-cm">// Control panels by zero-based index</span>
+<span class="token-var">acc</span>.<span class="token-fn">open</span>(<span class="token-num">0</span>);     <span class="token-cm">// open first panel</span>
+<span class="token-var">acc</span>.<span class="token-fn">close</span>(<span class="token-num">1</span>);    <span class="token-cm">// close second panel</span>
+<span class="token-var">acc</span>.<span class="token-fn">toggle</span>(<span class="token-num">2</span>);   <span class="token-cm">// toggle third panel</span>
+
+<span class="token-cm">// Teardown</span>
+<span class="token-var">acc</span>.<span class="token-fn">destroy</span>();  <span class="token-cm">// removes all listeners</span></pre>
+      </section>
+
+      <!-- ── §4 — KEYBOARD ──────────────────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">04</span>
+          <h2 class="section__title">Keyboard Behaviour</h2>
+        </div>
+        <div class="kbd-grid">
+          <div class="kbd-row">
+            <div class="kbd-row__keys"><kbd>Enter</kbd><kbd>Space</kbd></div>
+            <span class="kbd-row__desc"
+              >Toggle the currently focused panel open or closed.</span
+            >
+          </div>
+          <div class="kbd-row">
+            <div class="kbd-row__keys"><kbd>↓</kbd></div>
+            <span class="kbd-row__desc"
+              >Move focus to the next header. Wraps from last to first.</span
+            >
+          </div>
+          <div class="kbd-row">
+            <div class="kbd-row__keys"><kbd>↑</kbd></div>
+            <span class="kbd-row__desc"
+              >Move focus to the previous header. Wraps from first to
+              last.</span
+            >
+          </div>
+          <div class="kbd-row">
+            <div class="kbd-row__keys"><kbd>Home</kbd></div>
+            <span class="kbd-row__desc">Move focus to the first header.</span>
+          </div>
+          <div class="kbd-row">
+            <div class="kbd-row__keys"><kbd>End</kbd></div>
+            <span class="kbd-row__desc">Move focus to the last header.</span>
           </div>
         </div>
-      </div>
+      </section>
+
+      <!-- ── §5 — MARKUP ────────────────────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">05</span>
+          <h2 class="section__title">Required Markup</h2>
+        </div>
+        <pre><span class="token-cm">&lt;!-- Root: passed to Accordion constructor --&gt;</span>
+&lt;<span class="token-fn">div</span> class=<span class="token-str">"accordion"</span> id=<span class="token-str">"myAccordion"</span>&gt;
+
+  <span class="token-cm">&lt;!-- Item wrapper --&gt;</span>
+  &lt;<span class="token-fn">div</span> class=<span class="token-str">"accordion__item"</span>&gt;
+
+    <span class="token-cm">&lt;!-- Header button (aria-expanded managed by JS) --&gt;</span>
+    &lt;<span class="token-fn">button</span> class=<span class="token-str">"accordion__header"</span>
+            id=<span class="token-str">"acc-h-1"</span>
+            aria-expanded=<span class="token-str">"false"</span>
+            aria-controls=<span class="token-str">"acc-p-1"</span>&gt;
+      Section title
+    &lt;/<span class="token-fn">button</span>&gt;
+
+    <span class="token-cm">&lt;!-- Panel (hidden attr toggled by JS) --&gt;</span>
+    &lt;<span class="token-fn">div</span> class=<span class="token-str">"accordion__panel"</span>
+         id=<span class="token-str">"acc-p-1"</span>
+         role=<span class="token-str">"region"</span>
+         aria-labelledby=<span class="token-str">"acc-h-1"</span>
+         hidden&gt;
+      Panel content goes here
+    &lt;/<span class="token-fn">div</span>&gt;
+  &lt;/<span class="token-fn">div</span>&gt;
+
+  <span class="token-cm">&lt;!-- Additional items... --&gt;</span>
+&lt;/<span class="token-fn">div</span>&gt;</pre>
+      </section>
+
+      <!-- ── §6 — ACCESSIBILITY ─────────────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">06</span>
+          <h2 class="section__title">Accessibility Notes</h2>
+        </div>
+        <div class="info-table-wrap">
+          <table class="info-table">
+            <thead>
+              <tr>
+                <th>Concern</th>
+                <th>Implementation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>ARIA pattern</td>
+                <td>
+                  Follows WAI-ARIA disclosure/accordion pattern. Headers use
+                  <code>aria-expanded</code> to indicate state.
+                </td>
+              </tr>
+              <tr>
+                <td>aria-controls</td>
+                <td>
+                  Each header must have
+                  <code>aria-controls="panel-id"</code> pointing to its
+                  corresponding panel's <code>id</code>. Validated at init —
+                  mismatches throw.
+                </td>
+              </tr>
+              <tr>
+                <td>aria-labelledby</td>
+                <td>
+                  Each panel should have
+                  <code>aria-labelledby="header-id"</code>. If missing, the
+                  component generates header IDs automatically and sets the
+                  relationship.
+                </td>
+              </tr>
+              <tr>
+                <td>role="region"</td>
+                <td>
+                  Panels use <code>role="region"</code> (recommended for
+                  accordions) to create labeled landmarks for screen readers.
+                </td>
+              </tr>
+              <tr>
+                <td>Panel visibility</td>
+                <td>
+                  Panels use the <code>hidden</code> attribute when collapsed.
+                  Screen readers will not read hidden panels.
+                </td>
+              </tr>
+              <tr>
+                <td>Keyboard navigation</td>
+                <td>
+                  Arrow keys move focus between headers. Enter/Space toggle the
+                  focused panel. Home/End jump to first/last.
+                </td>
+              </tr>
+              <tr>
+                <td>Focus management</td>
+                <td>
+                  Focus remains on headers during navigation — it never moves
+                  into panel content automatically. Users Tab into panel content
+                  after opening.
+                </td>
+              </tr>
+              <tr>
+                <td>Multiple vs single</td>
+                <td>
+                  Both modes are accessible. Single-open with
+                  <code>allowCollapseAll: false</code> ensures one panel is
+                  always available to assistive tech.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ── FOOTER ───────────────────────────────────────────── -->
+      <footer class="site-footer">
+        <p>PureUI — Accessibility-first components in vanilla JS</p>
+        <p>Accordion component · WAI-ARIA Disclosure Pattern</p>
+      </footer>
     </div>
-    <script type="module" src="./demo.js"></script>
+    <!-- /page -->
+
+    <script type="module" src="./scripts/accordion.js"></script>
   </body>
 </html>

@@ -3,33 +3,816 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-    <link rel="stylesheet" href="../src/styles/reset.css" />
-    <link rel="stylesheet" href="../src/styles/variables.css" />
-    <link rel="stylesheet" href="../src/styles/base.css" />
-    <link rel="stylesheet" href="../src/components/toast/toast.css" />
+    <title>Toast — PureUI Component Demo</title>
 
-    <style>
-      .section-intro {
-        margin: 4rem 0;
-      }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./css/main.css" />
+    <!-- Component stylesheet -->
+    <link rel="stylesheet" href="./../src/components/toast/toast.css" />
   </head>
   <body>
-    <div class="container toast-component">
-      <!-- Toast -->
-      <h2 class="section-intro">Toast Component Demo</h2>
+    <div class="page">
+      <!-- ── HEADER ──────────────────────────────────────────── -->
+      <header class="site-header">
+        <p class="logo">Pure<span>UI</span></p>
+        <span class="badge">v1.0.0 · Vanilla JS</span>
+      </header>
 
-      <div>
-        <button class="btn" id="btn-default">Default</button>
-        <button class="btn" id="btn-success">Success</button>
-        <button class="btn" id="btn-info">Info</button>
-        <button class="btn" id="btn-warning">Warning</button>
-        <button class="btn" id="btn-error">Error</button>
-        <button class="btn" id="btn-sticky">Sticky + Update</button>
-        <button class="btn" id="btn-clear">Clear All</button>
-      </div>
+      <!-- ── HERO ────────────────────────────────────────────── -->
+      <section class="hero">
+        <p class="hero__eyebrow">Component · Toast</p>
+        <h1 class="hero__title">Manager-driven<br /><em>Notifications</em></h1>
+        <p class="hero__desc">
+          A stack-based notification system with auto-dismiss, pause-on-hover,
+          queueing, variant styling, and accessible live-region announcements —
+          built in pure JavaScript.
+        </p>
+        <div class="hero__meta">
+          <span class="meta-pill"><span class="dot"></span>Singleton API</span>
+          <span class="meta-pill"><span class="dot"></span>5 variants</span>
+          <span class="meta-pill"><span class="dot"></span>4 placements</span>
+          <span class="meta-pill"><span class="dot"></span>Stack + queue</span>
+          <span class="meta-pill"><span class="dot"></span>Pause on hover</span>
+          <span class="meta-pill"
+            ><span class="dot"></span>Update live toasts</span
+          >
+        </div>
+      </section>
+
+      <!-- ── §1 — VARIANTS ────────────────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">01</span>
+          <h2 class="section__title">Variants</h2>
+        </div>
+
+        <p
+          style="
+            font-size: 0.88rem;
+            color: var(--text-2);
+            margin-bottom: 1.4rem;
+            max-width: 60ch;
+          "
+        >
+          The
+          <code
+            style="
+              font-family: var(--mono);
+              color: var(--accent);
+              font-size: 0.8rem;
+            "
+            >variant</code
+          >
+          option styles the toast and determines the ARIA announcement urgency.
+        </p>
+
+        <div class="demo-grid">
+          <div class="demo-card">
+            <span class="demo-card__label">variant: "default"</span>
+            <p class="demo-card__title">Default</p>
+            <p class="demo-card__desc">
+              Neutral tone for general status updates. Uses
+              <code
+                style="
+                  font-family: var(--mono);
+                  color: var(--blue);
+                  font-size: 0.76rem;
+                "
+                >role="status"</code
+              >
+              and
+              <code
+                style="
+                  font-family: var(--mono);
+                  color: var(--blue);
+                  font-size: 0.76rem;
+                "
+                >aria-live="polite"</code
+              >.
+            </p>
+            <div class="btn-row">
+              <button class="btn btn--ghost" onclick="demoVariant('default')">
+                Show
+              </button>
+            </div>
+          </div>
+
+          <div class="demo-card">
+            <span class="demo-card__label">variant: "success"</span>
+            <p class="demo-card__title">Success</p>
+            <p class="demo-card__desc">
+              Confirms a completed action. Polite announcement, green
+              background.
+            </p>
+            <div class="btn-row">
+              <button class="btn btn--success" onclick="demoVariant('success')">
+                Show
+              </button>
+            </div>
+          </div>
+
+          <div class="demo-card">
+            <span class="demo-card__label">variant: "info"</span>
+            <p class="demo-card__title">Info</p>
+            <p class="demo-card__desc">
+              Conveys supplementary information. Polite announcement, blue
+              background.
+            </p>
+            <div class="btn-row">
+              <button class="btn btn--info" onclick="demoVariant('info')">
+                Show
+              </button>
+            </div>
+          </div>
+
+          <div class="demo-card">
+            <span class="demo-card__label">variant: "warning"</span>
+            <p class="demo-card__title">Warning</p>
+            <p class="demo-card__desc">
+              Warns about potential issues. Polite announcement, orange
+              background.
+            </p>
+            <div class="btn-row">
+              <button class="btn btn--warning" onclick="demoVariant('warning')">
+                Show
+              </button>
+            </div>
+          </div>
+
+          <div class="demo-card">
+            <span class="demo-card__label">variant: "error"</span>
+            <p class="demo-card__title">Error</p>
+            <p class="demo-card__desc">
+              Reports critical failures. Uses
+              <code
+                style="
+                  font-family: var(--mono);
+                  color: var(--blue);
+                  font-size: 0.76rem;
+                "
+                >role="alert"</code
+              >
+              and
+              <code
+                style="
+                  font-family: var(--mono);
+                  color: var(--blue);
+                  font-size: 0.76rem;
+                "
+                >aria-live="assertive"</code
+              >
+              for immediate announcement.
+            </p>
+            <div class="btn-row">
+              <button class="btn btn--danger" onclick="demoVariant('error')">
+                Show
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── §2 — PLACEMENTS ───────────────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">02</span>
+          <h2 class="section__title">Placements</h2>
+        </div>
+
+        <p
+          style="
+            font-size: 0.88rem;
+            color: var(--text-2);
+            margin-bottom: 1.4rem;
+            max-width: 60ch;
+          "
+        >
+          The
+          <code
+            style="
+              font-family: var(--mono);
+              color: var(--accent);
+              font-size: 0.8rem;
+            "
+            >placement</code
+          >
+          option controls which corner of the viewport the toast stack appears
+          in. Each placement has its own independent stack and queue.
+        </p>
+
+        <div
+          style="
+            display: flex;
+            gap: 1.4rem;
+            flex-wrap: wrap;
+            align-items: start;
+          "
+        >
+          <div style="flex: 1; min-width: 18rem">
+            <p
+              style="
+                font-family: var(--mono);
+                font-size: 0.68rem;
+                color: var(--text-3);
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                margin-bottom: 0.8rem;
+              "
+            >
+              Current placement
+            </p>
+            <div class="placement-grid">
+              <button
+                class="placement-btn is-active"
+                id="placeTopRight"
+                onclick="setPlacement('top-right')"
+              >
+                ↗ top-right
+              </button>
+              <button
+                class="placement-btn"
+                id="placeTopLeft"
+                onclick="setPlacement('top-left')"
+              >
+                ↖ top-left
+              </button>
+              <button
+                class="placement-btn"
+                id="placeBottomRight"
+                onclick="setPlacement('bottom-right')"
+              >
+                ↘ bottom-right
+              </button>
+              <button
+                class="placement-btn"
+                id="placeBottomLeft"
+                onclick="setPlacement('bottom-left')"
+              >
+                ↙ bottom-left
+              </button>
+            </div>
+            <div style="margin-top: 1rem">
+              <button class="btn btn--primary" onclick="demoPlacement()">
+                Show toast here
+              </button>
+            </div>
+          </div>
+
+          <div style="flex: 1; min-width: 18rem">
+            <p
+              style="
+                font-family: var(--mono);
+                font-size: 0.68rem;
+                color: var(--text-3);
+                letter-spacing: 0.08em;
+                text-transform: uppercase;
+                margin-bottom: 0.8rem;
+              "
+            >
+              All four corners
+            </p>
+            <button class="btn btn--ghost" onclick="demoAllCorners()">
+              Show in all 4 placements
+            </button>
+            <p
+              style="
+                font-size: 0.8rem;
+                color: var(--text-3);
+                margin-top: 0.6rem;
+                line-height: 1.6;
+              "
+            >
+              Spawns a toast in each corner simultaneously to demonstrate
+              independent stacks.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── §3 — STACKING & QUEUEING ──────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">03</span>
+          <h2 class="section__title">Stacking &amp; Queueing</h2>
+        </div>
+
+        <p
+          style="
+            font-size: 0.88rem;
+            color: var(--text-2);
+            margin-bottom: 1.4rem;
+            max-width: 60ch;
+          "
+        >
+          The
+          <code
+            style="
+              font-family: var(--mono);
+              color: var(--accent);
+              font-size: 0.8rem;
+            "
+            >maxVisible</code
+          >
+          option (default
+          <code
+            style="
+              font-family: var(--mono);
+              color: var(--blue);
+              font-size: 0.8rem;
+            "
+            >3</code
+          >) limits how many toasts appear at once per stack. Additional toasts
+          are queued and appear automatically when a slot opens.
+        </p>
+
+        <div class="demo-grid">
+          <div class="demo-card">
+            <span class="demo-card__label">Normal stacking</span>
+            <p class="demo-card__title">Show 3</p>
+            <p class="demo-card__desc">
+              Creates three toasts — all visible immediately since the limit is
+              3.
+            </p>
+            <div class="btn-row">
+              <button class="btn btn--ghost" onclick="demoStack(3)">
+                Show 3
+              </button>
+            </div>
+          </div>
+
+          <div class="demo-card">
+            <span class="demo-card__label">Queue behavior</span>
+            <p class="demo-card__title">Show 6</p>
+            <p class="demo-card__desc">
+              Creates six toasts — three visible, three queued. As each
+              dismisses, the next in queue appears.
+            </p>
+            <div class="btn-row">
+              <button class="btn btn--ghost" onclick="demoStack(6)">
+                Show 6
+              </button>
+            </div>
+          </div>
+
+          <div class="demo-card">
+            <span class="demo-card__label">Rapid succession</span>
+            <p class="demo-card__title">Show 10</p>
+            <p class="demo-card__desc">
+              Stress test — ten toasts, three visible at a time. Watch the queue
+              drain as toasts auto-dismiss.
+            </p>
+            <div class="btn-row">
+              <button class="btn btn--ghost" onclick="demoStack(10)">
+                Show 10
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── §4 — DURATION & PAUSE ─────────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">04</span>
+          <h2 class="section__title">Duration &amp; Pause on Hover</h2>
+        </div>
+
+        <p
+          style="
+            font-size: 0.88rem;
+            color: var(--text-2);
+            margin-bottom: 1.4rem;
+            max-width: 60ch;
+          "
+        >
+          The
+          <code
+            style="
+              font-family: var(--mono);
+              color: var(--accent);
+              font-size: 0.8rem;
+            "
+            >duration</code
+          >
+          option sets the auto-dismiss timer in milliseconds. Hovering over a
+          toast pauses the timer; leaving resumes it.
+        </p>
+
+        <div class="demo-grid">
+          <div class="demo-card">
+            <span class="demo-card__label">duration: 2000</span>
+            <p class="demo-card__title">Fast Dismiss</p>
+            <p class="demo-card__desc">
+              Dismisses after 2 seconds. Ideal for transient status like "Copied
+              to clipboard".
+            </p>
+            <div class="btn-row">
+              <button class="btn btn--ghost" onclick="demoDuration(2000)">
+                Show 2s
+              </button>
+            </div>
+          </div>
+
+          <div class="demo-card">
+            <span class="demo-card__label">duration: 4000 (default)</span>
+            <p class="demo-card__title">Default Duration</p>
+            <p class="demo-card__desc">
+              4 seconds — enough time to read a short message without feeling
+              rushed.
+            </p>
+            <div class="btn-row">
+              <button class="btn btn--ghost" onclick="demoDuration(4000)">
+                Show 4s
+              </button>
+            </div>
+          </div>
+
+          <div class="demo-card">
+            <span class="demo-card__label">duration: 8000</span>
+            <p class="demo-card__title">Long Duration</p>
+            <p class="demo-card__desc">
+              8 seconds — appropriate for longer messages or important updates.
+            </p>
+            <div class="btn-row">
+              <button class="btn btn--ghost" onclick="demoDuration(8000)">
+                Show 8s
+              </button>
+            </div>
+          </div>
+
+          <div class="demo-card">
+            <span class="demo-card__label">duration: 0</span>
+            <p class="demo-card__title">Sticky (No Auto-dismiss)</p>
+            <p class="demo-card__desc">
+              Stays visible until manually dismissed. Hover has no effect since
+              there's no timer.
+            </p>
+            <div class="btn-row">
+              <button class="btn btn--ghost" onclick="demoDuration(0)">
+                Show sticky
+              </button>
+            </div>
+          </div>
+
+          <div class="demo-card demo-card--full">
+            <span class="demo-card__label">Interactive demo</span>
+            <p class="demo-card__title">Pause on Hover</p>
+            <p class="demo-card__desc">
+              Show a 6-second toast and hover over it before it dismisses — the
+              timer pauses. Move your cursor away and it resumes.
+            </p>
+            <div class="btn-row">
+              <button class="btn btn--primary" onclick="demoPauseOnHover()">
+                Show pausable toast
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── §5 — PROGRAMMATIC API ─────────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">05</span>
+          <h2 class="section__title">Programmatic Control</h2>
+        </div>
+
+        <p
+          style="
+            font-size: 0.88rem;
+            color: var(--text-2);
+            margin-bottom: 1.4rem;
+            max-width: 60ch;
+          "
+        >
+          Every
+          <code
+            style="
+              font-family: var(--mono);
+              color: var(--accent);
+              font-size: 0.8rem;
+            "
+            >toast.show()</code
+          >
+          call returns a unique ID. Use this ID to
+          <code
+            style="
+              font-family: var(--mono);
+              color: var(--accent);
+              font-size: 0.8rem;
+            "
+            >update()</code
+          >,
+          <code
+            style="
+              font-family: var(--mono);
+              color: var(--accent);
+              font-size: 0.8rem;
+            "
+            >dismiss()</code
+          >, or
+          <code
+            style="
+              font-family: var(--mono);
+              color: var(--accent);
+              font-size: 0.8rem;
+            "
+            >clear()</code
+          >
+          toasts programmatically.
+        </p>
+
+        <div class="state-bar" style="margin-bottom: 1rem">
+          <span class="state-bar__label">Current toast ID →</span>
+          <span class="state-val" id="currentToastId">none</span>
+        </div>
+
+        <div class="scenario-strip">
+          <p class="scenario-strip__title">
+            Scenario: File upload with progress updates
+          </p>
+          <p class="scenario-strip__desc">
+            Shows a sticky "Uploading…" toast, then updates it to "Upload
+            complete" with a success variant and 3s auto-dismiss.
+          </p>
+          <button class="btn btn--primary" onclick="demoUpdate()">
+            Run scenario
+          </button>
+        </div>
+
+        <div
+          style="margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap"
+        >
+          <button class="btn btn--ghost" onclick="demoCreateForControl()">
+            Create sticky toast
+          </button>
+          <button class="btn btn--ghost" onclick="demoDismissCurrent()">
+            Dismiss current
+          </button>
+          <button class="btn btn--danger" onclick="demoClearAll()">
+            Clear all toasts
+          </button>
+        </div>
+
+        <pre
+          style="margin-top: 1.4rem"
+        ><span class="token-cm">// Show returns an ID</span>
+<span class="token-kw">const</span> <span class="token-var">id</span> = <span class="token-var">toast</span>.<span class="token-fn">show</span>(<span class="token-str">"Uploading…"</span>, { duration: <span class="token-num">0</span> });
+
+<span class="token-cm">// Update the same toast</span>
+<span class="token-fn">setTimeout</span>(() => {
+  <span class="token-var">toast</span>.<span class="token-fn">update</span>(<span class="token-var">id</span>, {
+    message: <span class="token-str">"Upload complete"</span>,
+    variant: <span class="token-str">"success"</span>,
+    duration: <span class="token-num">3000</span>,
+  });
+}, <span class="token-num">2000</span>);
+
+<span class="token-cm">// Dismiss by ID</span>
+<span class="token-var">toast</span>.<span class="token-fn">dismiss</span>(<span class="token-var">id</span>);
+
+<span class="token-cm">// Clear all toasts</span>
+<span class="token-var">toast</span>.<span class="token-fn">clear</span>();
+
+<span class="token-cm">// Clear a specific placement</span>
+<span class="token-var">toast</span>.<span class="token-fn">clear</span>(<span class="token-str">"top-right"</span>);</pre>
+      </section>
+
+      <!-- ── §6 — OPTIONS ───────────────────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">06</span>
+          <h2 class="section__title">Configuration Options</h2>
+        </div>
+        <div class="info-table-wrap">
+          <table class="info-table">
+            <thead>
+              <tr>
+                <th>Option</th>
+                <th>Type</th>
+                <th>Default</th>
+                <th>Description</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>message</td>
+                <td><code>string</code></td>
+                <td><code>""</code></td>
+                <td>Main toast text content.</td>
+              </tr>
+              <tr>
+                <td>title</td>
+                <td><code>string</code></td>
+                <td><code>""</code></td>
+                <td>Optional bold header displayed above the message.</td>
+              </tr>
+              <tr>
+                <td>variant</td>
+                <td>
+                  <code
+                    >"default" | "success" | "info" | "warning" | "error"</code
+                  >
+                </td>
+                <td><code>"default"</code></td>
+                <td>
+                  Styling variant. Errors use <code>role="alert"</code> and
+                  assertive announcement.
+                </td>
+              </tr>
+              <tr>
+                <td>duration</td>
+                <td><code>number</code></td>
+                <td><code>4000</code></td>
+                <td>
+                  Auto-dismiss timer in milliseconds. <code>0</code> disables
+                  auto-dismiss (sticky).
+                </td>
+              </tr>
+              <tr>
+                <td>dismissible</td>
+                <td><code>boolean</code></td>
+                <td><code>true</code></td>
+                <td>
+                  Whether to show the close button. Set <code>false</code> to
+                  hide it.
+                </td>
+              </tr>
+              <tr>
+                <td>placement</td>
+                <td>
+                  <code
+                    >"top-right" | "top-left" | "bottom-right" |
+                    "bottom-left"</code
+                  >
+                </td>
+                <td><code>"top-right"</code></td>
+                <td>
+                  Which viewport corner the stack appears in. Each placement has
+                  an independent queue.
+                </td>
+              </tr>
+              <tr>
+                <td>maxVisible</td>
+                <td><code>number</code></td>
+                <td><code>3</code></td>
+                <td>
+                  Maximum visible toasts per placement. Additional toasts are
+                  queued.
+                </td>
+              </tr>
+              <tr>
+                <td>announce</td>
+                <td><code>"polite" | "assertive"</code></td>
+                <td>Variant-based</td>
+                <td>
+                  Screen reader announcement urgency. Errors default to
+                  <code>"assertive"</code>; others default to
+                  <code>"polite"</code>.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ── §7 — USAGE ─────────────────────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">07</span>
+          <h2 class="section__title">Usage Examples</h2>
+        </div>
+
+        <pre><span class="token-cm">// Import the singleton toast API</span>
+<span class="token-kw">import</span> <span class="token-var">toast</span> <span class="token-kw">from</span> <span class="token-str">"./components/toast/Toast.js"</span>;
+
+<span class="token-cm">// Simple message</span>
+<span class="token-var">toast</span>.<span class="token-fn">show</span>(<span class="token-str">"Saved successfully"</span>);
+
+<span class="token-cm">// Variant shortcuts</span>
+<span class="token-var">toast</span>.<span class="token-fn">success</span>(<span class="token-str">"Profile updated"</span>);
+<span class="token-var">toast</span>.<span class="token-fn">info</span>(<span class="token-str">"New message from Alice"</span>);
+<span class="token-var">toast</span>.<span class="token-fn">warning</span>(<span class="token-str">"Session will expire in 5 minutes"</span>);
+<span class="token-var">toast</span>.<span class="token-fn">error</span>(<span class="token-str">"Connection lost"</span>);
+
+<span class="token-cm">// With title and options</span>
+<span class="token-var">toast</span>.<span class="token-fn">show</span>(<span class="token-str">"Your changes have been saved."</span>, {
+  title: <span class="token-str">"Success"</span>,
+  variant: <span class="token-str">"success"</span>,
+  duration: <span class="token-num">3000</span>,
+  placement: <span class="token-str">"bottom-right"</span>,
+});
+
+<span class="token-cm">// Object form (alternative syntax)</span>
+<span class="token-var">toast</span>.<span class="token-fn">show</span>({
+  title: <span class="token-str">"Upload"</span>,
+  message: <span class="token-str">"Processing file…"</span>,
+  variant: <span class="token-str">"info"</span>,
+  duration: <span class="token-num">0</span>,        <span class="token-cm">// sticky</span>
+  dismissible: <span class="token-kw">false</span>,  <span class="token-cm">// no close button</span>
+});
+
+<span class="token-cm">// Capture ID for programmatic control</span>
+<span class="token-kw">const</span> <span class="token-var">id</span> = <span class="token-var">toast</span>.<span class="token-fn">show</span>(<span class="token-str">"Processing…"</span>, { duration: <span class="token-num">0</span> });
+<span class="token-var">toast</span>.<span class="token-fn">update</span>(<span class="token-var">id</span>, { message: <span class="token-str">"Done!"</span>, variant: <span class="token-str">"success"</span>, duration: <span class="token-num">2000</span> });
+<span class="token-var">toast</span>.<span class="token-fn">dismiss</span>(<span class="token-var">id</span>);</pre>
+      </section>
+
+      <!-- ── §8 — ACCESSIBILITY ────────────────────────────────── -->
+      <section class="section">
+        <div class="section__header">
+          <span class="section__num">08</span>
+          <h2 class="section__title">Accessibility Notes</h2>
+        </div>
+        <div class="info-table-wrap">
+          <table class="info-table">
+            <thead>
+              <tr>
+                <th>Concern</th>
+                <th>Implementation</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Live regions</td>
+                <td>
+                  Each toast stack container has <code>aria-live</code>. Default
+                  is <code>"polite"</code>; errors use
+                  <code>"assertive"</code> for immediate announcement.
+                </td>
+              </tr>
+              <tr>
+                <td>role="status"</td>
+                <td>
+                  Default, success, info, and warning toasts use
+                  <code>role="status"</code> for polite announcements.
+                </td>
+              </tr>
+              <tr>
+                <td>role="alert"</td>
+                <td>
+                  Error toasts use <code>role="alert"</code> to signal urgency.
+                  Screen readers interrupt current speech to announce them.
+                </td>
+              </tr>
+              <tr>
+                <td>Focus management</td>
+                <td>
+                  Toasts do not steal focus — the user can continue interacting
+                  with the page. The close button is keyboard-accessible via
+                  Tab.
+                </td>
+              </tr>
+              <tr>
+                <td>Pause on hover</td>
+                <td>
+                  Hovering a toast pauses its auto-dismiss timer, giving users
+                  more time to read. Timer resumes on mouse leave.
+                </td>
+              </tr>
+              <tr>
+                <td>Keyboard dismiss</td>
+                <td>
+                  The close button can be activated via Enter or Space when
+                  focused.
+                </td>
+              </tr>
+              <tr>
+                <td>Non-blocking</td>
+                <td>
+                  Toasts overlay content without blocking interaction elsewhere
+                  on the page. Stack container uses
+                  <code>pointer-events: none</code>; individual toasts re-enable
+                  pointer events.
+                </td>
+              </tr>
+              <tr>
+                <td>Duration guidelines</td>
+                <td>
+                  Toasts should not contain critical information requiring
+                  action. For workflows needing user input, use Modal or Dialog
+                  patterns.
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- ── FOOTER ───────────────────────────────────────────── -->
+      <footer class="site-footer">
+        <p>PureUI — Accessibility-first components in vanilla JS</p>
+        <p>Toast component · Manager-driven notification system</p>
+      </footer>
     </div>
-    <script type="module" src="./demo.js"></script>
+    <!-- /page -->
+
+    <script type="module" src="./scripts/toast.js"></script>
   </body>
 </html>

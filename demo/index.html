@@ -3,193 +3,321 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <title>Component Demos</title>
+    <title>PureUI — Component Demos</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="./css/main.css" />
 
     <style>
-      body {
-        font-family: Arial, sans-serif;
-        padding: 40px;
-        line-height: 1.45;
-        max-width: 980px;
-        margin: 0 auto;
-      }
-
-      h1 {
-        margin-bottom: 8px;
-      }
-
-      .subtitle {
-        color: #555;
-        margin-top: 0;
-        margin-bottom: 22px;
-      }
-
-      .grid {
+      /* ── Component Grid ──────────────────────────────────────── */
+      .component-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-        gap: 14px;
+        grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
+        gap: 1rem;
       }
 
-      .card {
-        border: 1px solid #e5e5e5;
-        border-radius: 10px;
-        padding: 16px;
-        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
-        background: #fff;
-      }
-
-      .card h2 {
-        margin: 0 0 8px;
-        font-size: 18px;
-      }
-
-      .card p {
-        margin: 0 0 10px;
-        color: #444;
-        font-size: 14px;
-      }
-
-      .card ul {
-        margin: 0 0 12px;
-        padding-left: 18px;
-        color: #444;
-        font-size: 14px;
-      }
-
-      .actions {
+      .component-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 1.6rem;
         display: flex;
-        gap: 10px;
-        flex-wrap: wrap;
+        flex-direction: column;
+        gap: 1rem;
+        transition:
+          border-color 0.2s,
+          transform 0.2s;
+        position: relative;
       }
 
-      a.btn {
-        display: inline-block;
-        padding: 8px 12px;
-        border-radius: 8px;
-        border: 1px solid #ccc;
+      .component-card:hover {
+        border-color: var(--accent);
+        transform: translateY(-2px);
+      }
+
+      .component-card__header {
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+      }
+
+      .component-card__icon {
+        width: 2.4rem;
+        height: 2.4rem;
+        border-radius: 0.4rem;
+        background: var(--accent-dim);
+        border: 1px solid var(--accent);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+      }
+
+      .component-card__title {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--text);
+        letter-spacing: -0.01em;
+      }
+
+      .component-card__desc {
+        font-size: 0.84rem;
+        color: var(--text-2);
+        line-height: 1.7;
+        flex: 1;
+      }
+
+      .component-card__features {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.4rem;
+      }
+
+      .component-card__features li {
+        font-family: var(--mono);
+        font-size: 0.72rem;
+        color: var(--text-3);
+        padding-left: 1.2rem;
+        position: relative;
+        line-height: 1.5;
+      }
+
+      .component-card__features li::before {
+        content: "→";
+        position: absolute;
+        left: 0;
+        color: var(--accent);
+      }
+
+      .component-card__link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.4rem;
+        padding: 0.55rem 1rem;
+        background: var(--accent);
+        color: #0b0c0f;
+        border-radius: var(--radius);
         text-decoration: none;
-        color: #111;
-        background: #fafafa;
+        font-size: 0.82rem;
+        font-weight: 600;
+        transition:
+          background 0.15s,
+          box-shadow 0.15s;
+        margin-top: 0.4rem;
       }
 
-      a.btn:hover {
-        background: #f0f0f0;
+      .component-card__link:hover {
+        background: #eeff7a;
+        box-shadow: 0 0 0 4px var(--accent-dim);
       }
 
-      code {
-        background: #f6f6f6;
-        padding: 2px 6px;
-        border-radius: 4px;
+      .component-card__link:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
       }
 
-      .footer {
-        margin-top: 26px;
-        color: #666;
-        font-size: 13px;
+      .component-card__link::after {
+        content: "→";
+        font-size: 1rem;
+        transition: transform 0.15s;
+      }
+
+      .component-card__link:hover::after {
+        transform: translateX(2px);
+      }
+
+      .component-grid {
+        animation: fadeUp 0.6s var(--ease-out-expo) both;
+        animation-delay: 0.1s;
+      }
+      .site-footer {
+        animation: fadeUp 0.6s var(--ease-out-expo) both;
+        animation-delay: 0.15s;
+      }
+
+      .component-card {
+        animation: fadeUp 0.5s var(--ease-out-expo) both;
+      }
+
+      .component-card:nth-child(1) {
+        animation-delay: 0.15s;
+      }
+      .component-card:nth-child(2) {
+        animation-delay: 0.2s;
+      }
+      .component-card:nth-child(3) {
+        animation-delay: 0.25s;
+      }
+      .component-card:nth-child(4) {
+        animation-delay: 0.3s;
+      }
+      .component-card:nth-child(5) {
+        animation-delay: 0.35s;
+      }
+      .component-card:nth-child(6) {
+        animation-delay: 0.4s;
       }
     </style>
   </head>
   <body>
-    <h1>Component Demo Index</h1>
-    <p class="subtitle">
-      Quick demos for Project 1 components. Each demo is designed for mouse +
-      keyboard testing.
-    </p>
+    <div class="page">
+      <!-- ── HEADER ──────────────────────────────────────────── -->
+      <header class="site-header">
+        <p class="logo">Pure<span>UI</span></p>
+        <span class="badge">v1.0.0 · Vanilla JS</span>
+      </header>
 
-    <div class="grid">
-      <!-- Modal -->
-      <section class="card">
-        <h2>Modal</h2>
-        <p>Dialog pattern with focus trap and focus restoration.</p>
-        <ul>
-          <li><code>Tab</code>/<code>Shift+Tab</code> loops within modal</li>
-          <li><code>Escape</code> closes</li>
-        </ul>
-        <div class="actions">
-          <a class="btn" href="./modal-demo.html">Open Demo</a>
-        </div>
-      </section>
-
-      <!-- Dropdown -->
-      <section class="card">
-        <h2>Dropdown</h2>
-        <p>Menu button with roving tabindex + outside click closing.</p>
-        <ul>
-          <li><code>ArrowUp/Down</code> navigates items</li>
-          <li><code>Escape</code> closes</li>
-        </ul>
-        <div class="actions">
-          <a class="btn" href="./dropdown-demo.html">Open Demo</a>
-        </div>
-      </section>
-
-      <!-- Tabs -->
-      <section class="card">
-        <h2>Tabs</h2>
-        <p>ARIA tablist with manual/auto activation.</p>
-        <ul>
-          <li><code>ArrowLeft/Right</code> moves focus</li>
-          <li><code>Enter/Space</code> activates (manual)</li>
-        </ul>
-        <div class="actions">
-          <a class="btn" href="./tabs-demo.html">Open Demo</a>
-        </div>
-      </section>
-
-      <!-- Tooltip -->
-      <section class="card">
-        <h2>Tooltip</h2>
-        <p>
-          Describedby tooltip that shows on hover/focus and hides on Escape.
+      <!-- ── HERO ────────────────────────────────────────────── -->
+      <section class="hero">
+        <p class="hero__eyebrow">Component Library</p>
+        <h1 class="hero__title">Accessible UI<br /><em>Components</em></h1>
+        <p class="hero__desc">
+          A collection of WAI-ARIA compliant components built in pure
+          JavaScript. Each demo showcases keyboard navigation, screen reader
+          support, and clean lifecycle management.
         </p>
-        <ul>
-          <li>Hover or <code>Tab</code> to trigger</li>
-          <li><code>Escape</code> hides</li>
-        </ul>
-        <div class="actions">
-          <a class="btn" href="./tooltip-demo.html">Open Demo</a>
-        </div>
       </section>
 
-      <!-- Toast -->
-      <section class="card">
-        <h2>Toast</h2>
-        <p>
-          Manager-driven notifications with queueing and live-region
-          announcements.
-        </p>
-        <ul>
-          <li>Auto-dismiss with pause-on-hover</li>
-          <li>Close button is keyboard accessible</li>
-        </ul>
-        <div class="actions">
-          <a class="btn" href="./toast-demo.html">Open Demo</a>
-        </div>
-      </section>
+      <!-- ── COMPONENT GRID ──────────────────────────────────── -->
+      <div class="component-grid">
+        <!-- Modal -->
+        <article class="component-card">
+          <div class="component-card__header">
+            <div class="component-card__icon">◫</div>
+            <h2 class="component-card__title">Modal</h2>
+          </div>
+          <p class="component-card__desc">
+            Dialog pattern with focus trap, Escape key closing, and automatic
+            focus restoration.
+          </p>
+          <ul class="component-card__features">
+            <li>Tab / Shift+Tab loops within modal</li>
+            <li>Escape closes and restores focus</li>
+            <li>Backdrop click dismisses</li>
+          </ul>
+          <a class="component-card__link" href="./modal-demo.html">View Demo</a>
+        </article>
 
-      <!-- Accordion -->
-      <section class="card">
-        <h2>Accordion</h2>
+        <!-- Dropdown -->
+        <article class="component-card">
+          <div class="component-card__header">
+            <div class="component-card__icon">⌄</div>
+            <h2 class="component-card__title">Dropdown</h2>
+          </div>
+          <p class="component-card__desc">
+            Menu button with roving tabindex, arrow key navigation, and
+            outside-click closing.
+          </p>
+          <ul class="component-card__features">
+            <li>ArrowUp / ArrowDown navigates items</li>
+            <li>Escape closes menu</li>
+            <li>Outside click closes</li>
+          </ul>
+          <a class="component-card__link" href="./dropdown-demo.html"
+            >View Demo</a
+          >
+        </article>
+
+        <!-- Tabs -->
+        <article class="component-card">
+          <div class="component-card__header">
+            <div class="component-card__icon">▭</div>
+            <h2 class="component-card__title">Tabs</h2>
+          </div>
+          <p class="component-card__desc">
+            ARIA tablist with manual and auto activation modes, disabled tab
+            support, and roving tabindex.
+          </p>
+          <ul class="component-card__features">
+            <li>ArrowLeft / ArrowRight moves focus</li>
+            <li>Enter / Space activates (manual mode)</li>
+            <li>Home / End jumps to first/last</li>
+          </ul>
+          <a class="component-card__link" href="./tabs-demo.html">View Demo</a>
+        </article>
+
+        <!-- Tooltip -->
+        <article class="component-card">
+          <div class="component-card__header">
+            <div class="component-card__icon">◉</div>
+            <h2 class="component-card__title">Tooltip</h2>
+          </div>
+          <p class="component-card__desc">
+            Describedby tooltip with viewport-aware placement, flip fallback,
+            and configurable delays.
+          </p>
+          <ul class="component-card__features">
+            <li>Hover or Tab to trigger</li>
+            <li>Escape hides tooltip</li>
+            <li>4 placements with auto-flip</li>
+          </ul>
+          <a class="component-card__link" href="./tooltip-demo.html"
+            >View Demo</a
+          >
+        </article>
+
+        <!-- Toast -->
+        <article class="component-card">
+          <div class="component-card__header">
+            <div class="component-card__icon">◧</div>
+            <h2 class="component-card__title">Toast</h2>
+          </div>
+          <p class="component-card__desc">
+            Manager-driven notifications with queueing, pause-on-hover, and
+            live-region announcements.
+          </p>
+          <ul class="component-card__features">
+            <li>Auto-dismiss with pause-on-hover</li>
+            <li>5 variants with ARIA roles</li>
+            <li>Stack + queue management</li>
+          </ul>
+          <a class="component-card__link" href="./toast-demo.html">View Demo</a>
+        </article>
+
+        <!-- Accordion -->
+        <article class="component-card">
+          <div class="component-card__header">
+            <div class="component-card__icon">≡</div>
+            <h2 class="component-card__title">Accordion</h2>
+          </div>
+          <p class="component-card__desc">
+            Disclosure pattern with multi-open support, single-open mode, and
+            full keyboard navigation.
+          </p>
+          <ul class="component-card__features">
+            <li>Enter / Space toggles panel</li>
+            <li>ArrowUp / ArrowDown moves focus</li>
+            <li>Multi-open and single-open modes</li>
+          </ul>
+          <a class="component-card__link" href="./accordion-demo.html"
+            >View Demo</a
+          >
+        </article>
+      </div>
+
+      <!-- ── FOOTER ──────────────────────────────────────────── -->
+      <footer class="site-footer">
         <p>
-          Disclosure pattern with multi-open support and full keyboard
-          navigation.
+          <strong style="color: var(--text-2)">Note:</strong> These demos use ES
+          modules (<code>type="module"</code>). Serve this directory via a local
+          server (e.g., <code>python -m http.server</code>, Vite, or Live
+          Server) for imports to resolve correctly.
         </p>
-        <ul>
-          <li><code>Enter</code>/<code>Space</code> toggles</li>
-          <li>
-            <code>ArrowUp/Down</code>, <code>Home</code>/<code>End</code> move
-            focus
-          </li>
-        </ul>
-        <div class="actions">
-          <a class="btn" href="./accordion-demo.html">Open Demo</a>
-        </div>
-      </section>
+        <p>
+          Each component is built with accessibility-first principles: keyboard
+          navigation, screen reader support, ARIA validation, and clean event
+          lifecycle management.
+        </p>
+      </footer>
     </div>
-
-    <p class="footer">
-      Tip: Serve this folder through a local server (e.g., Prepros) so
-      <code>type="module"</code> imports work correctly.
-    </p>
   </body>
 </html>

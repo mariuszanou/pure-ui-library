@@ -1,43 +1,217 @@
+/* ════════════════════════════════════════════════════════ */
+/*  DROPDOWN STYLES (dropdown.css + extended for dark theme)*/
+/* ════════════════════════════════════════════════════════ */
+
 .dropdown {
   position: relative;
   display: inline-block;
 }
 
 .dropdown__toggle {
-  padding: 10px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.55rem 1rem;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  background: var(--surface-2);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius);
+  color: var(--text);
   cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    box-shadow 0.15s;
+  white-space: nowrap;
 }
 
+.dropdown__toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.dropdown__toggle:hover,
+.dropdown.is-open .dropdown__toggle {
+  background: var(--border);
+  border-color: var(--border-2);
+}
+
+/* Chevron icon */
+.dropdown__toggle .chevron {
+  width: 0.75rem;
+  height: 0.75rem;
+  transition: transform 0.2s var(--ease-out-expo);
+  flex-shrink: 0;
+  opacity: 0.6;
+}
+
+.dropdown.is-open .dropdown__toggle .chevron {
+  transform: rotate(180deg);
+  opacity: 1;
+}
+
+/* Toggle accent variant */
+.dropdown--accent .dropdown__toggle {
+  background: var(--accent);
+  color: #0b0c0f;
+  border-color: var(--accent);
+}
+.dropdown--accent .dropdown__toggle:hover,
+.dropdown--accent.is-open .dropdown__toggle {
+  background: #eeff7a;
+  box-shadow: 0 0 0 4px var(--accent-dim);
+}
+.dropdown--accent .dropdown__toggle .chevron {
+  opacity: 0.5;
+}
+
+/* Ghost variant */
+.dropdown--ghost .dropdown__toggle {
+  background: transparent;
+  color: var(--text-2);
+  border-color: var(--border);
+}
+.dropdown--ghost .dropdown__toggle:hover,
+.dropdown--ghost.is-open .dropdown__toggle {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border-2);
+}
+
+/* Icon-only variant */
+.dropdown--icon .dropdown__toggle {
+  padding: 0.5rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  justify-content: center;
+  border-radius: 0.45rem;
+}
+
+/* ── Menu ────────────────────────────────────────────────── */
 .dropdown__menu {
   position: absolute;
-  top: 100%;
+  top: calc(100% + 0.4rem);
   left: 0;
-  margin-top: 8px;
-  min-width: 180px;
-  background: white;
-  border: 1px solid #ddd;
-  border-radius: 4px;
-  padding: 6px 0;
-  display: none;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  min-width: 12rem;
+  list-style: none;
+  background: var(--surface-2);
+  border: 1px solid var(--border-2);
+  border-radius: var(--radius);
+  padding: 0.35rem;
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.35),
+    0 2px 8px rgba(0, 0, 0, 0.2);
+  z-index: 100;
+
+  /* hidden state */
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(-0.4rem) scale(0.97);
+  /* visibility delays on close (waits for fade-out), snaps on open */
+  transition:
+    opacity 0.2s var(--ease-out-expo),
+    transform 0.2s var(--ease-out-expo),
+    visibility 0s 0.2s;
+}
+
+/* right-aligned variant */
+.dropdown--right .dropdown__menu {
+  left: auto;
+  right: 0;
 }
 
 .dropdown.is-open .dropdown__menu {
-  display: block;
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+  /* On open: visibility snaps to visible immediately (no delay),
+           so .focus() can target items in the very next animation frame */
+  transition:
+    opacity 0.2s var(--ease-out-expo),
+    transform 0.2s var(--ease-out-expo),
+    visibility 0s 0s;
 }
 
 .dropdown__item {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
   width: 100%;
-  padding: 8px 14px;
+  padding: 0.5rem 0.7rem;
+  font-family: var(--sans);
+  font-size: 0.82rem;
+  font-weight: 500;
   background: none;
   border: none;
+  border-radius: 0.4rem;
+  color: var(--text-2);
   text-align: left;
   cursor: pointer;
+  transition:
+    background 0.1s,
+    color 0.1s;
 }
 
-.dropdown__item:hover,
-.dropdown__item:focus {
-  background: #f5f5f5;
+.dropdown__item:focus,
+.dropdown__item:hover {
+  background: var(--border);
+  color: var(--text);
   outline: none;
+}
+
+/* Danger item */
+.dropdown__item--danger {
+  color: var(--red);
+}
+
+.dropdown__item--danger:focus,
+.dropdown__item--danger:hover {
+  background: rgba(255, 90, 90, 0.12);
+  color: var(--red);
+}
+
+/* Item icon */
+.item-icon {
+  font-size: 0.9rem;
+  flex-shrink: 0;
+  opacity: 0.7;
+}
+
+/* Divider */
+.dropdown__divider {
+  height: 1px;
+  background: var(--border);
+  margin: 0.35rem 0;
+  list-style: none;
+}
+
+/* Section label inside menu */
+.dropdown__section-label {
+  padding: 0.4rem 0.7rem 0.2rem;
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  list-style: none;
+}
+
+/* ── Responsive ──────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .demo-stage {
+    min-height: 8rem;
+    padding-bottom: 9rem;
+    margin-bottom: -7rem;
+  }
+}
+
+/* Visible focus ring on toggle (ensures :focus-visible shows
+         even after a programmatic .focus() call in dd6 demo)       */
+.dropdown__toggle:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
 }

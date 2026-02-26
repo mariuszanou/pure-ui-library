@@ -2,51 +2,6 @@
    PureUI Demo Styles — Shared Across All Component Demos
    ══════════════════════════════════════════════════════════ */
 
-/* ── Reset & Tokens ──────────────────────────────────────── */
-/* *,
-*::before,
-*::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-:root {
-  --bg: #0b0c0f;
-  --surface: #13151a;
-  --surface-2: #1c1f28;
-  --border: #272b36;
-  --border-2: #353a47;
-  --accent: #e2ff5a;
-  --accent-dim: rgba(226, 255, 90, 0.12);
-  --accent-glow: rgba(226, 255, 90, 0.25);
-  --text: #eef0f5;
-  --text-2: #878fa8;
-  --text-3: #4e5568;
-  --red: #ff5a5a;
-  --blue: #5aaeff;
-  --green: #1bb626;
-  --orange: #ff8c42;
-  --mono: "DM Mono", monospace;
-  --sans: "Syne", sans-serif;
-  --radius: 0.6rem;
-  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: var(--sans);
-  font-size: 1rem;
-  line-height: 1.6;
-  min-height: 100vh;
-  -webkit-font-smoothing: antialiased;
-} */
-
 /* ── Layout ──────────────────────────────────────────────── */
 .page {
   max-width: 72rem;
